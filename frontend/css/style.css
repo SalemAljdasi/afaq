@@ -242,12 +242,15 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 .cart-name input{margin-top:4px}
 
 /* ---------- النوافذ المنبثقة ---------- */
-.modal-overlay{display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-overlay{display:flex;align-items:center;justify-content:center;padding:20px;z-index:130}
 .modal{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:30px;width:min(440px,100%);position:relative;transform:scale(.96);opacity:0;transition:transform .25s,opacity .25s;box-shadow:var(--shadow)}
 .modal-overlay.show .modal{transform:scale(1);opacity:1}
 .modal-close{position:absolute;top:14px;inset-inline-end:14px}
 .modal h3{font-size:22px}
 .modal-sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.btn-danger{background:#b3261e;color:#fff;border-color:#b3261e}
+.btn-danger:hover{background:#c93328;border-color:#c93328}
 
 /* ---------- لوحة الشركاء ---------- */
 .dashboard{position:fixed;inset:0;z-index:110;background:var(--bg);overflow-y:auto}
