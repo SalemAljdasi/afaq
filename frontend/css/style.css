@@ -251,6 +251,9 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
 .btn-danger{background:#b3261e;color:#fff;border-color:#b3261e}
 .btn-danger:hover{background:#c93328;border-color:#c93328}
+.wa-chooser{display:flex;flex-direction:column;gap:10px}
+.btn-whatsapp-biz{background:#128c7e;color:#fff;border-color:#128c7e}
+.btn-whatsapp-biz:hover{filter:brightness(1.1)}
 
 /* ---------- لوحة الشركاء ---------- */
 .dashboard{position:fixed;inset:0;z-index:110;background:var(--bg);overflow-y:auto}
