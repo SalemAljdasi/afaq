@@ -91,6 +91,47 @@ const fmt = n => Number(n || 0).toLocaleString('en-US') + ' ر.ي';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function waDigits() { return (CONFIG.WHATSAPP_NUMBER || '').replace(/\D+/g, ''); }
 function waLink(msg) { return 'https://wa.me/' + waDigits() + '?text=' + encodeURIComponent(msg); }
+
+/* اختيار تطبيق واتساب: على أندرويد يُفتح التطبيق المختار تحديدًا عبر رابط intent،
+   وإن لم يكن مثبتًا يعود إلى رابط wa.me. على غير أندرويد يُستخدم wa.me. */
+let pendingWaMsg = '';
+function waAppLink(msg, app) {
+  const num = waDigits();
+  const text = encodeURIComponent(msg);
+  const fallback = 'https://wa.me/' + num + '?text=' + text;
+  if (/Android/i.test(navigator.userAgent)) {
+    const pkg = app === 'business' ? 'com.whatsapp.w4b' : 'com.whatsapp';
+    return 'intent://send?phone=' + num + '&text=' + text +
+      '#Intent;scheme=whatsapp;package=' + pkg +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  return fallback;
+}
+function openWaChooser(msg) {
+  pendingWaMsg = msg || '';
+  const el = $('#waChooserNumber');
+  if (el) el.textContent = 'رقمنا: +' + waDigits();
+  $('#waChooserOverlay').classList.add('show');
+}
+function closeWaChooser() { $('#waChooserOverlay').classList.remove('show'); }
+function openWaApp(app) {
+  const url = waAppLink(pendingWaMsg, app);
+  closeWaChooser();
+  window.open(url, '_blank');
+}
+async function copyWaNumber() {
+  const num = '+' + waDigits();
+  let ok = false;
+  try { await navigator.clipboard.writeText(num); ok = true; }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = num; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove();
+  }
+  closeWaChooser();
+  toast(ok ? 'تم نسخ رقم الواتساب' : 'الرقم: ' + num);
+}
 function waDisplay() { return (CONFIG.WHATSAPP_NUMBER || '').trim(); }
 
 let toastTimer = null;
@@ -148,7 +189,7 @@ function renderPackages() {
       '<h3>' + esc(p.name) + '</h3>' +
       '<div class="package-price">' + fmt(p.price_yer) + ' <small>/ ' + esc(p.period || '') + '</small></div>' +
       '<ul>' + feats.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
-      '<a class="btn btn-gold btn-block" href="' + waLink(msg) + '" target="_blank" rel="noopener">اطلب عبر واتساب</a>' +
+      '<a class="btn btn-gold btn-block" data-wa-order href="' + waLink(msg) + '" target="_blank" rel="noopener">اطلب عبر واتساب</a>' +
       '</article>';
   }).join('');
 }
@@ -181,7 +222,7 @@ function productCard(p) {
         '<div class="product-price">' + (p.old_price_yer ? '<del>' + fmt(p.old_price_yer) + '</del>' : '') + fmt(p.price_yer) + '</div>' +
         '<button class="btn btn-gold btn-sm" data-add="' + esc(String(p.id)) + '">أضف إلى السلة</button>' +
       '</div>' +
-      '<a class="btn btn-ghost btn-sm" style="margin-top:10px" href="' + waLink(msg) + '" target="_blank" rel="noopener">اطلب مباشرة واتساب</a>' +
+      '<a class="btn btn-ghost btn-sm" style="margin-top:10px" data-wa-order href="' + waLink(msg) + '" target="_blank" rel="noopener">اطلب مباشرة واتساب</a>' +
     '</div>' +
   '</article>';
 }
@@ -268,7 +309,7 @@ async function checkout() {
       });
     } catch (e) { console.warn('تعذر حفظ الطلب في قاعدة البيانات (سيُرسل عبر واتساب فقط).', e); }
   }
-  window.open(waLink(msg), '_blank');
+  openWaChooser(msg);
   state.cart = []; saveCart(); renderCart(); closeCart();
   toast('تم تجهيز طلبك في واتساب — أكّده من هناك');
 }
@@ -287,7 +328,7 @@ async function submitContact(e) {
       await sb.rpc('submit_inquiry', { p_name: name, p_phone: phone, p_message: message, p_type: type });
     } catch (err) { console.warn('تعذر حفظ الاستفسار في قاعدة البيانات (سيُرسل عبر واتساب فقط).', err); }
   }
-  window.open(waLink(msg), '_blank');
+  openWaChooser(msg);
   e.target.reset();
   toast('تم تجهيز رسالتك في واتساب — أرسلها من هناك');
 }
@@ -634,9 +675,9 @@ function init() {
   /* روابط واتساب */
   const waNum = waDisplay();
   const waEls = [$('#waLink'), $('#waDirectBtn')];
-  waEls.forEach(el => { if (el) el.href = waLink('مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد الاستفسار عن خدماتكم.'); });
+  waEls.forEach(el => { if (el) { el.href = waLink('مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد الاستفسار عن خدماتكم.'); el.setAttribute('data-wa-order', ''); } });
   if ($('#waLink')) $('#waLink').textContent = waNum ? '+' + waNum : 'واتساب';
-  $$('.footer-wa').forEach(a => { a.href = waLink('مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد الاستفسار عن خدماتكم.'); });
+  $$('.footer-wa').forEach(a => { a.href = waLink('مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد الاستفسار عن خدماتكم.'); a.setAttribute('data-wa-order', ''); });
 
   /* القائمة */
   const menuBtn = $('#menuBtn'), nav = $('#mainNav');
@@ -666,6 +707,14 @@ function init() {
 
   /* السلة (تفويض الأحداث) */
   document.addEventListener('click', e => {
+    const waOrder = e.target.closest('[data-wa-order]');
+    if (waOrder) {
+      e.preventDefault();
+      let msg = '';
+      try { msg = new URL(waOrder.href).searchParams.get('text') || ''; } catch (err) { msg = ''; }
+      openWaChooser(msg);
+      return;
+    }
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) { addToCart(addBtn.dataset.add); return; }
     const inc = e.target.closest('[data-inc]');
@@ -696,6 +745,13 @@ function init() {
   $('#loginOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeLogin(); });
   $('#loginForm').addEventListener('submit', doLogin);
 
+  /* نافذة اختيار تطبيق واتساب */
+  $('#waChooseNormal').addEventListener('click', () => openWaApp('normal'));
+  $('#waChooseBusiness').addEventListener('click', () => openWaApp('business'));
+  $('#waCopyNumber').addEventListener('click', copyWaNumber);
+  $('#waChooserClose').addEventListener('click', closeWaChooser);
+  $('#waChooserOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeWaChooser(); });
+
   /* نافذة تأكيد الحذف */
   $('#confirmOk').addEventListener('click', () => closeConfirm(true));
   $('#confirmCancel').addEventListener('click', () => closeConfirm(false));
@@ -717,7 +773,7 @@ function init() {
 
   /* مفتاح Escape يغلق النوافذ */
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeCart(); closeLogin(); closeConfirm(false); }
+    if (e.key === 'Escape') { closeCart(); closeLogin(); closeConfirm(false); closeWaChooser(); }
   });
 
   updateLoginButton();
