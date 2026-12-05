@@ -310,6 +310,20 @@ function openLogin() {
 }
 function closeLogin() { $('#loginOverlay').classList.remove('show'); }
 
+/* نافذة تأكيد مخصصة (بدل confirm() الأصلية التي قد تُحجب صامتًا في بعض المتصفحات) */
+let confirmResolve = null;
+function askConfirm(text) {
+  return new Promise(resolve => {
+    confirmResolve = resolve;
+    $('#confirmText').textContent = text;
+    $('#confirmOverlay').classList.add('show');
+  });
+}
+function closeConfirm(result) {
+  $('#confirmOverlay').classList.remove('show');
+  if (confirmResolve) { confirmResolve(result); confirmResolve = null; }
+}
+
 async function doLogin(e) {
   e.preventDefault();
   const name = $('#loginPartner').value;
@@ -507,7 +521,7 @@ async function saveProduct(e) {
 
 async function productAction(action, id) {
   if (!sb) { toast('هذه العملية تتطلب اتصال الخادم (Supabase).'); return; }
-  if (action === 'delete' && !confirm('هل أنت متأكد من حذف هذا المنتج؟')) return;
+  if (action === 'delete' && !(await askConfirm('هل أنت متأكد من حذف هذا المنتج؟'))) return;
   try {
     const { data, error } = await sb.rpc('manage_product', {
       p_session_token: state.session.token,
@@ -682,6 +696,11 @@ function init() {
   $('#loginOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeLogin(); });
   $('#loginForm').addEventListener('submit', doLogin);
 
+  /* نافذة تأكيد الحذف */
+  $('#confirmOk').addEventListener('click', () => closeConfirm(true));
+  $('#confirmCancel').addEventListener('click', () => closeConfirm(false));
+  $('#confirmOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeConfirm(false); });
+
   /* لوحة الشركاء */
   $('#dashClose').addEventListener('click', closeDashboard);
   $('#dashLogout').addEventListener('click', logout);
@@ -698,7 +717,7 @@ function init() {
 
   /* مفتاح Escape يغلق النوافذ */
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeCart(); closeLogin(); }
+    if (e.key === 'Escape') { closeCart(); closeLogin(); closeConfirm(false); }
   });
 
   updateLoginButton();
