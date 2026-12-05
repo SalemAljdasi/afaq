@@ -222,8 +222,8 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 /* ---------- درج السلة ---------- */
 .drawer-overlay,.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
 .drawer-overlay.show,.modal-overlay.show{opacity:1;pointer-events:auto}
-.cart-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,94vw);background:var(--bg-2);border-inline-start:1px solid var(--line);z-index:95;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-[dir="rtl"] .cart-drawer{transform:translateX(105%)}
+.cart-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,94vw);background:var(--bg-2);border-inline-start:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+[dir="rtl"] .cart-drawer{transform:translateX(-105%)}
 .cart-drawer.open{transform:translateX(0)!important}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line-soft)}
 .drawer-head h3{margin:0;font-size:19px}
@@ -250,7 +250,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 .modal-sub{color:var(--muted);font-size:15px;margin:0 0 18px}
 
 /* ---------- لوحة الشركاء ---------- */
-.dashboard{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto}
+.dashboard{position:fixed;inset:0;z-index:110;background:var(--bg);overflow-y:auto}
 .dash-head{position:sticky;top:0;background:rgba(10,15,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);z-index:5}
 .dash-head-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .dash-head strong{font-family:var(--font-head);font-size:20px}
