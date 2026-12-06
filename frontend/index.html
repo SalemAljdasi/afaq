@@ -10,9 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%238b5cf6'/%3E%3Cpath d='M24 8 L40 38 H32 L24 20 L16 38 H8 Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
-<script>/* شبكة أمان: إن فشل app.js لأي سبب، أظهر كل المحتوى بدل صفحة فارغة */
+<script>/* شبكة أمان: إن فشل app.js في عرض المنتجات، أظهر كل المحتوى بدل صفحة فارغة.
+   ملاحظة v4: الفحص يقتصر على فراغ شبكة المنتجات — فمع تأثيرات التمرير من
+   الطبيعي ألا يكون أي عنصر ظاهرًا بعد 3 ثوانٍ إن لم يمرّر المستخدم بعد،
+   فالفحص القديم (لا يوجد .reveal.visible) كان سيُفعّل خطأً ويقتل كل التأثيرات. */
 (function(){function appFailed(){var g=document.getElementById('productsGrid');return !g||g.children.length===0;}
-function showAll(){if(!document.querySelector('.reveal.visible')||appFailed()){document.documentElement.classList.add('reveal-fallback');}}
+function showAll(){if(appFailed()){document.documentElement.classList.add('reveal-fallback');}}
 window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout(showAll,5000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
@@ -20,6 +23,9 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
 <body>
 <!-- ستارة انتقال سينمائية بين الأقسام (يتحكم بها motion.js) -->
 <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+
+<!-- شريط تقدّم التمرير (يتحكم به motion.js) -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ======= الترويسة — كبسولة زجاجية عائمة ======= -->
 <header class="site-header" id="siteHeader">
@@ -147,7 +153,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
           <h3>آفاق ميديا</h3>
           <p class="brand-tag">التسويق الرقمي وإدارة المنصات</p>
           <p>إدارة صفحات التواصل الاجتماعي، صناعة المحتوى، والحملات الإعلانية التي تصل إلى جمهورك وتحوّله إلى عملاء.</p>
-          <a href="#packages" class="brand-link" data-package-filter="ads">باقات الإعلان ←</a>
+          <a href="#packages" class="brand-link" data-package-filter="ads">باقات الإعلان <span class="arr">←</span></a>
         </article>
         <article class="brand-card brand-shield reveal">
           <span class="brand-num" aria-hidden="true">٠٢</span>
@@ -155,7 +161,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
           <h3>آفاق شيلد</h3>
           <p class="brand-tag">الأمن الرقمي والحماية التقنية</p>
           <p>فحص وتأمين الحسابات والأنظمة، تفعيل التحقق بخطوتين، تدريب الفرق، واستجابة طوارئ عند أي اختراق أو تهديد رقمي.</p>
-          <a href="#packages" class="brand-link" data-package-filter="security">باقات الحماية ←</a>
+          <a href="#packages" class="brand-link" data-package-filter="security">باقات الحماية <span class="arr">←</span></a>
         </article>
         <article class="brand-card brand-store reveal">
           <span class="brand-num" aria-hidden="true">٠٣</span>
@@ -163,7 +169,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
           <h3>آفاق ستور</h3>
           <p class="brand-tag">التجارة الإلكترونية والمتجر</p>
           <p>متجر إلكتروني متعدد المنتجات: عطور، ملابس وأزياء، إلكترونيات وإكسسوارات — مع طلب سهل عبر واتساب وتوصيل سريع.</p>
-          <a href="#store" class="brand-link">تسوّق الآن ←</a>
+          <a href="#store" class="brand-link">تسوّق الآن <span class="arr">←</span></a>
         </article>
       </div>
     </div>
@@ -452,7 +458,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
               <h2 class="ov-greeting" id="ovGreeting">أهلًا بك في لوحة الشركاء</h2>
               <p class="ov-date" id="ovDate"></p>
             </div>
-            <button class="btn btn-gold" id="ovGoStore" type="button">عرض المتجر العام ←</button>
+            <button class="btn btn-gold" id="ovGoStore" type="button">عرض المتجر العام <span class="arr">←</span></button>
           </div>
           <div class="ov-stats">
             <article class="ov-stat">
@@ -509,14 +515,14 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
             <article class="ov-card ov-best-card">
               <div class="ov-card-head">
                 <h3>أفضل المنتجات</h3>
-                <button class="btn btn-text ov-link" id="ovBestGoProducts" type="button">إدارة المنتجات ←</button>
+                <button class="btn btn-text ov-link" id="ovBestGoProducts" type="button">إدارة المنتجات <span class="arr">←</span></button>
               </div>
               <div class="ov-best" id="ovBestProducts"></div>
             </article>
             <article class="ov-card ov-latest-card">
               <div class="ov-card-head">
                 <h3>أحدث الطلبات</h3>
-                <button class="btn btn-text ov-link" id="ovLatestGoOrders" type="button">عرض الكل ←</button>
+                <button class="btn btn-text ov-link" id="ovLatestGoOrders" type="button">عرض الكل <span class="arr">←</span></button>
               </div>
               <div class="ov-latest" id="ovLatestOrders"></div>
             </article>
@@ -718,6 +724,11 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
   <span id="kanbanToastText"></span>
   <button type="button" id="kanbanToastUndo">تراجع</button>
 </div>
+
+<!-- زر العودة إلى الأعلى (يظهر بعد التمرير — يتحكم به motion.js) -->
+<button class="to-top" id="toTopBtn" type="button" aria-label="العودة إلى الأعلى">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
 
 <script src="js/app.js"></script>
 <script src="js/motion.js"></script>
