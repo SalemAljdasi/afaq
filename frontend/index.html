@@ -18,6 +18,8 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
 <script src="js/config.js"></script>
 </head>
 <body>
+<!-- ستارة انتقال سينمائية بين الأقسام (يتحكم بها motion.js) -->
+<div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
 <!-- ======= الترويسة — كبسولة زجاجية عائمة ======= -->
 <header class="site-header" id="siteHeader">
@@ -40,6 +42,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
       <a href="#store">المتجر</a>
       <a href="#offers">العروض</a>
       <a href="#contact">تواصل معنا</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
 
     <div class="header-actions">
@@ -366,28 +369,159 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
   </div>
 </div>
 
-<!-- ======= لوحة الشركاء ======= -->
+<!-- ======= لوحة الشركاء — v3: شريط جانبي + نظرة عامة + كانبان ======= -->
 <div class="dashboard" id="dashboard" hidden>
-  <div class="dash-head">
-    <div class="container dash-head-inner">
-      <div>
-        <strong id="dashWelcome">لوحة الشركاء</strong>
-        <span id="dashPartnerName"></span>
+  <div class="dash-orbs" aria-hidden="true"><i class="orb orb-1"></i><i class="orb orb-2"></i><i class="orb orb-3"></i></div>
+  <div class="dash-shell">
+    <div class="dash-sidebar-overlay" id="dashSidebarOverlay"></div>
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="قائمة لوحة الشركاء">
+      <div class="dash-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34"><path d="M24 4 L44 40 H34 L24 17 L14 40 H4 Z" fill="currentColor"/><circle cx="24" cy="40" r="3.2" fill="#05060f"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>مجموعة آفاق الرقمية</strong>
+          <small>لوحة الشركاء</small>
+        </span>
       </div>
-      <div class="dash-head-actions">
-        <button class="btn btn-ghost" id="dashLogout">تسجيل الخروج</button>
-        <button class="btn btn-outline" id="dashClose">إغلاق اللوحة</button>
+      <nav class="dash-tabs dash-nav" role="tablist" aria-label="أقسام لوحة الشركاء">
+        <p class="dash-nav-group">المتجر</p>
+        <button class="tab dash-nav-item" data-dash-tab="overview" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>لوحة التحكم</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="orders" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>الطلبات</span><span class="dash-badge hot" id="navOrdersBadge" hidden>0</span>
+        </button>
+        <button class="tab dash-nav-item active" data-dash-tab="products" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>المنتجات</span><span class="dash-badge" id="navProductsBadge" hidden>0</span>
+        </button>
+        <p class="dash-nav-group">الإدارة</p>
+        <button class="tab dash-nav-item" data-dash-tab="agreement" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>اتفاقية التأسيس</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="offers" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>شريط العروض</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="account" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>حسابي</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="security" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>الأمان</span>
+        </button>
+        <span class="dash-nav-indicator" id="dashNavIndicator" aria-hidden="true"></span>
+      </nav>
+      <div class="dash-partner-card">
+        <span class="dash-avatar" id="dashAvatar">؟</span>
+        <span class="dash-partner-info">
+          <strong id="dashPartnerNameSide">—</strong>
+          <small id="dashPartnerRoleSide">شريك</small>
+        </span>
+        <button class="icon-btn dash-logout-btn" id="dashLogoutSide" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
-    </div>
-  </div>
-  <div class="container dash-body">
-    <div class="tabs dash-tabs" role="tablist" aria-label="أقسام لوحة الشركاء">
-      <button class="tab active" data-dash-tab="products" role="tab">المنتجات</button>
-      <button class="tab" data-dash-tab="orders" role="tab">الطلبات والاستفسارات</button>
-      <button class="tab" data-dash-tab="offers" role="tab">شريط العروض</button>
-      <button class="tab" data-dash-tab="agreement" role="tab">اتفاقية التأسيس</button>
-      <button class="tab" data-dash-tab="account" role="tab">حسابي</button>
-    </div>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-head">
+        <div class="dash-head-inner">
+          <button class="icon-btn dash-menu-btn" id="dashMenuBtn" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <strong id="dashWelcome">لوحة الشركاء</strong>
+            <span id="dashPartnerName"></span>
+          </div>
+          <div class="dash-head-actions">
+            <button class="btn btn-ghost" id="dashLogout">تسجيل الخروج</button>
+            <button class="btn btn-outline" id="dashClose">إغلاق اللوحة</button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-body">
+        <!-- ======= نظرة عامة ======= -->
+        <section class="dash-pane" id="dashPane-overview" hidden>
+          <div class="ov-head">
+            <div>
+              <h2 class="ov-greeting" id="ovGreeting">أهلًا بك في لوحة الشركاء</h2>
+              <p class="ov-date" id="ovDate"></p>
+            </div>
+            <button class="btn btn-gold" id="ovGoStore" type="button">عرض المتجر العام ←</button>
+          </div>
+          <div class="ov-stats">
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">▣</span>
+              <span class="ov-stat-label">المنتجات</span>
+              <strong class="ov-stat-num" id="ovStatProducts">—</strong>
+              <span class="ov-stat-sub" id="ovStatProductsSub">في المتجر</span>
+            </article>
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">◈</span>
+              <span class="ov-stat-label">الطلبات</span>
+              <strong class="ov-stat-num" id="ovStatOrders">—</strong>
+              <span class="ov-stat-sub" id="ovStatOrdersSub">واردة عبر المتجر</span>
+            </article>
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">⬢</span>
+              <span class="ov-stat-label">الباقات</span>
+              <strong class="ov-stat-num" id="ovStatPackages">—</strong>
+              <span class="ov-stat-sub">باقات نشطة</span>
+            </article>
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">⬡</span>
+              <span class="ov-stat-label">الشركاء</span>
+              <strong class="ov-stat-num" id="ovStatPartners">—</strong>
+              <span class="ov-stat-sub">شركاء مؤسسون</span>
+            </article>
+          </div>
+          <div class="ov-grid">
+            <article class="ov-card ov-chart-card">
+              <div class="ov-card-head">
+                <h3>الطلبات الواردة — آخر 7 أيام</h3>
+                <span class="ov-card-sub" id="ovChartTotal"></span>
+              </div>
+              <div class="ov-chart" id="ovChart"></div>
+              <p class="ov-empty" id="ovChartEmpty" hidden>لا توجد طلبات واردة في الأيام السبعة الماضية.</p>
+            </article>
+            <article class="ov-card ov-goal-card">
+              <div class="ov-card-head"><h3>هدف الشهر</h3></div>
+              <div class="ov-goal">
+                <svg class="ov-goal-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><linearGradient id="ovGoalGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7dd3fc"/>
+                  </linearGradient></defs>
+                  <circle class="ov-goal-track" cx="60" cy="60" r="52"/>
+                  <circle class="ov-goal-prog" id="ovGoalProg" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="ov-goal-text">
+                  <strong id="ovGoalPct">0%</strong>
+                  <span id="ovGoalLabel">0 من 10 طلبات</span>
+                </div>
+              </div>
+              <p class="ov-goal-hint">هدف الشهر الافتراضي: 10 طلبات واردة.</p>
+            </article>
+            <article class="ov-card ov-best-card">
+              <div class="ov-card-head">
+                <h3>أفضل المنتجات</h3>
+                <button class="btn btn-text ov-link" id="ovBestGoProducts" type="button">إدارة المنتجات ←</button>
+              </div>
+              <div class="ov-best" id="ovBestProducts"></div>
+            </article>
+            <article class="ov-card ov-latest-card">
+              <div class="ov-card-head">
+                <h3>أحدث الطلبات</h3>
+                <button class="btn btn-text ov-link" id="ovLatestGoOrders" type="button">عرض الكل ←</button>
+              </div>
+              <div class="ov-latest" id="ovLatestOrders"></div>
+            </article>
+          </div>
+        </section>
 
     <section class="dash-pane" id="dashPane-products">
       <div class="dash-pane-head">
@@ -420,7 +554,34 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
     </section>
 
     <section class="dash-pane" id="dashPane-orders" hidden>
-      <h3>الطلبات والاستفسارات الواردة</h3>
+      <div class="dash-pane-head">
+        <h3>الطلبات والاستفسارات</h3>
+        <button class="btn btn-ghost btn-sm" id="ordersViewToggle" type="button">عرض اللوحة</button>
+      </div>
+      <p class="dash-hint">اسحب بطاقة الطلب بين الأعمدة لتغيير مرحلتها — والاستفسارات تظهر في عرض القائمة. مراحل السحب تُحفظ محليًا على هذا الجهاز.</p>
+      <div class="kanban" id="kanbanBoard" hidden>
+        <div class="kanban-col" data-col="new">
+          <div class="kanban-col-head"><span class="kanban-dot dot-new"></span>جديد<span class="kanban-count" id="kanbanCount-new">0</span></div>
+          <div class="kanban-list" data-col="new"></div>
+        </div>
+        <div class="kanban-col" data-col="preparing">
+          <div class="kanban-col-head"><span class="kanban-dot dot-preparing"></span>قيد التجهيز<span class="kanban-count" id="kanbanCount-preparing">0</span></div>
+          <div class="kanban-list" data-col="preparing"></div>
+        </div>
+        <div class="kanban-col" data-col="shipped">
+          <div class="kanban-col-head"><span class="kanban-dot dot-shipped"></span>تم الشحن<span class="kanban-count" id="kanbanCount-shipped">0</span></div>
+          <div class="kanban-list" data-col="shipped"></div>
+        </div>
+        <div class="kanban-col" data-col="delivered">
+          <div class="kanban-col-head"><span class="kanban-dot dot-delivered"></span>تم التسليم<span class="kanban-count" id="kanbanCount-delivered">0</span></div>
+          <div class="kanban-list" data-col="delivered"></div>
+        </div>
+        <div class="kanban-col kanban-col-cancelled" data-col="cancelled">
+          <div class="kanban-col-head"><span class="kanban-dot dot-cancelled"></span>ملغي<span class="kanban-count" id="kanbanCount-cancelled">0</span></div>
+          <div class="kanban-list" data-col="cancelled"></div>
+        </div>
+      </div>
+      <p class="dash-hint kanban-empty" id="kanbanEmpty" hidden>لا توجد طلبات واردة بعد — ستظهر هنا فور وصول أول طلب عبر المتجر.</p>
       <div class="admin-orders" id="adminOrders"></div>
     </section>
 
@@ -449,12 +610,117 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
         <button type="submit" class="btn btn-gold">تغيير الرمز</button>
       </form>
     </section>
+
+    <!-- ======= الأمان والحماية ======= -->
+    <section class="dash-pane" id="dashPane-security" hidden>
+      <div class="dash-pane-head">
+        <h3>الأمان والحماية</h3>
+        <span class="ov-card-sub">حماية الموقع مفعّلة — وهذه طبقاتها</span>
+      </div>
+      <div class="sec-grid">
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <h4>اتصال مشفّر HTTPS</h4>
+          <p>كل الاتصالات مع الموقع وقاعدة البيانات مشفّرة بالكامل.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">#</span>
+          <h4>رموز مشفّرة SHA-256</h4>
+          <p>رموز الشركاء محفوظة بصيغة تجزئة أحادية الاتجاه — لا تظهر أبدًا كنص واضح.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">⬢</span>
+          <h4>تحقق في الخادم فقط</h4>
+          <p>الدخول يُتحقق منه عبر دالة خادمية آمنة — لا توجد رموز في كود المتصفح إطلاقًا.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">⊘</span>
+          <h4>قفل بعد المحاولات الخاطئة</h4>
+          <p>يُقفل الحساب 15 دقيقة بعد 8 محاولات دخول خاطئة متتالية.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">▣</span>
+          <h4>حماية قاعدة البيانات</h4>
+          <p>الزوار يرون المنتجات والباقات فقط — الشركاء والاتفاقية والطلبات خاصة بالشركاء.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">◈</span>
+          <h4>الأسعار والطلبات في الخادم</h4>
+          <p>الأسعار والطلبات تُحفظ وتُحسب في الخادم — لا يمكن تعديلها من المتصفح.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+      </div>
+      <p class="dash-hint">ملاحظة: لا يوجد وضع تصحيح (Debug) مفعّل، ولا تظهر أي بيانات حساسة في كود الواجهة.</p>
+
+      <article class="ov-card sec-log-card">
+        <div class="ov-card-head">
+          <h3>سجل محاولات الدخول</h3>
+          <span class="sec-pending">يحتاج تفعيل التسجيل في الخادم</span>
+        </div>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr><th>الوقت</th><th>الشريك</th><th>النتيجة</th><th>المحاولات</th></tr>
+            </thead>
+            <tbody>
+              <tr class="sec-empty-row">
+                <td colspan="4">
+                  <span class="sec-empty-ico" aria-hidden="true">◷</span>
+                  <strong>لا محاولات مسجلة بعد</strong>
+                  <span>سيظهر هنا سجل محاولات الدخول فور تفعيل التسجيل في الخادم (جدول تسجيل جديد في Supabase).</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ov-card sec-alerts-card">
+        <div class="ov-card-head">
+          <h3>تنبيهات البريد الإلكتروني</h3>
+          <span class="sec-pending">قريبًا — يحتاج مهمة فحص مجدولة</span>
+        </div>
+        <p class="dash-hint">اختر الأحداث التي يُرسَل عنها تنبيه إلى بريد سالم <strong dir="ltr">salm0000salm0000@gmail.com</strong>.</p>
+        <div class="sec-alerts">
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" checked disabled>
+            <span><strong>محاولات دخول فاشلة (3 أو أكثر)</strong><small>تنبيه فوري عند تكرار الفشل</small></span>
+          </label>
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" checked disabled>
+            <span><strong>قفل حساب شريك</strong><small>عند قفل حساب بعد 8 محاولات خاطئة</small></span>
+          </label>
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" checked disabled>
+            <span><strong>طلب جديد في المتجر</strong><small>ملخص يومي بالطلبات الواردة</small></span>
+          </label>
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" disabled>
+            <span><strong>استفسار جديد</strong><small>ملخص يومي بالاستفسارات الواردة</small></span>
+          </label>
+        </div>
+        <p class="sec-note">التنبيهات تُرسَل من مهمة فحص مجدولة في الخادم — لم تُبنَ بعد، وهذه الإعدادات تصميم جاهز لها.</p>
+      </article>
+    </section>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="kanban-toast" id="kanbanToast" role="status" aria-live="polite">
+  <span id="kanbanToastText"></span>
+  <button type="button" id="kanbanToastUndo">تراجع</button>
+</div>
+
 <script src="js/app.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>
