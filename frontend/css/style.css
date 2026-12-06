@@ -412,3 +412,324 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ==========================================================================
+   لوحة الشركاء v3 — شريط جانبي + نظرة عامة + كانبان
+   نفس رموز «زجاج الهاوية» (بنفسجي/سماوي/خوخي) — فانيليا + CSS فقط.
+   ========================================================================== */
+
+/* ---------- هيكل اللوحة ---------- */
+.dashboard{background:
+  radial-gradient(760px 420px at 88% -5%, rgba(139,92,246,.16), transparent 62%),
+  radial-gradient(560px 420px at 4% 32%, rgba(125,211,252,.08), transparent 60%),
+  radial-gradient(700px 500px at 50% 112%, rgba(253,186,116,.06), transparent 60%),
+  var(--bg)}
+.dash-orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;animation:orbFloat 9s ease-in-out infinite}
+.orb-1{width:340px;height:340px;top:-90px;inset-inline-end:6%;background:radial-gradient(circle,rgba(167,139,250,.5),transparent 70%)}
+.orb-2{width:260px;height:260px;top:38%;inset-inline-start:-70px;background:radial-gradient(circle,rgba(125,211,252,.42),transparent 70%);animation-delay:1.4s}
+.orb-3{width:220px;height:220px;bottom:-70px;inset-inline-end:22%;background:radial-gradient(circle,rgba(253,186,116,.38),transparent 70%);animation-delay:2.6s}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.dash-shell{position:relative;z-index:1;display:flex;min-height:100%}
+.dash-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.dash-main .dash-body{max-width:1180px;width:100%;margin:0 auto;padding:28px 24px 70px}
+.dash-pane{animation:dashPaneIn .4s cubic-bezier(.22,.61,.36,1)}
+@keyframes dashPaneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- الشريط الجانبي (اليمين في RTL) ---------- */
+.dash-sidebar{width:284px;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;padding:20px 16px 16px;background:rgba(10,12,31,.66);backdrop-filter:blur(16px);border-inline-start:1px solid var(--line-soft);z-index:3}
+.dash-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid var(--line-soft);margin-bottom:14px}
+.dash-brand .brand-mark{width:42px;height:42px}
+.dash-brand .brand-text strong{font-size:16.5px}
+.dash-brand .brand-text small{font-size:11px;letter-spacing:.06em;color:var(--violet);font-weight:700}
+.dash-tabs.dash-nav{display:flex;flex-direction:column;gap:4px;justify-content:flex-start;margin:0;flex:1;overflow-y:auto}
+.dash-nav-group{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin:14px 8px 6px}
+.dash-nav-group:first-child{margin-top:0}
+.dash-nav .tab{display:flex;align-items:center;gap:12px;width:100%;justify-content:flex-start;text-align:start;padding:11px 14px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--muted);font-size:15px;box-shadow:none}
+.dash-nav .tab svg{flex-shrink:0;opacity:.85}
+.dash-nav .tab:hover{color:var(--text);background:rgba(255,255,255,.05);border-color:transparent}
+.dash-nav .tab.active{background:linear-gradient(135deg,rgba(167,139,250,.24),rgba(125,211,252,.12));border-color:rgba(167,139,250,.42);color:#fff;box-shadow:0 8px 22px rgba(139,92,246,.22)}
+.dash-nav .tab.active svg{opacity:1;color:#c4b5fd}
+.dash-badge{margin-inline-start:auto;min-width:22px;height:22px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.dash-badge.hot{background:var(--peach);color:#241505}
+.dash-partner-card{display:flex;align-items:center;gap:11px;background:var(--glass);border:1px solid var(--line-soft);border-radius:16px;padding:12px}
+.dash-avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:19px;font-weight:900;color:#fff;background:linear-gradient(135deg,#c4b5fd,#8b5cf6 55%,#fb923c);box-shadow:0 6px 16px rgba(139,92,246,.4)}
+.dash-partner-info{flex:1;min-width:0}
+.dash-partner-info strong{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-partner-info small{color:var(--muted);font-size:12.5px}
+.dash-logout-btn{flex-shrink:0;width:38px;height:38px}
+.dash-menu-btn{display:none;flex-direction:column;gap:5px}
+.dash-menu-btn span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px}
+.dash-sidebar-overlay{display:none}
+
+/* ---------- ترويسة اللوحة ---------- */
+.dash-main .dash-head-inner{padding:10px 22px}
+.dash-main .dash-head-inner .dash-menu-btn{margin-inline-end:2px}
+.dash-head-actions{margin-inline-start:auto}
+
+/* ---------- نظرة عامة ---------- */
+.ov-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ov-greeting{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:0}
+.ov-date{color:var(--muted);margin:5px 0 0;font-size:15px}
+.ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.ov-stat{background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+.ov-stat::before{content:"";position:absolute;top:0;inset-inline:0;height:3px}
+.ov-stat:nth-child(1)::before{background:linear-gradient(90deg,#c4b5fd,#8b5cf6)}
+.ov-stat:nth-child(2)::before{background:linear-gradient(90deg,#7dd3fc,#0ea5e9)}
+.ov-stat:nth-child(3)::before{background:linear-gradient(90deg,#fdba74,#fb923c)}
+.ov-stat:nth-child(4)::before{background:linear-gradient(90deg,#34d399,#059669)}
+.ov-stat-ico{display:inline-flex;width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+.ov-stat:nth-child(1) .ov-stat-ico{background:var(--violet-soft);color:var(--violet)}
+.ov-stat:nth-child(2) .ov-stat-ico{background:var(--ice-soft);color:var(--ice)}
+.ov-stat:nth-child(3) .ov-stat-ico{background:var(--peach-soft);color:var(--peach)}
+.ov-stat:nth-child(4) .ov-stat-ico{background:rgba(52,211,153,.13);color:var(--green)}
+.ov-stat-label{display:block;font-size:13.5px;color:var(--muted);font-weight:700}
+.ov-stat-num{display:block;font-family:var(--font-head);font-size:34px;font-weight:900;line-height:1.15}
+.ov-stat-sub{font-size:13px;color:var(--muted-2)}
+.ov-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+.ov-card{background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;backdrop-filter:blur(12px)}
+.ov-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ov-card-head h3{font-size:18px;margin:0}
+.ov-card-sub{font-size:13px;color:var(--violet);font-weight:700;white-space:nowrap}
+.ov-link{padding:6px 4px;font-size:14px}
+.ov-chart svg{width:100%;height:auto;display:block}
+.ov-empty{color:var(--muted);text-align:center;padding:26px 0 8px;margin:0}
+.ov-goal{position:relative;display:flex;justify-content:center;margin:4px 0}
+.ov-goal-ring{width:138px;height:138px;transform:rotate(-90deg)}
+.ov-goal-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.ov-goal-prog{fill:none;stroke:url(#ovGoalGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .9s cubic-bezier(.22,.61,.36,1)}
+.ov-goal-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ov-goal-text strong{font-family:var(--font-head);font-size:27px;font-weight:900;line-height:1.1}
+.ov-goal-text span{font-size:13px;color:var(--muted)}
+.ov-goal-hint{text-align:center;color:var(--muted-2);font-size:13px;margin:10px 0 0}
+.ov-best-row,.ov-latest-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line-soft)}
+.ov-best-row:last-child,.ov-latest-row:last-child{border-bottom:0}
+.ov-thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(125,211,252,.12))}
+.ov-row-info{flex:1;min-width:0}
+.ov-row-info strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-row-info span{color:var(--muted);font-size:13px}
+.ov-row-price{font-family:var(--font-head);font-weight:900;color:var(--peach);white-space:nowrap}
+.ov-badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--violet-soft);color:var(--violet);white-space:nowrap}
+.ov-badge.inq{background:var(--ice-soft);color:var(--ice)}
+
+/* ---------- كانبان الطلبات ---------- */
+.kanban{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.kanban-col{flex:1 1 0;min-width:204px;background:rgba(255,255,255,.025);border:1px solid var(--line-soft);border-radius:16px;padding:10px;display:flex;flex-direction:column}
+.kanban-col-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:6px 6px 10px}
+.kanban-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot-new{background:var(--ice);box-shadow:0 0 10px var(--ice)}
+.dot-preparing{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+.dot-shipped{background:var(--peach);box-shadow:0 0 10px var(--peach)}
+.dot-delivered{background:var(--green);box-shadow:0 0 10px var(--green)}
+.dot-cancelled{background:var(--red);box-shadow:0 0 10px var(--red)}
+.kanban-count{margin-inline-start:auto;min-width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.kanban-list{flex:1;display:flex;flex-direction:column;gap:10px;min-height:110px;padding:4px;border-radius:12px;transition:background .18s}
+.kanban-list.drop-target{background:rgba(167,139,250,.08);box-shadow:inset 0 0 0 1px rgba(167,139,250,.55)}
+.kanban-empty-slot{border:1px dashed var(--line);border-radius:12px;color:var(--muted-2);font-size:13px;text-align:center;padding:14px 8px}
+.kanban-card{display:flex;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:grab;touch-action:pan-y;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;user-select:none;-webkit-user-select:none}
+.kanban-card:active{cursor:grabbing}
+.kanban-card.dragging{opacity:.35}
+.kanban-card.kanban-pop{animation:kanbanPop .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes kanbanPop{0%{transform:scale(1.05)}100%{transform:scale(1)}}
+.kanban-card-grip{color:var(--muted-2);font-size:15px;line-height:1.1;letter-spacing:1px;flex-shrink:0;padding-top:2px;cursor:grab;touch-action:none}
+.kanban-card-main{flex:1;min-width:0}
+.kanban-card-main strong{display:block;font-size:15px}
+.kanban-card-phone{display:block;color:var(--muted);font-size:13px;direction:ltr;text-align:right}
+.kanban-card-main p{color:var(--muted);font-size:13.5px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.kanban-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kanban-card-total{font-family:var(--font-head);font-weight:900;color:var(--peach);font-size:15px}
+.kanban-card-date{font-size:12.5px;color:var(--muted-2)}
+.kanban-ghost{position:fixed;z-index:300;pointer-events:none;margin:0;transform:scale(1.06) rotate(-2deg);box-shadow:0 24px 50px rgba(0,0,0,.6);transition:transform .12s ease-out;opacity:.97}
+.kanban-empty{margin-top:14px}
+
+/* ---------- تنبيه كانبان (مع زر تراجع) ---------- */
+.kanban-toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#141736;border:1px solid var(--violet);color:var(--text);border-radius:999px;padding:9px 10px 9px 22px;font-weight:700;font-size:14.5px;z-index:210;display:flex;align-items:center;gap:14px;opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;max-width:94vw;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.kanban-toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.kanban-toast button{background:rgba(167,139,250,.18);color:#c4b5fd;border:1px solid rgba(167,139,250,.45);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.kanban-toast button:hover{background:rgba(167,139,250,.3)}
+
+/* ---------- استجابة لوحة الشركاء ---------- */
+@media (max-width:960px){
+  .dash-sidebar{position:fixed;top:0;bottom:0;right:0;width:min(300px,86vw);height:100dvh;z-index:6;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:rgba(10,12,31,.97);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+  .dash-sidebar.open{transform:none}
+  .dash-sidebar-overlay{display:block;position:fixed;inset:0;background:rgba(3,4,10,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
+  .dash-sidebar-overlay.show{opacity:1;pointer-events:auto}
+  .dash-menu-btn{display:inline-flex}
+  .dash-main .dash-body{padding:22px 14px 60px}
+  .ov-stats{grid-template-columns:repeat(2,1fr)}
+  .ov-grid{grid-template-columns:1fr}
+  .kanban{flex-wrap:nowrap;scroll-snap-type:x mandatory}
+  .kanban-col{min-width:76vw;scroll-snap-align:start}
+}
+@media (max-width:620px){
+  .dash-head-actions .btn{padding:10px 16px;font-size:14px}
+  #dashLogout{display:none}
+  .ov-stats{gap:10px}
+  .ov-stat-num{font-size:28px}
+  .kanban-col{min-width:82vw}
+  .ov-head .btn-gold{width:100%}
+}
+
+
+/* ---------- الأمان والحماية ---------- */
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:10px}
+.sec-card{background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px;backdrop-filter:blur(12px);position:relative}
+.sec-ico{display:inline-flex;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px;background:rgba(52,211,153,.13);color:var(--green)}
+.sec-card h4{font-size:16.5px;margin:0 0 6px}
+.sec-card p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.sec-on{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);border-radius:999px;padding:4px 12px}
+.sec-log-card,.sec-alerts-card{margin-top:16px}
+.sec-pending{font-size:12.5px;font-weight:700;color:var(--peach);background:var(--peach-soft);border:1px solid rgba(253,186,116,.35);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.sec-table-wrap{overflow-x:auto}
+.sec-table{width:100%;border-collapse:collapse;min-width:520px}
+.sec-table th{text-align:start;font-size:13px;color:var(--muted-2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.sec-table td{padding:12px 10px;border-bottom:1px dashed var(--line-soft);font-size:14.5px}
+.sec-empty-row td{text-align:center;padding:34px 12px;border-bottom:0}
+.sec-empty-ico{display:block;font-size:30px;color:var(--muted-2);margin-bottom:8px}
+.sec-empty-row strong{display:block;font-size:16px;margin-bottom:4px}
+.sec-empty-row span{color:var(--muted);font-size:13.5px}
+.sec-alerts{display:grid;gap:10px;margin-top:6px}
+.sec-alert-row{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;cursor:not-allowed;opacity:.78}
+.sec-alert-row input{width:auto;margin-top:4px;accent-color:var(--violet);flex-shrink:0}
+.sec-alert-row strong{display:block;font-size:14.5px}
+.sec-alert-row small{color:var(--muted);font-size:13px}
+.sec-note{text-align:center;color:var(--muted);font-size:13.5px;margin:16px 0 0}
+.sec-alerts-card{margin-top:16px}
+@media (max-width:960px){
+  .sec-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .sec-grid{grid-template-columns:1fr}
+}
+
+/* ==========================================================================
+   انتقالات سينمائية v3 — تصميم v2 كما هو، الحركة فقط هي الجديدة.
+   كلها transform/opacity فقط، 0.4–0.7s، ولا تمنع التمرير أو تؤخر أي نقرة.
+   ========================================================================== */
+
+/* ---------- ستارة الانتقال بين الأقسام ---------- */
+/* ملاحظة: إطارات صريحة لكل اتجاه — لا متغيرات CSS داخل keyframes لأنها
+   تجعل الحركة قفزة متقطعة بدل الانزلاق السلس (المتغيرات غير المسجلة لا تُستكمل). */
+.page-wipe{position:fixed;inset:0;z-index:80;pointer-events:none;background:linear-gradient(120deg,#8b5cf6 0%,#a78bfa 35%,#7dd3fc 75%,#c4b5fd 100%);opacity:0;transform:translateX(-102%)}
+.page-wipe.wipe-in-lr{animation:wipeInLR .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-lr{animation:wipeOutLR .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInLR{from{transform:translateX(-102%);opacity:1}to{transform:translateX(0);opacity:1}}
+@keyframes wipeOutLR{from{transform:translateX(0);opacity:1}to{transform:translateX(102%);opacity:1}}
+.page-wipe.wipe-in-rl{animation:wipeInRL .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-rl{animation:wipeOutRL .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInRL{from{transform:translateX(102%);opacity:1}to{transform:translateX(0);opacity:1}}
+@keyframes wipeOutRL{from{transform:translateX(0);opacity:1}to{transform:translateX(-102%);opacity:1}}
+.page-wipe.wipe-in-tb{animation:wipeInTB .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-tb{animation:wipeOutTB .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInTB{from{transform:translateY(-102%);opacity:1}to{transform:translateY(0);opacity:1}}
+@keyframes wipeOutTB{from{transform:translateY(0);opacity:1}to{transform:translateY(102%);opacity:1}}
+.page-wipe.wipe-in-bt{animation:wipeInBT .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-bt{animation:wipeOutBT .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInBT{from{transform:translateY(102%);opacity:1}to{transform:translateY(0);opacity:1}}
+@keyframes wipeOutBT{from{transform:translateY(0);opacity:1}to{transform:translateY(-102%);opacity:1}}
+.page-wipe.wipe-in-diag-dr{animation:wipeInDiagDR .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-diag-dr{animation:wipeOutDiagDR .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInDiagDR{from{transform:translate(-102%,-102%);opacity:1}to{transform:translate(0,0);opacity:1}}
+@keyframes wipeOutDiagDR{from{transform:translate(0,0);opacity:1}to{transform:translate(102%,102%);opacity:1}}
+.page-wipe.wipe-in-diag-dl{animation:wipeInDiagDL .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-diag-dl{animation:wipeOutDiagDL .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInDiagDL{from{transform:translate(102%,-102%);opacity:1}to{transform:translate(0,0);opacity:1}}
+@keyframes wipeOutDiagDL{from{transform:translate(0,0);opacity:1}to{transform:translate(-102%,102%);opacity:1}}
+.page-wipe.wipe-in-iris{animation:wipeInIris .3s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-out-iris{animation:wipeOutIris .38s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipeInIris{from{transform:scale(.12);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wipeOutIris{from{transform:scale(1);opacity:1}to{transform:scale(.12);opacity:0}}
+
+/* ---------- مؤشر القائمة المنزلق (عام) ---------- */
+.main-nav{position:relative}
+.nav-indicator{position:absolute;top:50%;transform:translateY(-50%);height:36px;border-radius:999px;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.38);transition:left .35s cubic-bezier(.22,.61,.36,1),width .35s cubic-bezier(.22,.61,.36,1),opacity .25s;pointer-events:none;opacity:0}
+.main-nav a.active-link{color:var(--text)}
+
+/* ---------- دخول كل قسم بأسلوبه الخاص (لا يتكرر الأسلوب مرتين) ---------- */
+/* الانزلاقات الجانبية تخرج البطاقات المخفية عن الحافة مؤقتًا — اقطع أي
+   فيض أفقي حتى لا يظهر شريط تمرير أفقي على الجوال */
+main{overflow-x:clip}
+/* البطل: الجوهرة تكبر من الداخل */
+.hero-gem{animation:gemIn .8s cubic-bezier(.22,.61,.36,1) backwards}
+@keyframes gemIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+/* فكرتنا: الكلمات تطفو + البطاقات بتدرج */
+#idea .idea-card:nth-child(1){transition-delay:.05s}
+#idea .idea-card:nth-child(2){transition-delay:.13s}
+#idea .idea-card:nth-child(3){transition-delay:.21s}
+/* علاماتنا: تتابع متدرج مع تصغير خفيف */
+#brands .reveal:not(.visible){transform:translateY(24px) scale(.97)}
+#brands .brand-card:nth-child(1){transition-delay:.04s}
+#brands .brand-card:nth-child(2){transition-delay:.12s}
+#brands .brand-card:nth-child(3){transition-delay:.2s}
+/* خدماتنا: انزلاق متناوب من الجانبين */
+#services .service-card:nth-child(odd):not(.visible){transform:translateX(26px)}
+#services .service-card:nth-child(even):not(.visible){transform:translateX(-26px)}
+/* الباقات: ميلان دخول */
+#packages .reveal:not(.visible){transform:translateY(24px) rotate(1.6deg)}
+#packages .package-card:nth-child(2){transition-delay:.08s}
+#packages .package-card:nth-child(3){transition-delay:.16s}
+/* المتجر: موجة قطرية عبر الشبكة */
+#store .product-card:not(.visible){transform:translateY(22px) scale(.98)}
+#store .product-card:nth-child(3n+1){transition-delay:.02s}
+#store .product-card:nth-child(3n+2){transition-delay:.09s}
+#store .product-card:nth-child(3n){transition-delay:.16s}
+/* العروض: نبضة توهج عند الظهور */
+#offers .offer-card.reveal.visible{animation:offerGlow .8s ease-out}
+@keyframes offerGlow{0%{box-shadow:0 0 0 0 rgba(253,186,116,.45)}100%{box-shadow:0 0 0 18px rgba(253,186,116,0)}}
+/* تواصل معنا: انزلاق لأعلى */
+#contact .reveal:not(.visible){transform:translateY(34px)}
+#contact .reveal{transition-duration:.65s}
+
+/* ---------- قائمة الجوال: الروابط تدخل واحدة تلو الأخرى ---------- */
+@media (max-width:960px){
+  .nav-indicator{display:none}
+  .main-nav.open a{animation:menuLinkIn .4s cubic-bezier(.22,.61,.36,1) backwards}
+  .main-nav.open a:nth-child(1){animation-delay:.02s}
+  .main-nav.open a:nth-child(2){animation-delay:.05s}
+  .main-nav.open a:nth-child(3){animation-delay:.08s}
+  .main-nav.open a:nth-child(4){animation-delay:.11s}
+  .main-nav.open a:nth-child(5){animation-delay:.14s}
+  .main-nav.open a:nth-child(6){animation-delay:.17s}
+  .main-nav.open a:nth-child(7){animation-delay:.2s}
+}
+@keyframes menuLinkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- انتقالات لوحة الشركاء: كل عرض يدخل بأسلوب مختلف ---------- */
+.dash-tabs.dash-nav{position:relative}
+.dash-nav-indicator{position:absolute;inset-inline-start:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#a78bfa,#7dd3fc);box-shadow:0 0 12px rgba(167,139,250,.8);transition:top .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),opacity .25s;opacity:0;pointer-events:none;z-index:1}
+/* المنتجات: الصفوف تتتابع */
+#dashPane-products .admin-product{animation:rowIn .4s cubic-bezier(.22,.61,.36,1) backwards}
+#dashPane-products .admin-product:nth-child(1){animation-delay:.02s}
+#dashPane-products .admin-product:nth-child(2){animation-delay:.06s}
+#dashPane-products .admin-product:nth-child(3){animation-delay:.1s}
+#dashPane-products .admin-product:nth-child(4){animation-delay:.14s}
+#dashPane-products .admin-product:nth-child(5){animation-delay:.18s}
+#dashPane-products .admin-product:nth-child(6){animation-delay:.22s}
+#dashPane-products .admin-product:nth-child(7){animation-delay:.26s}
+#dashPane-products .admin-product:nth-child(n+8){animation-delay:.3s}
+@keyframes rowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* الطلبات: الأعمدة تتتابع */
+#dashPane-orders .kanban-col{animation:colIn .45s cubic-bezier(.22,.61,.36,1) backwards}
+#dashPane-orders .kanban-col:nth-child(1){animation-delay:.02s}
+#dashPane-orders .kanban-col:nth-child(2){animation-delay:.07s}
+#dashPane-orders .kanban-col:nth-child(3){animation-delay:.12s}
+#dashPane-orders .kanban-col:nth-child(4){animation-delay:.17s}
+#dashPane-orders .kanban-col:nth-child(5){animation-delay:.22s}
+@keyframes colIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* الاتفاقية: تلاشٍ مع تصغير */
+#dashPane-agreement{animation:agreeIn .5s cubic-bezier(.22,.61,.36,1)}
+@keyframes agreeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+/* شريط العروض: انزلاق من جهة البداية */
+#dashPane-offers{animation:slideInStart .45s cubic-bezier(.22,.61,.36,1)}
+@keyframes slideInStart{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* حسابي: انزلاق لأعلى أطول */
+#dashPane-account{animation:dashPaneUp .5s cubic-bezier(.22,.61,.36,1)}
+@keyframes dashPaneUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* الأمان: البطاقات تتتابع */
+#dashPane-security .sec-card{animation:rowIn .4s cubic-bezier(.22,.61,.36,1) backwards}
+#dashPane-security .sec-card:nth-child(1){animation-delay:.02s}
+#dashPane-security .sec-card:nth-child(2){animation-delay:.06s}
+#dashPane-security .sec-card:nth-child(3){animation-delay:.1s}
+#dashPane-security .sec-card:nth-child(4){animation-delay:.14s}
+#dashPane-security .sec-card:nth-child(5){animation-delay:.18s}
+#dashPane-security .sec-card:nth-child(6){animation-delay:.22s}
