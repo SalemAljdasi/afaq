@@ -7,14 +7,19 @@
 <title>مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%238b5cf6'/%3E%3Cpath d='M24 8 L40 38 H32 L24 20 L16 38 H8 Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<script>/* شبكة أمان: إن فشل app.js لأي سبب، أظهر كل المحتوى بدل صفحة فارغة */
+(function(){function appFailed(){var g=document.getElementById('productsGrid');return !g||g.children.length===0;}
+function showAll(){if(!document.querySelector('.reveal.visible')||appFailed()){document.documentElement.classList.add('reveal-fallback');}}
+window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout(showAll,5000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 </head>
 <body>
 
-<!-- ======= الترويسة ======= -->
+<!-- ======= الترويسة — كبسولة زجاجية عائمة ======= -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="مجموعة آفاق الرقمية">
@@ -52,25 +57,40 @@
 
 <main id="top">
 
-  <!-- ======= الواجهة الرئيسية ======= -->
+  <!-- ======= الواجهة الرئيسية — منشور زجاجي حي ======= -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <p class="hero-eyebrow">شركة يمنية &bull; ثلاث علامات متخصصة &bull; رؤية واحدة</p>
-      <h1>نبني حضورك الرقمي&hellip;<br><span class="gold">ونحميه، ونبيعه لك.</span></h1>
-      <p class="hero-lead">مجموعة آفاق الرقمية تجمع ثلاث علامات متخصصة: التسويق الرقمي وإدارة المنصات، والأمن الرقمي والحماية التقنية، والتجارة الإلكترونية — منظومة واحدة متكاملة تنمّي أعمالك من أول إعلان حتى إتمام البيع.</p>
-      <div class="hero-cta">
-        <a href="#store" class="btn btn-gold">تسوّق الآن</a>
-        <a href="#packages" class="btn btn-outline">استكشف الباقات</a>
-        <a href="#idea" class="btn btn-text">تعرّف على فكرتنا</a>
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="eyebrow-dot"></span>شركة يمنية &bull; ثلاث علامات متخصصة &bull; رؤية واحدة</p>
+        <h1>نبني حضورك الرقمي&hellip;<br><span class="grad">ونحميه، ونبيعه لك.</span></h1>
+        <p class="hero-lead">مجموعة آفاق الرقمية تجمع ثلاث علامات متخصصة: التسويق الرقمي وإدارة المنصات، والأمن الرقمي والحماية التقنية، والتجارة الإلكترونية — منظومة واحدة متكاملة تنمّي أعمالك من أول إعلان حتى إتمام البيع.</p>
+        <div class="hero-cta">
+          <a href="#store" class="btn btn-gold magnetic">تسوّق الآن</a>
+          <a href="#packages" class="btn btn-outline magnetic">استكشف الباقات</a>
+          <a href="#idea" class="btn btn-text">تعرّف على فكرتنا</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong data-count="3">3</strong><span>علامات متخصصة</span></div>
+          <div class="stat"><strong data-count="5">5</strong><span>شركاء مؤسسون</span></div>
+          <div class="stat"><strong data-count="9">9</strong><span>باقات خدمات</span></div>
+          <div class="stat"><strong data-count="6">6</strong><span>خدمات رئيسية</span></div>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><strong>3</strong><span>علامات متخصصة</span></div>
-        <div class="stat"><strong>5</strong><span>شركاء مؤسسون</span></div>
-        <div class="stat"><strong>9</strong><span>باقات خدمات</span></div>
-        <div class="stat"><strong>6</strong><span>خدمات رئيسية</span></div>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hero-gem">
+          <div class="gem-glow"></div>
+          <div class="gem-ring"></div>
+          <div class="gem-core"><i class="gem-facet f1"></i><i class="gem-facet f2"></i><i class="gem-facet f3"></i><i class="gem-shine"></i></div>
+          <div class="gem-shard s1"></div>
+          <div class="gem-shard s2"></div>
+        </div>
+        <div class="hero-visual-chip chip-1">آفاق ميديا</div>
+        <div class="hero-visual-chip chip-2">آفاق شيلد</div>
+        <div class="hero-visual-chip chip-3">آفاق ستور</div>
       </div>
     </div>
+    <a class="hero-scroll" href="#idea" aria-label="مرّر للأسفل"><span></span></a>
   </section>
 
   <!-- ======= شريط العروض ======= -->
@@ -81,24 +101,27 @@
     </div>
   </div>
 
-  <!-- ======= فكرتنا ======= -->
+  <!-- ======= فكرتنا — بيان يمتلئ مع التمرير ======= -->
   <section class="section" id="idea">
     <div class="container">
       <div class="section-head reveal">
         <p class="section-eyebrow">فكرتنا</p>
-        <h2>شركة أمّ بثلاثة أذرع، ورؤية واحدة</h2>
+        <h2 class="manifesto" id="manifestoTitle">شركة أمّ بثلاثة أذرع، ورؤية واحدة</h2>
         <p class="section-sub">نبني مشروعًا تجاريًا مستدامًا وقابلًا للتوسع، نقدّم خدمات احترافية للسوق المحلي، وننوّع مصادر الإيراد، ونبني قاعدة عملاء وشراكات تجارية — بعوائد عادلة وفق مساهمة كل شريك ودوره.</p>
       </div>
       <div class="idea-grid">
         <article class="idea-card reveal">
+          <span class="idea-num">٠١</span>
           <h3>لماذا ثلاث علامات؟</h3>
           <p>لأن العميل يحتاج التسويق والحماية والبيع معًا. بدل أن يتعامل مع ثلاث جهات، يجد عندنا منظومة واحدة: نُسوّق له، ونحمي حساباته وأنظمته، ونبيع منتجاته — بتنسيق كامل بين الفرق الثلاثة.</p>
         </article>
         <article class="idea-card reveal">
+          <span class="idea-num">٠٢</span>
           <h3>لمن نعمل؟</h3>
           <p>للأفراد والمتاجر والشركات والمؤسسات الإعلامية في السوق المحلي: من يريد صفحة قوية، أو حملة إعلانية ناجحة، أو حسابات مؤمّنة، أو متجرًا إلكترونيًا يبيع على مدار الساعة.</p>
         </article>
         <article class="idea-card reveal">
+          <span class="idea-num">٠٣</span>
           <h3>كيف نعمل؟</h3>
           <p>فريق متخصص لكل علامة، وإدارة موحّدة للشركة الأم تتولى التخطيط والمالية والتنسيق. شفافية كاملة: تقارير شهرية، وعقود موثّقة، وحسابات مالية مستقلة.</p>
         </article>
@@ -116,6 +139,7 @@
       </div>
       <div class="brands-grid">
         <article class="brand-card brand-media reveal">
+          <span class="brand-num" aria-hidden="true">٠١</span>
           <div class="brand-icon" aria-hidden="true">◈</div>
           <h3>آفاق ميديا</h3>
           <p class="brand-tag">التسويق الرقمي وإدارة المنصات</p>
@@ -123,6 +147,7 @@
           <a href="#packages" class="brand-link" data-package-filter="ads">باقات الإعلان ←</a>
         </article>
         <article class="brand-card brand-shield reveal">
+          <span class="brand-num" aria-hidden="true">٠٢</span>
           <div class="brand-icon" aria-hidden="true">⬢</div>
           <h3>آفاق شيلد</h3>
           <p class="brand-tag">الأمن الرقمي والحماية التقنية</p>
@@ -130,6 +155,7 @@
           <a href="#packages" class="brand-link" data-package-filter="security">باقات الحماية ←</a>
         </article>
         <article class="brand-card brand-store reveal">
+          <span class="brand-num" aria-hidden="true">٠٣</span>
           <div class="brand-icon" aria-hidden="true">▣</div>
           <h3>آفاق ستور</h3>
           <p class="brand-tag">التجارة الإلكترونية والمتجر</p>
@@ -140,7 +166,7 @@
     </div>
   </section>
 
-  <!-- ======= خدماتنا ======= -->
+  <!-- ======= خدماتنا — قائمة تحريرية مرقّمة ======= -->
   <section class="section" id="services">
     <div class="container">
       <div class="section-head reveal">
@@ -148,12 +174,12 @@
         <h2>ست خدمات تغطي حضورك الرقمي كاملًا</h2>
       </div>
       <div class="services-grid">
-        <article class="service-card reveal"><h3>إدارة صفحات التواصل</h3><p>إدارة احترافية لصفحاتك: نشر منتظم، محتوى جذاب، ردّ على التعليقات والرسائل، وتقارير أداء شهرية.</p></article>
-        <article class="service-card reveal"><h3>الدعاية والإعلان الرقمي</h3><p>حملات إعلانية ممولة مستهدفة على فيسبوك وإنستغرام وغيرهما، مع تحسين مستمر لخفض التكلفة ورفع المبيعات.</p></article>
-        <article class="service-card reveal"><h3>التأمين الرقمي والحماية</h3><p>فحص أمني شامل لحساباتك وأنظمتك، تأمين ضد الاختراق، واسترجاع الحسابات المخترقة.</p></article>
-        <article class="service-card reveal"><h3>تصميم الهوية والمحتوى</h3><p>شعارات وهويات بصرية، تصاميم منشورات، وفيديوهات قصيرة تعكس علامتك التجارية بأسلوب احترافي.</p></article>
-        <article class="service-card reveal"><h3>إطلاق المتاجر الإلكترونية</h3><p>نبني لك متجرك الإلكتروني ونجهّز منتجاتك وطرق الطلب والدفع، ونديره معك حتى يبيع باستمرار.</p></article>
-        <article class="service-card reveal"><h3>التدريب والاستشارات</h3><p>دورات عملية في التسويق الرقمي والسلامة الرقمية لفريقك، واستشارات لتطوير حضورك الرقمي.</p></article>
+        <article class="service-card reveal"><span class="service-num">01</span><h3>إدارة صفحات التواصل</h3><p>إدارة احترافية لصفحاتك: نشر منتظم، محتوى جذاب، ردّ على التعليقات والرسائل، وتقارير أداء شهرية.</p></article>
+        <article class="service-card reveal"><span class="service-num">02</span><h3>الدعاية والإعلان الرقمي</h3><p>حملات إعلانية ممولة مستهدفة على فيسبوك وإنستغرام وغيرهما، مع تحسين مستمر لخفض التكلفة ورفع المبيعات.</p></article>
+        <article class="service-card reveal"><span class="service-num">03</span><h3>التأمين الرقمي والحماية</h3><p>فحص أمني شامل لحساباتك وأنظمتك، تأمين ضد الاختراق، واسترجاع الحسابات المخترقة.</p></article>
+        <article class="service-card reveal"><span class="service-num">04</span><h3>تصميم الهوية والمحتوى</h3><p>شعارات وهويات بصرية، تصاميم منشورات، وفيديوهات قصيرة تعكس علامتك التجارية بأسلوب احترافي.</p></article>
+        <article class="service-card reveal"><span class="service-num">05</span><h3>إطلاق المتاجر الإلكترونية</h3><p>نبني لك متجرك الإلكتروني ونجهّز منتجاتك وطرق الطلب والدفع، ونديره معك حتى يبيع باستمرار.</p></article>
+        <article class="service-card reveal"><span class="service-num">06</span><h3>التدريب والاستشارات</h3><p>دورات عملية في التسويق الرقمي والسلامة الرقمية لفريقك، واستشارات لتطوير حضورك الرقمي.</p></article>
       </div>
     </div>
   </section>
@@ -176,7 +202,7 @@
     </div>
   </section>
 
-  <!-- ======= المتجر ======= -->
+  <!-- ======= المتجر — تصفّح مكاني: بطاقات تميل مع المؤشر ======= -->
   <section class="section" id="store">
     <div class="container">
       <div class="section-head reveal">
@@ -221,7 +247,7 @@
           <li><strong>الموقع:</strong> مأرب، اليمن</li>
           <li><strong>أوقات العمل:</strong> السبت – الخميس، 9 صباحًا – 9 مساءً</li>
         </ul>
-        <a class="btn btn-whatsapp" id="waDirectBtn" href="#" target="_blank" rel="noopener">مراسلة واتساب مباشرة</a>
+        <a class="btn btn-whatsapp magnetic" id="waDirectBtn" href="#" target="_blank" rel="noopener">مراسلة واتساب مباشرة</a>
       </div>
       <form class="contact-form reveal" id="contactForm">
         <h3>أرسل طلبك أو استفسارك</h3>
@@ -429,5 +455,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/app.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>
