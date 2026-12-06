@@ -30,8 +30,11 @@
   --shadow:0 24px 60px rgba(0,0,0,.55);
   --shadow-sm:0 10px 28px rgba(0,0,0,.4);
   --glass:rgba(255,255,255,.04);
-  --font-head:'Cairo',sans-serif;
-  --font-body:'IBM Plex Sans Arabic',sans-serif;
+  /* v5: زوج خطوط جديد من جولة القدرات 2 — El Messiri للعناوين، Tajawal
+     للنصوص، Cinzel للمسة اللاتينية الفاخرة (Cairo وIBM Plex تبقيان بديلين). */
+  --font-head:'El Messiri','Cairo',sans-serif;
+  --font-body:'Tajawal','IBM Plex Sans Arabic',sans-serif;
+  --font-latin:'Cinzel',serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -800,4 +803,53 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
   .dash-pane.pane-enter > *:nth-child(4){animation-delay:.11s}
   .dash-pane.pane-enter > *:nth-child(5){animation-delay:.14s}
   .dash-pane.pane-enter > *:nth-child(n+6){animation-delay:.17s}
+}
+
+/* ==========================================================================
+   تطوير v5 — رفع مستوى v4 بأصول جولة القدرات 2 (خطوط + مؤثرات)
+   الهوية «زجاج الهاوية» كما هي (كحلي/بنفسجي/خوخي) — الجديد هو الخط
+   واللمسات فقط. كلها transform/opacity، 0.25–0.7s، بلا مكتبات.
+   - الخط: El Messiri للعناوين + Tajawal للنصوص + Cinzel لاتيني فاخر.
+   - اللمعة (fx-shine من effects.css): تمرّ على الأزرار الذهبية والبطاقات
+     وصور المنتجات عند التحويم.
+   - حلقة مدارية منقّطة حول الجوهرة بنقطة مضيئة تدور ببطء (عكس اتجاه حلقة v2).
+   - قسم جديد «رحلة العميل»: 3 خطوات بخط مموّه يربطها + دخول متدرج.
+   ========================================================================== */
+
+/* ---------- الخط اللاتيني الفاخر ---------- */
+.brand-text small{font-family:var(--font-latin);letter-spacing:.3em}
+
+/* ---------- لمعة التحويم (fx-shine) ---------- */
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(-130%);transition:transform .6s ease;pointer-events:none;border-radius:inherit}
+.btn-gold:hover::before{transform:translateX(130%)}
+.idea-card,.offer-card,.journey-step{position:relative;overflow:hidden}
+.idea-card::after,.offer-card::after,.journey-step::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-130%);transition:transform .6s ease;pointer-events:none;border-radius:inherit}
+.idea-card:hover::after,.offer-card:hover::after,.journey-step:hover::after{transform:translateX(130%)}
+.product-img::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.32) 50%,transparent 58%);transform:translateX(-130%);transition:transform .6s ease;pointer-events:none}
+.product-card:hover .product-img::before{transform:translateX(130%)}
+
+/* ---------- حلقة مدارية حول الجوهرة ---------- */
+.gem-orbit{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spinRev 46s linear infinite}
+.gem-orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--peach);box-shadow:0 0 14px var(--peach)}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+
+/* ---------- قسم «رحلة العميل» ---------- */
+.journey-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.journey-line{position:absolute;top:44px;inset-inline:14%;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--ice) 55%,var(--peach));opacity:.5}
+.journey-step{background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius);padding:30px 24px 26px;text-align:center;backdrop-filter:blur(12px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.journey-step:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.45);box-shadow:var(--shadow-sm)}
+/* دخول متدرج (fx-stagger من effects.css — 0.08s بين كل خطوة) */
+.journey-step:nth-of-type(1){transition-delay:.02s}
+.journey-step:nth-of-type(2){transition-delay:.1s}
+.journey-step:nth-of-type(3){transition-delay:.18s}
+.journey-num{display:flex;align-items:center;justify-content:center;width:88px;height:88px;margin:0 auto 16px;border-radius:50%;font-family:var(--font-head);font-size:26px;font-weight:700;color:var(--violet);background:rgba(10,12,31,.7);border:1px solid rgba(167,139,250,.5);box-shadow:0 0 0 6px rgba(167,139,250,.08),0 10px 26px rgba(0,0,0,.4)}
+.journey-step:nth-of-type(2) .journey-num{color:var(--ice);border-color:rgba(125,211,252,.5);box-shadow:0 0 0 6px rgba(125,211,252,.08),0 10px 26px rgba(0,0,0,.4)}
+.journey-step:nth-of-type(3) .journey-num{color:var(--peach);border-color:rgba(253,186,116,.5);box-shadow:0 0 0 6px rgba(253,186,116,.08),0 10px 26px rgba(0,0,0,.4)}
+.journey-latin{display:block;font-family:var(--font-latin);font-size:12px;letter-spacing:.34em;font-weight:600;color:var(--muted-2);margin-bottom:8px}
+.journey-step h3{font-size:21px}
+.journey-step p{color:var(--muted);margin:0}
+@media (max-width:620px){
+  .journey-grid{grid-template-columns:1fr}
+  .journey-line{top:60px;bottom:60px;inset-inline:auto;inset-inline-start:50%;width:2px;height:auto;background:linear-gradient(180deg,var(--violet),var(--ice) 55%,var(--peach))}
 }
