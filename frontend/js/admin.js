@@ -20,6 +20,34 @@
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
 
+  /* ---------- تلميع v4: طيّ الشريط + تتابع العرض (من ريل Code & Chill) ----------
+     تقليد فانيليا لتأثير Flip في الريل (GSAP + clip-path، 0.62s): عند تبديل
+     عرض اللوحة ينطوي الشريط الجانبي من حافته (clip-path في CSS) وتتتابع
+     عناصر العرض الجديد بخفة. تجميلي فقط — لا يمسّ أي منطق. */
+  function playDashFold() {
+    try {
+      if (reduceMotion) return;
+      if (window.matchMedia && window.matchMedia('(max-width:960px)').matches) return; /* الجوال: درج منزلق — بلا طيّ */
+      var sb = document.getElementById('dashSidebar');
+      if (!sb) return;
+      sb.classList.remove('dash-folding');
+      void sb.offsetWidth; /* إعادة تشغيل الحركة */
+      sb.classList.add('dash-folding');
+      setTimeout(function () { sb.classList.remove('dash-folding'); }, 700);
+    } catch (e) { /* تجميلي فقط */ }
+  }
+  function playPaneEnter(tab) {
+    try {
+      if (reduceMotion) return;
+      var pane = document.getElementById('dashPane-' + tab);
+      if (!pane) return;
+      pane.classList.remove('pane-enter');
+      void pane.offsetWidth; /* إعادة تشغيل الحركة */
+      pane.classList.add('pane-enter');
+      setTimeout(function () { pane.classList.remove('pane-enter'); }, 900);
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
   var CAT_LABELS = { perfumes: 'عطور', clothes: 'ملابس وأزياء', electronics: 'إلكترونيات', accessories: 'إكسسوارات' };
   function catLabel(c) {
     try { if (typeof CAT_LABELS !== 'undefined' && CAT_LABELS[c]) return CAT_LABELS[c]; } catch (e) { /* ignore */ }
@@ -540,6 +568,8 @@
       openDashboard = function () {
         _openDashboard();
         try { switchDashTab('overview'); } catch (e) { /* ignore */ }
+        playDashFold();
+        setTimeout(function () { playPaneEnter('overview'); }, 60);
         positionDashIndicator();
         refreshOverview();
         refreshBoard();
@@ -574,8 +604,10 @@
         if (!btn) return;
         closeSidebarDrawer();
         var tab = btn.getAttribute('data-dash-tab');
+        playDashFold();
         setTimeout(function () {
           positionDashIndicator();
+          playPaneEnter(tab);
           if (tab === 'overview') refreshOverview();
           if (tab === 'orders') refreshBoard();
         }, 60);
@@ -600,11 +632,14 @@
       var goProducts = $('#ovBestGoProducts');
       if (goProducts) goProducts.addEventListener('click', function () {
         try { switchDashTab('products'); } catch (e) { /* ignore */ }
+        playDashFold();
+        setTimeout(function () { playPaneEnter('products'); }, 60);
       });
       var goOrders = $('#ovLatestGoOrders');
       if (goOrders) goOrders.addEventListener('click', function () {
         try { switchDashTab('orders'); } catch (e) { /* ignore */ }
-        setTimeout(refreshBoard, 60);
+        playDashFold();
+        setTimeout(function () { refreshBoard(); playPaneEnter('orders'); }, 60);
       });
       initKanbanDrag();
       positionDashIndicator();
@@ -625,6 +660,8 @@
       var dash = $('#dashboard');
       if (dash && !dash.hidden) {
         try { switchDashTab('overview'); } catch (e) { /* ignore */ }
+        playDashFold();
+        setTimeout(function () { playPaneEnter('overview'); }, 60);
         positionDashIndicator();
         refreshOverview();
         refreshBoard();
