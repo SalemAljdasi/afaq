@@ -103,6 +103,9 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-btn.open span:nth-child(2){opacity:0}
 .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* v6: رأس درج الجوال وخلفيته — مخفيان على سطح المكتب */
+.nav-drawer-head{display:none}
+.nav-overlay{display:none}
 
 /* ---------- الواجهة الرئيسية — منشور زجاجي حي ---------- */
 .hero{position:relative;overflow:hidden;padding:72px 0 84px}
@@ -160,7 +163,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 @keyframes shimmer{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 .offers-bar-inner{display:flex;align-items:center;gap:12px;padding:12px 22px;position:relative;z-index:1}
 .offers-bar-label{font-weight:700;font-size:13px;background:#0a0618;color:#c4b5fd;border-radius:999px;padding:4px 12px;flex-shrink:0}
-.offers-bar-text{font-weight:700;font-size:15px}
+.offers-bar-text{font-weight:700;font-size:15px;min-width:0}
 
 /* ---------- بطاقات زجاجية ---------- */
 .idea-grid,.brands-grid{display:grid;gap:18px}
@@ -237,8 +240,8 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 
 /* ---------- المتجر — بطاقات تميل مع المؤشر ---------- */
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
-.product-card{background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s;backdrop-filter:blur(12px);transform-style:preserve-3d;will-change:transform}
-.product-card:hover{border-color:rgba(167,139,250,.5);box-shadow:var(--shadow)}
+.product-card{position:relative;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s;backdrop-filter:blur(8px) saturate(120%) brightness(1.05);-webkit-backdrop-filter:blur(8px) saturate(120%) brightness(1.05);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30);transform-style:preserve-3d;will-change:transform}
+.product-card:hover{border-color:rgba(167,139,250,.5);box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30)}
 .product-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(125,211,252,.12) 50%,rgba(253,186,116,.22)),radial-gradient(220px 140px at 50% 40%,rgba(167,139,250,.35),transparent 70%),#0a0d1f}
 .product-img::after{content:"آفاق";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:44px;font-weight:900;color:rgba(255,255,255,.14);pointer-events:none}
 .product-img img{position:relative;z-index:1}
@@ -258,8 +261,8 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 
 /* ---------- العروض ---------- */
 .offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.offer-card{background:linear-gradient(135deg,rgba(253,186,116,.13),var(--glass));border:1px solid rgba(253,186,116,.35);border-radius:var(--radius);padding:26px;backdrop-filter:blur(12px);transition:transform .3s,box-shadow .3s}
-.offer-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.offer-card{background:linear-gradient(135deg,rgba(253,186,116,.13),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:26px;backdrop-filter:blur(8px) saturate(120%) brightness(1.05);-webkit-backdrop-filter:blur(8px) saturate(120%) brightness(1.05);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30);transition:transform .3s,box-shadow .3s}
+.offer-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30)}
 .offer-card .offer-discount{font-family:var(--font-head);font-size:34px;font-weight:900;color:var(--peach)}
 .offer-card h3{font-size:19px;margin:6px 0}
 .offer-card p{color:var(--muted);margin:0 0 14px}
@@ -384,6 +387,11 @@ html{scroll-behavior:smooth;scroll-padding-top:104px}
    خفيف 0.98 حتى يكون الدخول مرئيًا فعلًا لا همسة خافتة. */
 .reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
 .reveal.visible{opacity:1;transform:none}
+/* v6 — الزجاج السائل: التشبّع 120% ← 180% عند دخول البطاقة (الزجاج «يستيقظ»).
+   القاعدة مركّبة هنا لأن transition الخاص بـ .reveal كان سيُلغي انتقال
+   backdrop-filter لو وُضعت في .product-card وحدها. */
+.product-card.visible,.offer-card.visible{backdrop-filter:blur(8px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.1)}
+.product-card.reveal,.offer-card.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,border-color .3s,box-shadow .3s}
 /* رؤوس الأقسام: ستارة تُرفع من الأسفل عند الدخول (mask/clip reveal) — يرتفع
    الغطاء من الأسفل إلى الأعلى فيكشف العنوان كاملًا مع حركته. */
 .section-head.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),clip-path .7s cubic-bezier(.22,.61,.36,1)}
@@ -404,10 +412,23 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
   .idea-grid,.brands-grid,.packages-grid,.products-grid,.offers-grid{grid-template-columns:repeat(2,1fr)}
   .services-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:30px}
-  .main-nav{position:fixed;top:88px;inset-inline:0;background:rgba(10,12,31,.97);border:1px solid var(--line);border-radius:20px;margin:0 14px;flex-direction:column;padding:14px 20px 20px;display:none;z-index:70;backdrop-filter:blur(18px)}
-  .main-nav.open{display:flex}
-  .main-nav a{padding:12px 10px;border-bottom:1px solid var(--line-soft);border-radius:0}
+  /* v6: درج جوال حقيقي بطول الشاشة — ينزلق من جهة زر القائمة (inline-end) */
+  .main-nav{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,88vw);height:100vh;height:100dvh;max-height:100dvh;background:rgba(10,12,31,.97);border-inline-start:1px solid var(--line);border-radius:0;margin:0;flex-direction:column;gap:0;padding:0 0 24px;display:flex;z-index:96;backdrop-filter:blur(18px);transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.5);visibility:hidden}
+  [dir="rtl"] .main-nav{transform:translateX(-105%)}
+  .main-nav.open{transform:translateX(0)!important;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+  .main-nav a{padding:14px 22px;border-bottom:1px solid var(--line-soft);border-radius:0;min-height:48px;display:flex;align-items:center;font-size:16px}
+  .main-nav a:last-of-type{border-bottom:0}
   .menu-btn{display:flex}
+  /* رأس الدرج: العلامة + زر إغلاق واضح */
+  .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line-soft);margin-bottom:8px}
+  .nav-drawer-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:16px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-drawer-brand .brand-mark{width:36px;height:36px;border-radius:11px;flex-shrink:0}
+  .nav-drawer-brand .brand-mark svg{width:30px;height:30px}
+  .nav-close-btn{flex-shrink:0}
+  /* خلفية الدرج + قفل تمرير الصفحة أثناء فتحه */
+  .nav-overlay{display:block;position:fixed;inset:0;background:rgba(3,4,10,.62);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:94}
+  .nav-overlay.show{opacity:1;pointer-events:auto}
+  body.nav-open{overflow:hidden}
   #partnerLoginBtn{display:none}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
@@ -421,6 +442,27 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
   .footer-grid{grid-template-columns:1fr}
   .brand-text small{display:none}
   .site-header{margin:10px 10px 0;top:10px}
+  /* v6: الترويسة كانت أعرض من الشاشة (العلامة + الأزرار + الفجوات) فدفعت
+     الأزرار خارج الحافة وخلقت فيضًا أفقيًا يقطع العلامة عند التمرير */
+  .site-header .container{padding:0 14px}
+  .header-inner{gap:10px;min-height:60px}
+  .header-actions{gap:8px}
+  .brand{gap:9px;min-width:0}
+  .site-header .brand-mark{width:38px;height:38px;border-radius:12px}
+  .site-header .brand-mark svg{width:32px;height:32px}
+  .brand-text{min-width:0}
+  .brand-text strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* v6: العنوان الرئيسي أصغر قليلًا ليتنفس داخل الشاشة */
+  .hero h1{font-size:clamp(30px,8.5vw,44px);line-height:1.35;overflow-wrap:break-word}
+  .hero-copy{min-width:0}
+  /* v6: شريط العروض يتكدّس عموديًا بدل قصّ النص على الجانبين */
+  .offers-bar-inner{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 16px}
+  .offers-bar-text{font-size:14px;line-height:1.7}
+}
+@media (max-width:380px){
+  /* v6: على الشاشات الضيقة جدًا تُخفى علامة الشعار ويبقى نص العلامة */
+  .site-header{margin:8px 8px 0;top:8px}
+  .site-header .brand-mark{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -674,7 +716,9 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.to-top{transition:opacity .01ms}}
 
 /* ---------- مؤشر القائمة المنزلق (عام) ---------- */
-.main-nav{position:relative}
+/* v6: position:relative للسطح المكتبي فقط — على الجوال يحوّل القائمة إلى
+   درج منزلق، والقاعدة العامة هنا كانت تلغي position:fixed الخاص بها */
+@media (min-width:961px){.main-nav{position:relative}}
 .nav-indicator{position:absolute;top:50%;transform:translateY(-50%);height:36px;border-radius:999px;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.38);transition:left .35s cubic-bezier(.22,.61,.36,1),width .35s cubic-bezier(.22,.61,.36,1),opacity .25s;pointer-events:none;opacity:0}
 .main-nav a.active-link{color:var(--text)}
 
@@ -717,13 +761,13 @@ main{overflow-x:clip}
 @media (max-width:960px){
   .nav-indicator{display:none}
   .main-nav.open a{animation:menuLinkIn .4s cubic-bezier(.22,.61,.36,1) backwards}
-  .main-nav.open a:nth-child(1){animation-delay:.02s}
-  .main-nav.open a:nth-child(2){animation-delay:.05s}
-  .main-nav.open a:nth-child(3){animation-delay:.08s}
-  .main-nav.open a:nth-child(4){animation-delay:.11s}
-  .main-nav.open a:nth-child(5){animation-delay:.14s}
-  .main-nav.open a:nth-child(6){animation-delay:.17s}
-  .main-nav.open a:nth-child(7){animation-delay:.2s}
+  .main-nav.open a:nth-of-type(1){animation-delay:.02s}
+  .main-nav.open a:nth-of-type(2){animation-delay:.05s}
+  .main-nav.open a:nth-of-type(3){animation-delay:.08s}
+  .main-nav.open a:nth-of-type(4){animation-delay:.11s}
+  .main-nav.open a:nth-of-type(5){animation-delay:.14s}
+  .main-nav.open a:nth-of-type(6){animation-delay:.17s}
+  .main-nav.open a:nth-of-type(7){animation-delay:.2s}
 }
 @keyframes menuLinkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -852,4 +896,86 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 @media (max-width:620px){
   .journey-grid{grid-template-columns:1fr}
   .journey-line{top:60px;bottom:60px;inset-inline:auto;inset-inline-start:50%;width:2px;height:auto;background:linear-gradient(180deg,var(--violet),var(--ice) 55%,var(--peach))}
+}
+
+/* ==========================================================================
+   v6 — TOP 5 من دليل الإبداع الليلي (بحث 2026-12-07):
+   1) طيران المنتج إلى السلة (CartGlide + FLIP)
+   2) الشريط السفلي الزجاجي للجوال (NovaNav + MagnetNav + زجاج سائل)
+   3) الزجاج السائل على بطاقات المتجر (الطبقات 1–4 — بلا مكتبة، بلا انكسار SVG)
+   4) الأزرار القابلة للمس + CopyFlip (صح تُرسم بـ stroke-dashoffset)
+   كلها transform/opacity فقط، 0.4–0.7s، لا تحجب النقر أبدًا، وتُحترم
+   prefers-reduced-motion. لا تغيير في app.js أو config.js.
+   ========================================================================== */
+
+/* ---------- 1) طيران المنتج إلى السلة ---------- */
+.fly-clone{position:fixed;z-index:999;pointer-events:none;will-change:transform;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.fly-clone img,.fly-clone .product-img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes cartPulse{0%{transform:scale(1)}35%{transform:scale(1.07)}65%{transform:scale(.97)}100%{transform:scale(1)}}
+.cart-btn.pulse{animation:cartPulse .45s cubic-bezier(.22,1,.36,1)}
+@keyframes countPop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.cart-count.pop,.bottomnav-badge.pop{animation:countPop .3s cubic-bezier(.34,1.56,.64,1)}
+/* الصح تُرسم في التوست (WaveDownload/BellNova) — تُضاف عبر motion.js */
+.toast{display:flex;align-items:center;justify-content:center;gap:10px}
+.toast-check{flex:none;width:20px;height:20px}
+.toast-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:checkDraw .55s .1s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes checkDraw{to{stroke-dashoffset:0}}
+
+/* ---------- 2) الشريط السفلي الزجاجي للجوال ---------- */
+.bottom-nav{position:fixed;bottom:12px;left:12px;right:12px;z-index:70;display:none;height:64px;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.10);backdrop-filter:blur(12px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(12px) saturate(180%) brightness(1.1);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30)}
+.bottomnav-spot{position:absolute;left:0;top:0;width:110px;height:110px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle,rgba(253,186,116,.28),rgba(167,139,250,.12) 45%,transparent 70%);transform:translate(-55px,-55px);z-index:0}
+.bottomnav-indicator{position:absolute;top:8px;bottom:8px;left:0;width:60px;border-radius:20px;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(135deg,rgba(167,139,250,.38),rgba(125,211,252,.38));border:1px solid rgba(167,139,250,.45);transform:translateX(0);transition:transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),opacity .3s}
+.bottomnav-item{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;min-height:48px;-webkit-tap-highlight-color:transparent}
+.bottomnav-item .bnav-ico{position:relative;display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.bottomnav-item.active{color:var(--text)}
+.bottomnav-item.active .bnav-ico{transform:scale(1.05)}
+.bottomnav-item.active .bnav-ico::after{content:"";position:absolute;top:-3px;inset-inline-end:-5px;width:6px;height:6px;border-radius:50%;background:var(--peach);box-shadow:0 0 8px var(--peach)}
+.bottomnav-badge{position:absolute;top:5px;left:calc(50% + 3px);min-width:20px;height:20px;border-radius:999px;background:var(--peach);color:#241505;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;pointer-events:none}
+@keyframes bnavIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+.bottom-nav.bnav-enter .bottomnav-item{animation:bnavIn .5s cubic-bezier(.22,1,.36,1) backwards}
+.bottom-nav.bnav-enter .bottomnav-item:nth-of-type(2){animation-delay:.05s}
+.bottom-nav.bnav-enter .bottomnav-item:nth-of-type(3){animation-delay:.1s}
+.bottom-nav.bnav-enter .bottomnav-item:nth-of-type(4){animation-delay:.15s}
+
+/* ---------- 3) الزجاج السائل — لمعان بطاقة المنتج (الطبقة 4) ---------- */
+.product-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 32%,transparent 55%);mix-blend-mode:screen;pointer-events:none;z-index:3}
+
+/* ---------- 4) الأزرار القابلة للمس: ضغطة 6px + ظل مضغوط (150ms) ---------- */
+.btn[data-add],.btn[data-wa-order],#waChooseNormal,#waChooseBusiness,#waCopyNumber,#checkoutBtn{touch-action:manipulation;transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .15s ease,background .25s,color .25s,border-color .25s}
+.btn[data-add]:active,.btn[data-wa-order]:active,#waChooseNormal:active,#waChooseBusiness:active,#waCopyNumber:active,#checkoutBtn:active{transform:translateY(6px)}
+.btn-gold[data-add]:active,#checkoutBtn:active{box-shadow:0 4px 12px rgba(251,146,60,.28)}
+
+/* ---------- 4ب) CopyFlip — زر «نسخ رقم الواتساب» ---------- */
+#waCopyNumber{position:relative;overflow:hidden;perspective:500px}
+#waCopyNumber .copyflip-icons{position:relative;width:20px;height:20px;flex:none;display:inline-flex}
+#waCopyNumber .copyflip-icons svg{position:absolute;inset:0;width:20px;height:20px}
+#waCopyNumber .copyflip-copy{transition:transform .3s ease,opacity .3s ease}
+#waCopyNumber .copyflip-check{opacity:0;transform:rotateX(-90deg) scale(.5)}
+#waCopyNumber .copyflip-check path{stroke-dasharray:24;stroke-dashoffset:24}
+#waCopyNumber.copied .copyflip-copy{transform:rotateX(90deg) scale(.5);opacity:0}
+#waCopyNumber.copied .copyflip-check{opacity:1;animation:flipCheck .5s cubic-bezier(.34,1.56,.64,1) forwards}
+#waCopyNumber.copied .copyflip-check path{animation:checkDraw .55s .15s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes flipCheck{0%{transform:rotateX(-90deg) scale(.5)}45%{transform:rotateX(20deg) scale(1.2)}70%{transform:rotateX(-8deg) scale(1)}100%{transform:rotateX(0) scale(1)}}
+#waCopyNumber::after{content:"";position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);pointer-events:none}
+#waCopyNumber.copied::after{animation:copyShine .65s ease}
+@keyframes copyShine{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(340%) skewX(-20deg)}}
+
+/* ---------- تخطيط الجوال مع الشريط السفلي (≤960px — نفس نقطة كسر القائمة) ---------- */
+@media (max-width:960px){
+  .bottom-nav{display:flex}
+  body{padding-bottom:96px}
+  .toast{bottom:92px}
+  .to-top{bottom:92px}
+  [data-add],[data-wa-order]{min-height:44px}
+}
+
+/* ---------- prefers-reduced-motion: بلا حركة — المحتوى يظهر فورًا ---------- */
+@media (prefers-reduced-motion:reduce){
+  .toast-check path{animation:none;stroke-dashoffset:0}
+  .cart-btn.pulse,.cart-count.pop,.bottomnav-badge.pop{animation:none}
+  .bottom-nav.bnav-enter .bottomnav-item{animation:none}
+  #waCopyNumber.copied .copyflip-check{animation:none;transform:none}
+  #waCopyNumber.copied .copyflip-check path{animation:none;stroke-dashoffset:0}
+  #waCopyNumber.copied::after{animation:none}
+  .bottomnav-indicator,.bottomnav-spot{transition:none}
 }
