@@ -390,15 +390,291 @@
       if ('IntersectionObserver' in window && sections.length) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
-            if (en.isIntersecting) setActiveNavLink(map[en.target.id]);
+            if (en.isIntersecting) { setActiveNavLink(map[en.target.id]); setActiveBottomNav(en.target.id); }
           });
         }, { rootMargin: '-40% 0px -55% 0px' });
         sections.forEach(function (s) { io.observe(s); });
       }
       window.addEventListener('scroll', function () {
-        if (window.scrollY < 80) setActiveNavLink(null);
+        if (window.scrollY < 80) { setActiveNavLink(null); setActiveBottomNav('top'); }
       }, { passive: true });
       window.addEventListener('resize', function () { setActiveNavLink(activeNavLinkEl); });
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 8) إغلاق قائمة الجوال (زر الإغلاق + الخلفية + Esc) — v6 ---------- */
+  function initNavClose() {
+    try {
+      var nav = document.getElementById('mainNav'),
+          btn = document.getElementById('menuBtn'),
+          closeBtn = document.getElementById('navCloseBtn'),
+          ov = document.getElementById('navOverlay');
+      if (!nav) return;
+      function closeNav() {
+        nav.classList.remove('open');
+        if (btn) btn.classList.remove('open');
+        if (ov) ov.classList.remove('show');
+        document.body.classList.remove('nav-open');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeNav);
+      if (ov) ov.addEventListener('click', closeNav);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+      /* app.js يبدّل .open على القائمة — زامِن الخلفية وقفل التمرير معه */
+      if (ov && 'MutationObserver' in window) {
+        new MutationObserver(function () {
+          var open = nav.classList.contains('open');
+          ov.classList.toggle('show', open);
+          document.body.classList.toggle('nav-open', open);
+          if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      }
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 9) موضع قائمة الجوال: انقلها خارج الترويسة على الجوال — v6 ---------- */
+  /* الترويسة فيها backdrop-filter فيحوّلها إلى مرجع لموضع fixed، فينكسر
+     الدرج (يتموضع نسبة للترويسة لا للشاشة، ويغطيه الـ overlay). بنقل القائمة
+     إلى body على الجوال تصبح كدرج السلة تمامًا: نسبة للشاشة وفوق الخلفية. */
+  function initMobileNavPlacement() {
+    try {
+      var nav = document.getElementById('mainNav'),
+          headerInner = document.querySelector('.header-inner'),
+          actions = document.querySelector('.header-actions'),
+          main = document.getElementById('top');
+      if (!nav || !headerInner || !actions || !main) return;
+      function placeNav() {
+        if (window.innerWidth <= 960) {
+          if (nav.parentNode !== document.body) document.body.insertBefore(nav, main);
+        } else {
+          if (nav.parentNode !== headerInner) headerInner.insertBefore(nav, actions);
+        }
+      }
+      placeNav();
+      window.addEventListener('resize', placeNav);
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 10) طيران المنتج إلى السلة (Fly-to-Cart) — v6 TOP 5 ----------
+     CartGlide + FLIP (دليل الإبداع §1.4 + §5.1): نسخة من صورة المنتج تطير
+     بقوس (5 نقاط WAAPI، 700ms جوال / 1150ms سطح مكتب) إلى السلة، ثم نبضة
+     السلة + قفزة العدّاد + توست بصح مرسومة (انظر initToastCheck).
+     لا يمسّ منطق السلة إطلاقًا (app.js يضيف المنتج؛ هنا الإحساس فقط).
+     حدّ أقصى 3 رحلات متزامنة؛ بطاقات العروض (بلا صورة) تنبض فقط. */
+  var flyCount = 0;
+  function pulseCart() {
+    try {
+      var cartBtn = document.getElementById('cartBtn');
+      var cartCount = document.getElementById('cartCount');
+      var badge = document.getElementById('bottomNavCartCount');
+      if (cartBtn) { cartBtn.classList.remove('pulse'); void cartBtn.offsetWidth; cartBtn.classList.add('pulse'); }
+      if (cartCount) { cartCount.classList.remove('pop'); void cartCount.offsetWidth; cartCount.classList.add('pop'); }
+      if (badge) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
+    } catch (e) { /* تجميلي فقط */ }
+  }
+  function initFlyToCart() {
+    try {
+      var cartBtn = document.getElementById('cartBtn');
+      if (!cartBtn) return;
+      document.addEventListener('click', function (e) {
+        try {
+          var btn = e.target.closest ? e.target.closest('[data-add]') : null;
+          if (!btn) return;
+          if (reduceMotion) return; /* المحتوى يظهر دون حركة */
+          var card = btn.closest('.product-card') || btn.closest('.offer-card');
+          var img = card ? card.querySelector('.product-img img') : null;
+          var source = (img && img.naturalWidth > 0) ? img : (card ? card.querySelector('.product-img') : null);
+          var cr = cartBtn.getBoundingClientRect();
+          if (!source || cr.width === 0) { pulseCart(); return; }
+          if (flyCount >= 3) { pulseCart(); return; }
+          var sr = source.getBoundingClientRect();
+          if (sr.width === 0 || sr.top > window.innerHeight || sr.bottom < 0) { pulseCart(); return; }
+          var dx = (cr.left + cr.width / 2) - (sr.left + sr.width / 2);
+          var dy = (cr.top + cr.height / 2) - (sr.top + sr.height / 2);
+          var mobile = window.innerWidth <= 960;
+          var lift = mobile ? 90 : 140;
+          var dur = mobile ? 700 : 1150;
+          var clone = document.createElement('div');
+          clone.className = 'fly-clone';
+          clone.setAttribute('aria-hidden', 'true');
+          clone.style.left = sr.left + 'px';
+          clone.style.top = sr.top + 'px';
+          clone.style.width = sr.width + 'px';
+          clone.style.height = sr.height + 'px';
+          var inner = source.cloneNode(true);
+          inner.removeAttribute('id');
+          clone.appendChild(inner);
+          document.body.appendChild(clone);
+          flyCount++;
+          var anim = clone.animate([
+            { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: 1, offset: 0 },
+            { transform: 'translate(' + (dx * 0.30) + 'px,' + (dy * 0.30 - lift) + 'px) scale(1.05) rotate(-5deg)', opacity: 1, offset: 0.30 },
+            { transform: 'translate(' + (dx * 0.60) + 'px,' + (dy * 0.65 - lift * 0.5) + 'px) scale(0.92) rotate(7deg)', opacity: 1, offset: 0.60 },
+            { transform: 'translate(' + (dx * 0.85) + 'px,' + (dy * 0.92) + 'px) scale(0.62) rotate(13deg)', opacity: 1, offset: 0.85 },
+            { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0.2) rotate(20deg)', opacity: 0, offset: 1 }
+          ], { duration: dur, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+          var doneCalled = false;
+          function done() {
+            if (doneCalled) return; doneCalled = true;
+            try { clone.remove(); } catch (err) {}
+            flyCount = Math.max(0, flyCount - 1); pulseCart();
+          }
+          if (anim && anim.finished) anim.finished.then(done).catch(done);
+          setTimeout(done, dur + 150); /* شبكة أمان: إزالة حتمية حتى لو تعطّل الوعد */
+        } catch (e) { /* تجميلي فقط */ }
+      });
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 11) الشريط السفلي الزجاجي للجوال — v6 TOP 5 ----------
+     NovaNav + MagnetNav + زجاج سائل (دليل الإبداع §1.2/1.3/1.13/1.14 + §5.2):
+     مؤشر منزلق واحد (translateX فقط) + نقطة خوخية متوهجة + شارة عدّاد
+     السلة + بقعة ضوء تتبع الإصبع. النقر يستخدم ستارة التنقل نفسها. */
+  var BNAV_MAP = { top: 'home', idea: 'home', brands: 'home', journey: 'home', services: 'home', packages: 'store', store: 'store', offers: 'offers', contact: 'contact' };
+  var bnavActiveKey = 'home';
+  function positionBottomNavIndicator() {
+    try {
+      var nav = document.getElementById('bottomNav'), ind = document.getElementById('bottomNavIndicator');
+      if (!nav || !ind) return;
+      if (window.innerWidth > 960) { ind.style.opacity = '0'; return; }
+      var item = nav.querySelector('.bottomnav-item[data-bnav="' + bnavActiveKey + '"]');
+      if (!item) return;
+      var nr = nav.getBoundingClientRect(), ir = item.getBoundingClientRect();
+      ind.style.width = ir.width + 'px';
+      ind.style.transform = 'translateX(' + (ir.left - nr.left) + 'px)';
+      ind.style.opacity = '1';
+    } catch (e) { /* تجميلي فقط */ }
+  }
+  function setActiveBottomNav(sectionId) {
+    try {
+      var key = BNAV_MAP[sectionId] || 'home';
+      if (key === bnavActiveKey) { positionBottomNavIndicator(); return; }
+      bnavActiveKey = key;
+      var nav = document.getElementById('bottomNav');
+      if (!nav) return;
+      nav.querySelectorAll('.bottomnav-item').forEach(function (it) {
+        it.classList.toggle('active', it.getAttribute('data-bnav') === key);
+      });
+      positionBottomNavIndicator();
+    } catch (e) { /* تجميلي فقط */ }
+  }
+  function initBottomNav() {
+    try {
+      var nav = document.getElementById('bottomNav');
+      if (!nav) return;
+      nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = (a.getAttribute('href') || '').slice(1);
+          if (!id || !document.getElementById(id)) return;
+          e.preventDefault();
+          setActiveBottomNav(id);
+          if (!navWipeTo(id)) {
+            var t = document.getElementById(id);
+            if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+      /* بقعة ضوء تتبع الإصبع (لمسة Code XR) — transform فقط */
+      var spot = document.getElementById('bottomNavSpot');
+      if (spot) {
+        nav.addEventListener('pointermove', function (e) {
+          try {
+            var r = nav.getBoundingClientRect();
+            spot.style.transform = 'translate(' + (e.clientX - r.left - 55) + 'px,' + (e.clientY - r.top - 55) + 'px)';
+            spot.style.opacity = '0.9';
+          } catch (err) { /* تجميلي فقط */ }
+        });
+        nav.addEventListener('pointerleave', function () { spot.style.opacity = '0'; });
+      }
+      /* شارة عدّاد السلة — مرآة #cartCount (لا نلمس app.js) */
+      var badge = document.getElementById('bottomNavCartCount');
+      var countEl = document.getElementById('cartCount');
+      function syncBadge() {
+        try {
+          if (!badge || !countEl) return;
+          var n = parseInt(countEl.textContent, 10) || 0;
+          badge.textContent = String(n);
+          badge.hidden = n <= 0;
+        } catch (e) { /* تجميلي فقط */ }
+      }
+      syncBadge();
+      if (countEl && 'MutationObserver' in window) {
+        new MutationObserver(syncBadge).observe(countEl, { childList: true, characterData: true, subtree: true });
+      }
+      if (window.innerWidth <= 960 && !reduceMotion) nav.classList.add('bnav-enter');
+      window.addEventListener('resize', positionBottomNavIndicator);
+      window.addEventListener('load', function () { setTimeout(positionBottomNavIndicator, 350); });
+      setTimeout(positionBottomNavIndicator, 300);
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 12) الصح تُرسم في التوست — v6 TOP 5 ----------
+     WaveDownload/BellNova (§1.11): app.js يكتب نص التوست عبر textContent
+     (فلا نحقن فيه مباشرة) — نراقبه بـ MutationObserver ونُلحق SVG الصح
+     عند توستي النجاح («أُضيف…» و«تم نسخ…»)؛ يُرسم بـ stroke-dashoffset. */
+  var CHECK_SVG = '<svg class="toast-check" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fdba74" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function initToastCheck() {
+    try {
+      var t = document.getElementById('toast');
+      if (!t || !('MutationObserver' in window)) return;
+      new MutationObserver(function () {
+        try {
+          if (!t.classList.contains('show')) return;
+          var msg = (t.textContent || '').trim();
+          if (msg.indexOf('أُضيف') !== 0 && msg.indexOf('تم نسخ') !== 0) return;
+          if (t.querySelector('.toast-check')) return;
+          t.insertAdjacentHTML('beforeend', CHECK_SVG);
+        } catch (e) { /* تجميلي فقط */ }
+      }).observe(t, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 13) CopyFlip — زر «نسخ رقم الواتساب» — v6 TOP 5 ----------
+     CopyFlip حرفيًا (§1.6): الأيقونة تخرج بـ rotateX(90deg)، والصح تدخل
+     بـ flipCheck (ارتداد) + وميض يمسح الزر + تبديل النص، وإعادة ضبط
+     بعد 1600ms. الزر نص فقط في app.js — نحقن الأيقونتين من هنا.
+     ملاحظة صادقة: app.js يغلق مختار الواتساب فور النسخ، فالقلبة تُرى
+     لمحة أثناء تلاشي النافذة؛ التأكيد المرئي الأساسي هو توست «تم نسخ…»
+     بصحه المرسومة (initToastCheck). */
+  function initCopyFlip() {
+    try {
+      var btn = document.getElementById('waCopyNumber');
+      if (!btn) return;
+      var label = (btn.textContent || '').trim() || 'نسخ رقم الواتساب';
+      btn.innerHTML = '<span class="copyflip-icons" aria-hidden="true">' +
+        '<svg class="copyflip-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+        '<svg class="copyflip-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fdba74" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+        '</span><span class="copyflip-text">' + label + '</span>';
+      var textEl = btn.querySelector('.copyflip-text');
+      var resetTimer = null;
+      btn.addEventListener('click', function () {
+        try {
+          if (!reduceMotion) {
+            btn.classList.remove('copied'); void btn.offsetWidth;
+            btn.classList.add('copied');
+          }
+          if (textEl) textEl.textContent = 'تم النسخ';
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.classList.remove('copied');
+            if (textEl) textEl.textContent = label;
+          }, 1600);
+        } catch (e) { /* تجميلي فقط */ }
+      });
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
+  /* ---------- 14) الأزرار القابلة للمس: اهتزاز 8ms عند الضغط — v6 TOP 5 ----------
+     السطح القابل للمس (§2.4): الضغطة 6px نفسها في CSS (:active)؛ هنا
+     الاهتزاز اللمسي فقط، على أزرار السلة/واتساب حصرًا. */
+  function initTouchable() {
+    try {
+      if (!('vibrate' in navigator)) return;
+      document.addEventListener('click', function (e) {
+        try {
+          var t = e.target.closest ? e.target.closest('[data-add],[data-wa-order],#waChooseNormal,#waChooseBusiness,#waCopyNumber,#checkoutBtn') : null;
+          if (t) { try { navigator.vibrate(8); } catch (err) {} }
+        } catch (e2) { /* تجميلي فقط */ }
+      });
     } catch (e) { /* تجميلي فقط */ }
   }
 
@@ -410,4 +686,11 @@
   initBackToTop();
   initNavWipe();
   initNavIndicator();
+  initNavClose();
+  initMobileNavPlacement();
+  initFlyToCart();
+  initBottomNav();
+  initToastCheck();
+  initCopyFlip();
+  initTouchable();
 })();
