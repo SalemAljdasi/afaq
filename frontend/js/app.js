@@ -129,7 +129,9 @@ async function copyWaNumber() {
     try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
     ta.remove();
   }
-  closeWaChooser();
+  /* v7: أبقِ النافذة ~1.6 ثانية ليرى المستخدم قلبة «تم النسخ» كاملةً
+     (كانت تُغلق فورًا فلا تُرى إلا لمحة) — ثم أغلقها وأظهر التوست. */
+  setTimeout(closeWaChooser, 1600);
   toast(ok ? 'تم نسخ رقم الواتساب' : 'الرقم: ' + num);
 }
 function waDisplay() { return (CONFIG.WHATSAPP_NUMBER || '').trim(); }
@@ -210,9 +212,9 @@ function productCard(p) {
   const msg = 'مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد طلب منتج: ' + p.name + ' بسعر ' + fmt(p.price_yer) + '.';
   return '<article class="product-card reveal visible">' +
     '<div class="product-img">' +
-      '<img src="' + esc(p.image_url || '') + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80\'">' +
+      '<img src="' + esc(p.image_url || '') + '" alt="' + esc(p.name) + '" loading="lazy" data-img-fallback="unsplash">' +
       (pct > 0 ? '<span class="product-badge">خصم ' + pct + '%</span>' : '') +
-      (p.is_featured ? '<span class="product-badge featured" style="inset-inline-start:' + (pct > 0 ? '92px' : '12px') + '">مميز</span>' : '') +
+      (p.is_featured ? '<span class="product-badge featured' + (pct > 0 ? ' shifted' : '') + '">مميز</span>' : '') +
     '</div>' +
     '<div class="product-body">' +
       '<span class="product-cat">' + esc(CAT_LABELS[p.category] || p.category) + '</span>' +
@@ -222,7 +224,7 @@ function productCard(p) {
         '<div class="product-price">' + (p.old_price_yer ? '<del>' + fmt(p.old_price_yer) + '</del>' : '') + fmt(p.price_yer) + '</div>' +
         '<button class="btn btn-gold btn-sm" data-add="' + esc(String(p.id)) + '">أضف إلى السلة</button>' +
       '</div>' +
-      '<a class="btn btn-ghost btn-sm" style="margin-top:10px" data-wa-order href="' + waLink(msg) + '" target="_blank" rel="noopener">اطلب مباشرة واتساب</a>' +
+      '<a class="btn btn-ghost btn-sm product-wa" data-wa-order href="' + waLink(msg) + '" target="_blank" rel="noopener">اطلب مباشرة واتساب</a>' +
     '</div>' +
   '</article>';
 }
@@ -280,7 +282,7 @@ function renderCart() {
   } else {
     box.innerHTML = state.cart.map(i =>
       '<div class="cart-item">' +
-        '<img src="' + esc(i.image_url || '') + '" alt="" onerror="this.style.display=\'none\'">' +
+        '<img src="' + esc(i.image_url || '') + '" alt="" data-img-hide="display">' +
         '<div class="cart-item-info"><strong>' + esc(i.name) + '</strong><span>' + fmt(i.price_yer) + '</span></div>' +
         '<div class="qty"><button data-dec="' + esc(String(i.id)) + '" aria-label="إنقاص">−</button><strong>' + i.qty + '</strong><button data-inc="' + esc(String(i.id)) + '" aria-label="زيادة">+</button></div>' +
       '</div>'
@@ -456,13 +458,13 @@ async function loadAdminProducts() {
   if (!list.length) { box.innerHTML = '<p class="dash-hint">لا توجد منتجات بعد — أضف أول منتج من الزر أعلاه.</p>'; return; }
   box.innerHTML = list.map(p =>
     '<div class="admin-product">' +
-      '<img src="' + esc(p.image_url || '') + '" alt="" onerror="this.style.display=\'none\'">' +
+      '<img src="' + esc(p.image_url || '') + '" alt="" data-img-hide="display">' +
       '<div class="ap-info"><strong>' + esc(p.name) + '</strong><span>' + esc(CAT_LABELS[p.category] || p.category) + ' • ' + fmt(p.price_yer) + (p.old_price_yer ? ' • كان ' + fmt(p.old_price_yer) : '') + (p.is_hidden ? ' • مخفي' : '') + (p.is_featured ? ' • مميز' : '') + '</span></div>' +
       '<div class="ap-actions">' +
         '<button class="btn btn-ghost btn-sm" data-edit-product="' + esc(String(p.id)) + '">تعديل</button>' +
         '<button class="btn btn-ghost btn-sm" data-toggle-hide="' + esc(String(p.id)) + '">' + (p.is_hidden ? 'إظهار' : 'إخفاء') + '</button>' +
         '<button class="btn btn-ghost btn-sm" data-toggle-feat="' + esc(String(p.id)) + '">' + (p.is_featured ? 'إلغاء التمييز' : 'تمييز') + '</button>' +
-        '<button class="btn btn-ghost btn-sm" data-del-product="' + esc(String(p.id)) + '" style="color:var(--red)">حذف</button>' +
+        '<button class="btn btn-ghost btn-sm text-red" data-del-product="' + esc(String(p.id)) + '">حذف</button>' +
       '</div>' +
     '</div>'
   ).join('');

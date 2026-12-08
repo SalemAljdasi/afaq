@@ -195,7 +195,7 @@
     box.innerHTML = list.map(function (p) {
       var price = p.priceText || fmt(p.price_yer);
       return '<div class="ov-best-row">' +
-        '<img class="ov-thumb" src="' + esc(p.image_url || '') + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+        '<img class="ov-thumb" src="' + esc(p.image_url || '') + '" alt="" loading="lazy" data-img-hide="visibility">' +
         '<div class="ov-row-info"><strong>' + esc(p.name) + '</strong><span>' + esc(catLabel(p.category)) + '</span></div>' +
         '<span class="ov-row-price">' + esc(price) + '</span></div>';
     }).join('');
