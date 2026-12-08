@@ -28,6 +28,12 @@
   --radius:20px;
   --radius-sm:12px;
   --shadow:0 24px 60px rgba(0,0,0,.55);
+  /* لغة حركة واحدة (تأثيرات v8): منحنى واحد لكل نوع حركة حتى لا يبدو
+     الموقع «مجمّعًا» من أزمنة مختلفة — نفس القيم السابقة، موحّدة فقط */
+  --ease-out:var(--ease-out);
+  --ease-soft:var(--ease-soft);
+  --ease-spring:var(--ease-spring);
+  --ease-wipe:var(--ease-wipe);
   --shadow-sm:0 10px 28px rgba(0,0,0,.4);
   --glass:rgba(255,255,255,.04);
   /* v5: زوج خطوط جديد من جولة القدرات 2 — El Messiri للعناوين، Tajawal
@@ -66,7 +72,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 .gold{color:var(--peach)}
 
 /* ---------- أزرار ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:13px 28px;font-weight:700;font-size:15.5px;transition:transform .25s, box-shadow .25s, background .25s, color .25s, border-color .25s;white-space:nowrap;will-change:transform}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:13px 28px;font-weight:700;font-size:15.5px;transition:transform .25s, box-shadow .25s, background .25s, color .25s, border-color .25s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn-gold{background:linear-gradient(135deg,#fcd9a8,#fb923c);color:#241505;box-shadow:0 12px 30px rgba(251,146,60,.32)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(251,146,60,.42)}
@@ -133,7 +139,9 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
   border:1px solid var(--line)}
 #heroCanvas{display:none}
 .hero-gem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.gem-glow{position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.42),rgba(125,211,252,.12) 55%,transparent 70%);filter:blur(6px)}
+.gem-glow{position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.42),rgba(125,211,252,.12) 55%,transparent 70%);filter:blur(6px);animation:gemBreathe 6s ease-in-out infinite}
+/* v8: توهج الجوهرة «يتنفس» ببطء — لمسة حية هادئة (transform فقط) */
+@keyframes gemBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .gem-ring{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 0 50px rgba(167,139,250,.14)}
 .gem-ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 68%,rgba(253,186,116,.95) 80%,rgba(167,139,250,.9) 88%,transparent 96%);-webkit-mask:radial-gradient(circle,transparent 67.5%,#000 68.5%);mask:radial-gradient(circle,transparent 67.5%,#000 68.5%);animation:spin 16s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -210,15 +218,19 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 
 /* ---------- الخدمات — قائمة تحريرية مرقّمة ---------- */
 .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px}
-.service-card{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start;background:transparent;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;padding:20px 4px;transition:background .25s,padding .25s}
-.service-card:hover{background:rgba(255,255,255,.025);padding-inline-start:14px}
+.service-card{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start;background:transparent;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;padding:20px 4px;transition:background .25s}
+.service-card:hover{background:rgba(255,255,255,.025)}
+/* v8: خطوة المحتوى للأمام كانت بتحريك padding (خاصية تخطيط تُحسب على
+   الخيط الرئيسي) — الآن transform على النص فقط، بنفس الاتجاه والمسافة */
+.service-card h3,.service-card p{transition:transform .25s var(--ease-out)}
+.service-card:hover h3,.service-card:hover p{transform:translateX(-10px)}
 .service-num{grid-row:span 2;font-family:var(--font-head);font-size:15px;font-weight:800;color:var(--violet);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:6px 12px;margin-top:2px}
 .service-card h3{margin:0}
 .service-card p{grid-column:2}
 
 /* ---------- تبويبات ---------- */
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
-.tab{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:10px 22px;font-weight:700;font-size:14.5px;transition:all .2s}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:10px 22px;font-weight:700;font-size:14.5px;transition:color .2s,background .2s,border-color .2s,box-shadow .2s}
 .tab:hover{color:var(--text);border-color:var(--violet)}
 .tab.active{background:linear-gradient(135deg,#c4b5fd,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(139,92,246,.4)}
 
@@ -240,12 +252,19 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 
 /* ---------- المتجر — بطاقات تميل مع المؤشر ---------- */
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
-.product-card{position:relative;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s;backdrop-filter:blur(8px) saturate(120%) brightness(1.05);-webkit-backdrop-filter:blur(8px) saturate(120%) brightness(1.05);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30);transform-style:preserve-3d;will-change:transform}
+.product-card{position:relative;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s,translate .3s var(--ease-out);backdrop-filter:blur(8px) saturate(120%) brightness(1.05);-webkit-backdrop-filter:blur(8px) saturate(120%) brightness(1.05);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30);transform-style:preserve-3d;will-change:transform}
 .product-card:hover{border-color:rgba(167,139,250,.5);box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30)}
+/* v8: بطاقة المتجر كانت الوحيدة بلا رفع عند التحويم — الرفع بخاصية
+   translate المستقلة حتى لا يتعارض مع تحويل الدخول transform */
+.product-card:hover,.product-card:focus-within{translate:0 -5px}
+/* v8: أثناء الميل بالمؤشر يحتاج تحويل transform انتقالًا سريعًا .12s
+   لا .7s (انتقال الدخول) — وإلا تأخر الميل عن المؤشر. توضع بعد قواعد
+   .reveal لأنها بنفس التخصيص وتفوز بالترتيب */
+.product-card.tilting{transition:transform .12s ease-out,opacity .6s var(--ease-soft),translate .3s var(--ease-out),backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,border-color .3s,box-shadow .3s}
 .product-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(125,211,252,.12) 50%,rgba(253,186,116,.22)),radial-gradient(220px 140px at 50% 40%,rgba(167,139,250,.35),transparent 70%),#0a0d1f}
 .product-img::after{content:"آفاق";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:44px;font-weight:900;color:rgba(255,255,255,.14);pointer-events:none}
 .product-img img{position:relative;z-index:1}
-.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
 .product-card:hover .product-img img{transform:scale(1.08)}
 .product-badge{position:absolute;top:12px;inset-inline-start:12px;background:#e11d48;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px}
 .product-badge.featured{background:linear-gradient(135deg,#c4b5fd,#8b5cf6);color:#fff}
@@ -298,7 +317,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 /* ---------- درج السلة — زجاج مصقّل ---------- */
 .drawer-overlay,.modal-overlay{position:fixed;inset:0;background:rgba(3,4,10,.62);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
 .drawer-overlay.show,.modal-overlay.show{opacity:1;pointer-events:auto}
-.cart-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(430px,94vw);background:rgba(13,16,38,.92);backdrop-filter:blur(22px) saturate(1.4);border-inline-start:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.cart-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(430px,94vw);background:rgba(13,16,38,.92);backdrop-filter:blur(22px) saturate(1.4);border-inline-start:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .35s var(--ease-out);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
 [dir="rtl"] .cart-drawer{transform:translateX(-105%)}
 .cart-drawer.open{transform:translateX(0)!important}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line-soft)}
@@ -319,7 +338,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 
 /* ---------- النوافذ المنبثقة — زجاج مصقّل ---------- */
 .modal-overlay{display:flex;align-items:center;justify-content:center;padding:20px;z-index:130}
-.modal{background:rgba(13,16,38,.94);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line);border-radius:22px;padding:32px;width:min(440px,100%);position:relative;transform:scale(.96) translateY(8px);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;box-shadow:var(--shadow)}
+.modal{background:rgba(13,16,38,.94);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line);border-radius:22px;padding:32px;width:min(440px,100%);position:relative;transform:scale(.96) translateY(8px);opacity:0;transition:transform .28s var(--ease-out),opacity .28s;box-shadow:var(--shadow)}
 .modal-overlay.show .modal{transform:scale(1) translateY(0);opacity:1}
 .modal-close{position:absolute;top:14px;inset-inline-end:14px}
 .modal h3{font-size:22px}
@@ -374,28 +393,28 @@ html{scroll-behavior:smooth;scroll-padding-top:104px}
 
 /* ---------- دخول البطل (CSS فقط — transform/opacity) ---------- */
 @keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.hero-copy>*{animation:heroIn .6s cubic-bezier(.22,.61,.36,1) backwards}
+.hero-copy>*{animation:heroIn .6s var(--ease-soft) backwards}
 .hero-copy>*:nth-child(1){animation-delay:.02s}
 .hero-copy>*:nth-child(2){animation-delay:.08s}
 .hero-copy>*:nth-child(3){animation-delay:.16s}
 .hero-copy>*:nth-child(4){animation-delay:.24s}
 .hero-copy>*:nth-child(5){animation-delay:.32s}
-.hero-visual{animation:heroIn .7s cubic-bezier(.22,.61,.36,1) .1s backwards}
+.hero-visual{animation:heroIn .7s var(--ease-soft) .1s backwards}
 
 /* ---------- ظهور تدريجي عند التمرير — v4: أكثر حضورًا، لا يتأخر ---------- */
 /* MotionSites scroll §1: y 30px, 0.7s, cubic-bezier(.25,.1,.25,1) — مع تصغير
    خفيف 0.98 حتى يكون الدخول مرئيًا فعلًا لا همسة خافتة. */
-.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s var(--ease-soft),transform .6s var(--ease-soft)}
 .reveal.visible{opacity:1;transform:none}
 /* v6 — الزجاج السائل: التشبّع 120% ← 180% عند دخول البطاقة (الزجاج «يستيقظ»).
    القاعدة مركّبة هنا لأن transition الخاص بـ .reveal كان سيُلغي انتقال
    backdrop-filter لو وُضعت في .product-card وحدها. */
 .product-card.visible,.offer-card.visible{backdrop-filter:blur(8px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.1)}
-.product-card.reveal,.offer-card.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,border-color .3s,box-shadow .3s}
+.product-card.reveal,.offer-card.reveal{transition:opacity .6s var(--ease-soft),transform .6s var(--ease-soft),translate .3s var(--ease-out),backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,border-color .3s,box-shadow .3s}
 /* رؤوس الأقسام: ستارة تُرفع من الأسفل عند الدخول (mask/clip reveal) — يرتفع
    الغطاء من الأسفل إلى الأعلى فيكشف العنوان كاملًا مع حركته. */
-.section-head.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),clip-path .7s cubic-bezier(.22,.61,.36,1)}
-.section-head.reveal:not(.visible){clip-path:inset(0 0 100% 0);transform:translateY(28px)}
+.section-head.reveal{transition:opacity .6s var(--ease-soft),transform .6s var(--ease-soft),clip-path .6s var(--ease-soft)}
+.section-head.reveal:not(.visible){clip-path:inset(0 0 100% 0);transform:translateY(22px)}
 .section-head.reveal.visible{clip-path:inset(0 0 0% 0)}
 /* شبكة أمان: إن فشل سكربت الإظهار لأي سبب، لا تبقى الصفحة فارغة أبدًا */
 html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
@@ -413,9 +432,9 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
   .services-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:30px}
   /* v6: درج جوال حقيقي بطول الشاشة — ينزلق من جهة زر القائمة (inline-end) */
-  .main-nav{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,88vw);height:100vh;height:100dvh;max-height:100dvh;background:rgba(10,12,31,.97);border-inline-start:1px solid var(--line);border-radius:0;margin:0;flex-direction:column;gap:0;padding:0 0 24px;display:flex;z-index:96;backdrop-filter:blur(18px);transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.5);visibility:hidden}
+  .main-nav{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,88vw);height:100vh;height:100dvh;max-height:100dvh;background:rgba(10,12,31,.97);border-inline-start:1px solid var(--line);border-radius:0;margin:0;flex-direction:column;gap:0;padding:0 0 24px;display:flex;z-index:96;backdrop-filter:blur(18px);transform:translateX(-105%);transition:transform .35s var(--ease-out),visibility 0s .35s;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.5);visibility:hidden}
   [dir="rtl"] .main-nav{transform:translateX(-105%)}
-  .main-nav.open{transform:translateX(0)!important;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+  .main-nav.open{transform:translateX(0)!important;visibility:visible;transition:transform .35s var(--ease-out),visibility 0s 0s}
   .main-nav a{padding:14px 22px;border-bottom:1px solid var(--line-soft);border-radius:0;min-height:48px;display:flex;align-items:center;font-size:16px}
   .main-nav a:last-of-type{border-bottom:0}
   .menu-btn{display:flex}
@@ -488,7 +507,7 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 .dash-shell{position:relative;z-index:1;display:flex;min-height:100%}
 .dash-main{flex:1;min-width:0;display:flex;flex-direction:column}
 .dash-main .dash-body{max-width:1180px;width:100%;margin:0 auto;padding:28px 24px 70px}
-.dash-pane{animation:dashPaneIn .4s cubic-bezier(.22,.61,.36,1)}
+.dash-pane{animation:dashPaneIn .4s var(--ease-soft)}
 @keyframes dashPaneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ---------- الشريط الجانبي (اليمين في RTL) ---------- */
@@ -552,7 +571,7 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 .ov-goal{position:relative;display:flex;justify-content:center;margin:4px 0}
 .ov-goal-ring{width:138px;height:138px;transform:rotate(-90deg)}
 .ov-goal-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
-.ov-goal-prog{fill:none;stroke:url(#ovGoalGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .9s cubic-bezier(.22,.61,.36,1)}
+.ov-goal-prog{fill:none;stroke:url(#ovGoalGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .9s var(--ease-soft)}
 .ov-goal-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ov-goal-text strong{font-family:var(--font-head);font-size:27px;font-weight:900;line-height:1.1}
 .ov-goal-text span{font-size:13px;color:var(--muted)}
@@ -584,7 +603,7 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 .kanban-card{display:flex;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:grab;touch-action:pan-y;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;user-select:none;-webkit-user-select:none}
 .kanban-card:active{cursor:grabbing}
 .kanban-card.dragging{opacity:.35}
-.kanban-card.kanban-pop{animation:kanbanPop .3s cubic-bezier(.34,1.56,.64,1)}
+.kanban-card.kanban-pop{animation:kanbanPop .3s var(--ease-spring)}
 @keyframes kanbanPop{0%{transform:scale(1.05)}100%{transform:scale(1)}}
 .kanban-card-grip{color:var(--muted-2);font-size:15px;line-height:1.1;letter-spacing:1px;flex-shrink:0;padding-top:2px;cursor:grab;touch-action:none}
 .kanban-card-main{flex:1;min-width:0}
@@ -605,7 +624,7 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 
 /* ---------- استجابة لوحة الشركاء ---------- */
 @media (max-width:960px){
-  .dash-sidebar{position:fixed;top:0;bottom:0;right:0;width:min(300px,86vw);height:100dvh;z-index:6;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:rgba(10,12,31,.97);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+  .dash-sidebar{position:fixed;top:0;bottom:0;right:0;width:min(300px,86vw);height:100dvh;z-index:6;transform:translateX(105%);transition:transform .35s var(--ease-out);background:rgba(10,12,31,.97);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
   .dash-sidebar.open{transform:none}
   .dash-sidebar-overlay{display:block;position:fixed;inset:0;background:rgba(3,4,10,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
   .dash-sidebar-overlay.show{opacity:1;pointer-events:auto}
@@ -666,32 +685,32 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 /* ملاحظة: إطارات صريحة لكل اتجاه — لا متغيرات CSS داخل keyframes لأنها
    تجعل الحركة قفزة متقطعة بدل الانزلاق السلس (المتغيرات غير المسجلة لا تُستكمل). */
 .page-wipe{position:fixed;inset:0;z-index:80;pointer-events:none;background:linear-gradient(120deg,#8b5cf6 0%,#a78bfa 35%,#7dd3fc 75%,#c4b5fd 100%);opacity:0;transform:translateX(-102%)}
-.page-wipe.wipe-in-lr{animation:wipeInLR .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-lr{animation:wipeOutLR .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-lr{animation:wipeInLR .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-lr{animation:wipeOutLR .32s var(--ease-wipe) forwards}
 @keyframes wipeInLR{from{transform:translateX(-102%);opacity:1}to{transform:translateX(0);opacity:1}}
 @keyframes wipeOutLR{from{transform:translateX(0);opacity:1}to{transform:translateX(102%);opacity:1}}
-.page-wipe.wipe-in-rl{animation:wipeInRL .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-rl{animation:wipeOutRL .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-rl{animation:wipeInRL .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-rl{animation:wipeOutRL .32s var(--ease-wipe) forwards}
 @keyframes wipeInRL{from{transform:translateX(102%);opacity:1}to{transform:translateX(0);opacity:1}}
 @keyframes wipeOutRL{from{transform:translateX(0);opacity:1}to{transform:translateX(-102%);opacity:1}}
-.page-wipe.wipe-in-tb{animation:wipeInTB .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-tb{animation:wipeOutTB .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-tb{animation:wipeInTB .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-tb{animation:wipeOutTB .32s var(--ease-wipe) forwards}
 @keyframes wipeInTB{from{transform:translateY(-102%);opacity:1}to{transform:translateY(0);opacity:1}}
 @keyframes wipeOutTB{from{transform:translateY(0);opacity:1}to{transform:translateY(102%);opacity:1}}
-.page-wipe.wipe-in-bt{animation:wipeInBT .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-bt{animation:wipeOutBT .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-bt{animation:wipeInBT .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-bt{animation:wipeOutBT .32s var(--ease-wipe) forwards}
 @keyframes wipeInBT{from{transform:translateY(102%);opacity:1}to{transform:translateY(0);opacity:1}}
 @keyframes wipeOutBT{from{transform:translateY(0);opacity:1}to{transform:translateY(-102%);opacity:1}}
-.page-wipe.wipe-in-diag-dr{animation:wipeInDiagDR .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-diag-dr{animation:wipeOutDiagDR .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-diag-dr{animation:wipeInDiagDR .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-diag-dr{animation:wipeOutDiagDR .32s var(--ease-wipe) forwards}
 @keyframes wipeInDiagDR{from{transform:translate(-102%,-102%);opacity:1}to{transform:translate(0,0);opacity:1}}
 @keyframes wipeOutDiagDR{from{transform:translate(0,0);opacity:1}to{transform:translate(102%,102%);opacity:1}}
-.page-wipe.wipe-in-diag-dl{animation:wipeInDiagDL .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-diag-dl{animation:wipeOutDiagDL .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-diag-dl{animation:wipeInDiagDL .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-diag-dl{animation:wipeOutDiagDL .32s var(--ease-wipe) forwards}
 @keyframes wipeInDiagDL{from{transform:translate(102%,-102%);opacity:1}to{transform:translate(0,0);opacity:1}}
 @keyframes wipeOutDiagDL{from{transform:translate(0,0);opacity:1}to{transform:translate(-102%,102%);opacity:1}}
-.page-wipe.wipe-in-iris{animation:wipeInIris .3s cubic-bezier(.65,0,.35,1) forwards}
-.page-wipe.wipe-out-iris{animation:wipeOutIris .38s cubic-bezier(.65,0,.35,1) forwards}
+.page-wipe.wipe-in-iris{animation:wipeInIris .26s var(--ease-wipe) forwards}
+.page-wipe.wipe-out-iris{animation:wipeOutIris .32s var(--ease-wipe) forwards}
 @keyframes wipeInIris{from{transform:scale(.12);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes wipeOutIris{from{transform:scale(1);opacity:1}to{transform:scale(.12);opacity:0}}
 
@@ -709,7 +728,7 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
   background:rgba(10,12,31,.82);border:1px solid rgba(167,139,250,.45);color:#c4b5fd;
   box-shadow:0 10px 28px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   opacity:0;transform:translateY(16px);pointer-events:none;
-  transition:opacity .3s ease,transform .3s cubic-bezier(.22,.61,.36,1),border-color .2s}
+  transition:opacity .3s ease,transform .3s var(--ease-soft),border-color .2s}
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
 .to-top:hover{border-color:#a78bfa;color:#fff}
 .to-top:active{transform:scale(.94)}
@@ -719,7 +738,7 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 /* v6: position:relative للسطح المكتبي فقط — على الجوال يحوّل القائمة إلى
    درج منزلق، والقاعدة العامة هنا كانت تلغي position:fixed الخاص بها */
 @media (min-width:961px){.main-nav{position:relative}}
-.nav-indicator{position:absolute;top:50%;transform:translateY(-50%);height:36px;border-radius:999px;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.38);transition:left .35s cubic-bezier(.22,.61,.36,1),width .35s cubic-bezier(.22,.61,.36,1),opacity .25s;pointer-events:none;opacity:0}
+.nav-indicator{position:absolute;top:50%;transform:translateY(-50%);height:36px;border-radius:999px;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.38);transition:left .35s var(--ease-soft),width .35s var(--ease-soft),opacity .25s;pointer-events:none;opacity:0}
 .main-nav a.active-link{color:var(--text)}
 
 /* ---------- دخول كل قسم بأسلوبه الخاص (لا يتكرر الأسلوب مرتين) ---------- */
@@ -727,26 +746,26 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
    فيض أفقي حتى لا يظهر شريط تمرير أفقي على الجوال */
 main{overflow-x:clip}
 /* البطل: الجوهرة تكبر من الداخل */
-.hero-gem{animation:gemIn .8s cubic-bezier(.22,.61,.36,1) backwards}
+.hero-gem{animation:gemIn .7s var(--ease-soft) backwards}
 @keyframes gemIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 /* فكرتنا: الكلمات تطفو + البطاقات بتدرج */
 #idea .idea-card:nth-child(1){transition-delay:.05s}
-#idea .idea-card:nth-child(2){transition-delay:.13s}
-#idea .idea-card:nth-child(3){transition-delay:.21s}
+#idea .idea-card:nth-child(2){transition-delay:.12s}
+#idea .idea-card:nth-child(3){transition-delay:.19s}
 /* علاماتنا: تتابع متدرج مع تصغير خفيف */
-#brands .reveal:not(.visible){transform:translateY(28px) scale(.96)}
+#brands .reveal:not(.visible){transform:translateY(22px) scale(.96)}
 #brands .brand-card:nth-child(1){transition-delay:.04s}
-#brands .brand-card:nth-child(2){transition-delay:.12s}
-#brands .brand-card:nth-child(3){transition-delay:.2s}
+#brands .brand-card:nth-child(2){transition-delay:.11s}
+#brands .brand-card:nth-child(3){transition-delay:.18s}
 /* خدماتنا: انزلاق متناوب من الجانبين */
-#services .service-card:nth-child(odd):not(.visible){transform:translateX(30px)}
-#services .service-card:nth-child(even):not(.visible){transform:translateX(-30px)}
+#services .service-card:nth-child(odd):not(.visible){transform:translateX(24px)}
+#services .service-card:nth-child(even):not(.visible){transform:translateX(-24px)}
 /* الباقات: ميلان دخول */
-#packages .reveal:not(.visible){transform:translateY(28px) rotate(1.6deg)}
-#packages .package-card:nth-child(2){transition-delay:.08s}
-#packages .package-card:nth-child(3){transition-delay:.16s}
+#packages .reveal:not(.visible){transform:translateY(22px) rotate(1.6deg)}
+#packages .package-card:nth-child(2){transition-delay:.07s}
+#packages .package-card:nth-child(3){transition-delay:.14s}
 /* المتجر: موجة قطرية عبر الشبكة */
-#store .product-card:not(.visible){transform:translateY(26px) scale(.98)}
+#store .product-card:not(.visible){transform:translateY(22px) scale(.98)}
 #store .product-card:nth-child(3n+1){transition-delay:.02s}
 #store .product-card:nth-child(3n+2){transition-delay:.09s}
 #store .product-card:nth-child(3n){transition-delay:.16s}
@@ -754,28 +773,28 @@ main{overflow-x:clip}
 #offers .offer-card.reveal.visible{animation:offerGlow .8s ease-out}
 @keyframes offerGlow{0%{box-shadow:0 0 0 0 rgba(253,186,116,.45)}100%{box-shadow:0 0 0 18px rgba(253,186,116,0)}}
 /* تواصل معنا: انزلاق لأعلى */
-#contact .reveal:not(.visible){transform:translateY(34px)}
-#contact .reveal{transition-duration:.7s}
+#contact .reveal:not(.visible){transform:translateY(22px)}
+#contact .reveal{transition-duration:.6s}
 
 /* ---------- قائمة الجوال: الروابط تدخل واحدة تلو الأخرى ---------- */
 @media (max-width:960px){
   .nav-indicator{display:none}
-  .main-nav.open a{animation:menuLinkIn .4s cubic-bezier(.22,.61,.36,1) backwards}
+  .main-nav.open a{animation:menuLinkIn .4s var(--ease-soft) backwards}
   .main-nav.open a:nth-of-type(1){animation-delay:.02s}
-  .main-nav.open a:nth-of-type(2){animation-delay:.05s}
-  .main-nav.open a:nth-of-type(3){animation-delay:.08s}
-  .main-nav.open a:nth-of-type(4){animation-delay:.11s}
-  .main-nav.open a:nth-of-type(5){animation-delay:.14s}
-  .main-nav.open a:nth-of-type(6){animation-delay:.17s}
-  .main-nav.open a:nth-of-type(7){animation-delay:.2s}
+  .main-nav.open a:nth-of-type(2){animation-delay:.07s}
+  .main-nav.open a:nth-of-type(3){animation-delay:.12s}
+  .main-nav.open a:nth-of-type(4){animation-delay:.17s}
+  .main-nav.open a:nth-of-type(5){animation-delay:.22s}
+  .main-nav.open a:nth-of-type(6){animation-delay:.27s}
+  .main-nav.open a:nth-of-type(7){animation-delay:.32s}
 }
 @keyframes menuLinkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ---------- انتقالات لوحة الشركاء: كل عرض يدخل بأسلوب مختلف ---------- */
 .dash-tabs.dash-nav{position:relative}
-.dash-nav-indicator{position:absolute;inset-inline-start:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#a78bfa,#7dd3fc);box-shadow:0 0 12px rgba(167,139,250,.8);transition:top .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),opacity .25s;opacity:0;pointer-events:none;z-index:1}
+.dash-nav-indicator{position:absolute;inset-inline-start:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#a78bfa,#7dd3fc);box-shadow:0 0 12px rgba(167,139,250,.8);transition:top .35s var(--ease-soft),height .35s var(--ease-soft),opacity .25s;opacity:0;pointer-events:none;z-index:1}
 /* المنتجات: الصفوف تتتابع */
-#dashPane-products .admin-product{animation:rowIn .4s cubic-bezier(.22,.61,.36,1) backwards}
+#dashPane-products .admin-product{animation:rowIn .4s var(--ease-soft) backwards}
 #dashPane-products .admin-product:nth-child(1){animation-delay:.02s}
 #dashPane-products .admin-product:nth-child(2){animation-delay:.06s}
 #dashPane-products .admin-product:nth-child(3){animation-delay:.1s}
@@ -786,7 +805,7 @@ main{overflow-x:clip}
 #dashPane-products .admin-product:nth-child(n+8){animation-delay:.3s}
 @keyframes rowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* الطلبات: الأعمدة تتتابع */
-#dashPane-orders .kanban-col{animation:colIn .45s cubic-bezier(.22,.61,.36,1) backwards}
+#dashPane-orders .kanban-col{animation:colIn .45s var(--ease-soft) backwards}
 #dashPane-orders .kanban-col:nth-child(1){animation-delay:.02s}
 #dashPane-orders .kanban-col:nth-child(2){animation-delay:.07s}
 #dashPane-orders .kanban-col:nth-child(3){animation-delay:.12s}
@@ -794,16 +813,16 @@ main{overflow-x:clip}
 #dashPane-orders .kanban-col:nth-child(5){animation-delay:.22s}
 @keyframes colIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 /* الاتفاقية: تلاشٍ مع تصغير */
-#dashPane-agreement{animation:agreeIn .5s cubic-bezier(.22,.61,.36,1)}
+#dashPane-agreement{animation:agreeIn .5s var(--ease-soft)}
 @keyframes agreeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 /* شريط العروض: انزلاق من جهة البداية */
-#dashPane-offers{animation:slideInStart .45s cubic-bezier(.22,.61,.36,1)}
+#dashPane-offers{animation:slideInStart .45s var(--ease-soft)}
 @keyframes slideInStart{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 /* حسابي: انزلاق لأعلى أطول */
-#dashPane-account{animation:dashPaneUp .5s cubic-bezier(.22,.61,.36,1)}
+#dashPane-account{animation:dashPaneUp .5s var(--ease-soft)}
 @keyframes dashPaneUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 /* الأمان: البطاقات تتتابع */
-#dashPane-security .sec-card{animation:rowIn .4s cubic-bezier(.22,.61,.36,1) backwards}
+#dashPane-security .sec-card{animation:rowIn .4s var(--ease-soft) backwards}
 #dashPane-security .sec-card:nth-child(1){animation-delay:.02s}
 #dashPane-security .sec-card:nth-child(2){animation-delay:.06s}
 #dashPane-security .sec-card:nth-child(3){animation-delay:.1s}
@@ -838,9 +857,9 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 @keyframes paneItemIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (min-width:961px){
   /* ينطوي من حافة النهاية (اليسار في RTL — جهة المحتوى) نحو الخارج، 0.6s */
-  .dash-sidebar.dash-folding{animation:dashFold .6s cubic-bezier(.65,0,.35,1);transform-origin:left center}
+  .dash-sidebar.dash-folding{animation:dashFold .6s var(--ease-wipe);transform-origin:left center}
   /* عناصر العرض الجديد تتتابع بخفة */
-  .dash-pane.pane-enter > *{animation:paneItemIn .45s cubic-bezier(.22,.61,.36,1) backwards}
+  .dash-pane.pane-enter > *{animation:paneItemIn .45s var(--ease-soft) backwards}
   .dash-pane.pane-enter > *:nth-child(1){animation-delay:.02s}
   .dash-pane.pane-enter > *:nth-child(2){animation-delay:.05s}
   .dash-pane.pane-enter > *:nth-child(3){animation-delay:.08s}
@@ -885,8 +904,8 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 .journey-step:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.45);box-shadow:var(--shadow-sm)}
 /* دخول متدرج (fx-stagger من effects.css — 0.08s بين كل خطوة) */
 .journey-step:nth-of-type(1){transition-delay:.02s}
-.journey-step:nth-of-type(2){transition-delay:.1s}
-.journey-step:nth-of-type(3){transition-delay:.18s}
+.journey-step:nth-of-type(2){transition-delay:.09s}
+.journey-step:nth-of-type(3){transition-delay:.16s}
 .journey-num{display:flex;align-items:center;justify-content:center;width:88px;height:88px;margin:0 auto 16px;border-radius:50%;font-family:var(--font-head);font-size:26px;font-weight:700;color:var(--violet);background:rgba(10,12,31,.7);border:1px solid rgba(167,139,250,.5);box-shadow:0 0 0 6px rgba(167,139,250,.08),0 10px 26px rgba(0,0,0,.4)}
 .journey-step:nth-of-type(2) .journey-num{color:var(--ice);border-color:rgba(125,211,252,.5);box-shadow:0 0 0 6px rgba(125,211,252,.08),0 10px 26px rgba(0,0,0,.4)}
 .journey-step:nth-of-type(3) .journey-num{color:var(--peach);border-color:rgba(253,186,116,.5);box-shadow:0 0 0 6px rgba(253,186,116,.08),0 10px 26px rgba(0,0,0,.4)}
@@ -912,27 +931,27 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 .fly-clone{position:fixed;z-index:999;pointer-events:none;will-change:transform;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .fly-clone img,.fly-clone .product-img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes cartPulse{0%{transform:scale(1)}35%{transform:scale(1.07)}65%{transform:scale(.97)}100%{transform:scale(1)}}
-.cart-btn.pulse{animation:cartPulse .45s cubic-bezier(.22,1,.36,1)}
+.cart-btn.pulse{animation:cartPulse .45s var(--ease-out)}
 @keyframes countPop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
-.cart-count.pop,.bottomnav-badge.pop{animation:countPop .3s cubic-bezier(.34,1.56,.64,1)}
+.cart-count.pop,.bottomnav-badge.pop{animation:countPop .3s var(--ease-spring)}
 /* الصح تُرسم في التوست (WaveDownload/BellNova) — تُضاف عبر motion.js */
 .toast{display:flex;align-items:center;justify-content:center;gap:10px}
 .toast-check{flex:none;width:20px;height:20px}
-.toast-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:checkDraw .55s .1s cubic-bezier(.22,1,.36,1) forwards}
+.toast-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:checkDraw .55s .1s var(--ease-out) forwards}
 @keyframes checkDraw{to{stroke-dashoffset:0}}
 
 /* ---------- 2) الشريط السفلي الزجاجي للجوال ---------- */
 .bottom-nav{position:fixed;bottom:12px;left:12px;right:12px;z-index:70;display:none;height:64px;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.10);backdrop-filter:blur(12px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(12px) saturate(180%) brightness(1.1);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.30)}
 .bottomnav-spot{position:absolute;left:0;top:0;width:110px;height:110px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle,rgba(253,186,116,.28),rgba(167,139,250,.12) 45%,transparent 70%);transform:translate(-55px,-55px);z-index:0}
-.bottomnav-indicator{position:absolute;top:8px;bottom:8px;left:0;width:60px;border-radius:20px;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(135deg,rgba(167,139,250,.38),rgba(125,211,252,.38));border:1px solid rgba(167,139,250,.45);transform:translateX(0);transition:transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),opacity .3s}
+.bottomnav-indicator{position:absolute;top:8px;bottom:8px;left:0;width:60px;border-radius:20px;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(135deg,rgba(167,139,250,.38),rgba(125,211,252,.38));border:1px solid rgba(167,139,250,.45);transform:translateX(0);transition:transform .35s var(--ease-out),width .35s var(--ease-out),opacity .3s}
 .bottomnav-item{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;min-height:48px;-webkit-tap-highlight-color:transparent}
-.bottomnav-item .bnav-ico{position:relative;display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.bottomnav-item .bnav-ico{position:relative;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease-out)}
 .bottomnav-item.active{color:var(--text)}
 .bottomnav-item.active .bnav-ico{transform:scale(1.05)}
 .bottomnav-item.active .bnav-ico::after{content:"";position:absolute;top:-3px;inset-inline-end:-5px;width:6px;height:6px;border-radius:50%;background:var(--peach);box-shadow:0 0 8px var(--peach)}
 .bottomnav-badge{position:absolute;top:5px;left:calc(50% + 3px);min-width:20px;height:20px;border-radius:999px;background:var(--peach);color:#241505;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;pointer-events:none}
 @keyframes bnavIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
-.bottom-nav.bnav-enter .bottomnav-item{animation:bnavIn .5s cubic-bezier(.22,1,.36,1) backwards}
+.bottom-nav.bnav-enter .bottomnav-item{animation:bnavIn .5s var(--ease-out) backwards}
 .bottom-nav.bnav-enter .bottomnav-item:nth-of-type(2){animation-delay:.05s}
 .bottom-nav.bnav-enter .bottomnav-item:nth-of-type(3){animation-delay:.1s}
 .bottom-nav.bnav-enter .bottomnav-item:nth-of-type(4){animation-delay:.15s}
@@ -941,7 +960,7 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 .product-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 32%,transparent 55%);mix-blend-mode:screen;pointer-events:none;z-index:3}
 
 /* ---------- 4) الأزرار القابلة للمس: ضغطة 6px + ظل مضغوط (150ms) ---------- */
-.btn[data-add],.btn[data-wa-order],#waChooseNormal,#waChooseBusiness,#waCopyNumber,#checkoutBtn{touch-action:manipulation;transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .15s ease,background .25s,color .25s,border-color .25s}
+.btn[data-add],.btn[data-wa-order],#waChooseNormal,#waChooseBusiness,#waCopyNumber,#checkoutBtn{touch-action:manipulation;transition:transform .15s var(--ease-out),box-shadow .15s ease,background .25s,color .25s,border-color .25s}
 .btn[data-add]:active,.btn[data-wa-order]:active,#waChooseNormal:active,#waChooseBusiness:active,#waCopyNumber:active,#checkoutBtn:active{transform:translateY(6px)}
 .btn-gold[data-add]:active,#checkoutBtn:active{box-shadow:0 4px 12px rgba(251,146,60,.28)}
 
@@ -953,8 +972,8 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 #waCopyNumber .copyflip-check{opacity:0;transform:rotateX(-90deg) scale(.5)}
 #waCopyNumber .copyflip-check path{stroke-dasharray:24;stroke-dashoffset:24}
 #waCopyNumber.copied .copyflip-copy{transform:rotateX(90deg) scale(.5);opacity:0}
-#waCopyNumber.copied .copyflip-check{opacity:1;animation:flipCheck .5s cubic-bezier(.34,1.56,.64,1) forwards}
-#waCopyNumber.copied .copyflip-check path{animation:checkDraw .55s .15s cubic-bezier(.22,1,.36,1) forwards}
+#waCopyNumber.copied .copyflip-check{opacity:1;animation:flipCheck .5s var(--ease-spring) forwards}
+#waCopyNumber.copied .copyflip-check path{animation:checkDraw .55s .15s var(--ease-out) forwards}
 @keyframes flipCheck{0%{transform:rotateX(-90deg) scale(.5)}45%{transform:rotateX(20deg) scale(1.2)}70%{transform:rotateX(-8deg) scale(1)}100%{transform:rotateX(0) scale(1)}}
 #waCopyNumber::after{content:"";position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);pointer-events:none}
 #waCopyNumber.copied::after{animation:copyShine .65s ease}
