@@ -4,19 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="مجموعة آفاق الرقمية — شركة يمنية تجمع ثلاث علامات متخصصة: التسويق الرقمي وإدارة المنصات، الأمن الرقمي والحماية التقنية، والتجارة الإلكترونية والمتجر متعدد المنتجات.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://ovixmqwkxrknjkpmcity.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مجموعة آفاق الرقمية">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:url" content="https://salemaljdasi.github.io/afaq/">
+<meta property="og:title" content="مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP">
+<meta property="og:description" content="شركة يمنية تجمع ثلاث علامات متخصصة: التسويق الرقمي، الأمن الرقمي، والتجارة الإلكترونية — نبني حضورك الرقمي… ونحميه، ونبيعه لك.">
+<meta property="og:image" content="https://salemaljdasi.github.io/afaq/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP">
+<meta name="twitter:description" content="شركة يمنية تجمع ثلاث علامات متخصصة: التسويق الرقمي، الأمن الرقمي، والتجارة الإلكترونية — نبني حضورك الرقمي… ونحميه، ونبيعه لك.">
+<meta name="twitter:image" content="https://salemaljdasi.github.io/afaq/og-image.png">
 <title>مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%238b5cf6'/%3E%3Cpath d='M24 8 L40 38 H32 L24 20 L16 38 H8 Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
-<script>/* شبكة أمان: إن فشل app.js في عرض المنتجات، أظهر كل المحتوى بدل صفحة فارغة.
-   ملاحظة v4: الفحص يقتصر على فراغ شبكة المنتجات — فمع تأثيرات التمرير من
-   الطبيعي ألا يكون أي عنصر ظاهرًا بعد 3 ثوانٍ إن لم يمرّر المستخدم بعد،
-   فالفحص القديم (لا يوجد .reveal.visible) كان سيُفعّل خطأً ويقتل كل التأثيرات. */
-(function(){function appFailed(){var g=document.getElementById('productsGrid');return !g||g.children.length===0;}
-function showAll(){if(appFailed()){document.documentElement.classList.add('reveal-fallback');}}
-window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout(showAll,5000);})();</script>
+<script src="js/safety-net.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
 </head>
@@ -301,7 +307,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
       <form class="contact-form reveal" id="contactForm">
         <h3>أرسل طلبك أو استفسارك</h3>
         <label>الاسم<input type="text" id="cfName" required placeholder="اسمك الكامل"></label>
-        <label>رقم الهاتف<input type="tel" id="cfPhone" required placeholder="مثال: 77XXXXXXX" dir="ltr" style="text-align:right"></label>
+        <label>رقم الهاتف<input type="tel" id="cfPhone" required placeholder="مثال: 77XXXXXXX" dir="ltr" class="input-ltr"></label>
         <label>نوع الطلب
           <select id="cfType">
             <option value="استفسار عام">استفسار عام</option>
@@ -362,7 +368,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
   <div class="drawer-foot">
     <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ر.ي</strong></div>
     <label class="cart-name">اسمك <input type="text" id="cartCustomerName" placeholder="اسمك الكامل"></label>
-    <label class="cart-name">هاتفك <input type="tel" id="cartCustomerPhone" placeholder="77XXXXXXX" dir="ltr" style="text-align:right"></label>
+    <label class="cart-name">هاتفك <input type="tel" id="cartCustomerPhone" placeholder="77XXXXXXX" dir="ltr" class="input-ltr"></label>
     <button class="btn btn-gold btn-block" id="checkoutBtn">تأكيد الطلب عبر واتساب</button>
     <p class="form-hint">يُرسل طلبك كرسالة واتساب ويُسجَّل لدى الإدارة.</p>
   </div>
@@ -379,7 +385,7 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
         <select id="loginPartner" required></select>
       </label>
       <label>الرمز السري
-        <input type="password" id="loginPin" required autocomplete="off" placeholder="أدخل رمزك" dir="ltr" style="text-align:center;letter-spacing:.2em">
+        <input type="password" id="loginPin" required autocomplete="off" placeholder="أدخل رمزك" dir="ltr" class="input-pin">
       </label>
       <p class="form-error" id="loginError" hidden></p>
       <button type="submit" class="btn btn-gold btn-block" id="loginSubmit">دخول</button>
@@ -649,9 +655,9 @@ window.addEventListener('load',function(){setTimeout(showAll,3000);});setTimeout
     <section class="dash-pane" id="dashPane-account" hidden>
       <h3>حسابي — تغيير الرمز السري</h3>
       <form class="pin-form" id="pinForm">
-        <label>الرمز الحالي<input type="password" id="pinOld" required autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:.2em"></label>
-        <label>الرمز الجديد<input type="password" id="pinNew" required autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:.2em" placeholder="رمز جديد لا يقل عن 6 أحرف"></label>
-        <label>تأكيد الرمز الجديد<input type="password" id="pinNew2" required autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:.2em"></label>
+        <label>الرمز الحالي<input type="password" id="pinOld" required autocomplete="off" dir="ltr" class="input-pin"></label>
+        <label>الرمز الجديد<input type="password" id="pinNew" required autocomplete="off" dir="ltr" class="input-pin" placeholder="رمز جديد لا يقل عن 6 أحرف"></label>
+        <label>تأكيد الرمز الجديد<input type="password" id="pinNew2" required autocomplete="off" dir="ltr" class="input-pin"></label>
         <p class="form-error" id="pinError" hidden></p>
         <button type="submit" class="btn btn-gold">تغيير الرمز</button>
       </form>
