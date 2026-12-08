@@ -8,7 +8,7 @@
      IO threshold .15 + rootMargin -10% («ليَرى القارئ حدوثه»).
    - MotionSites type §10 + مثال Orvante: المانيفستو يضيء كلمةً كلمةً
      (من 0.15 إلى 1) مع التمرير عبره، نافذة ['start 0.8','end 0.2'].
-   - MotionSites type §13: العدّادات عند الدخول، 1500ms، IO threshold .25.
+   - MotionSites type §13: العدّادات عند الدخول، 1100ms، IO threshold .25.
    - Transition as Scroll (Reel-1): التمرير نفسه يحرّك المشهد — البطل
      يتلاشى/يتقلص مع الابتعاد، شريط تقدّم، عناصر تنجرف بسرعات مختلفة.
    - العرض الفاخر: hero-inner y -70 + opacity .25 مع التمرير (scrub).
@@ -31,6 +31,17 @@
    - شريط تقدّم + زر العودة إلى الأعلى.
    - الستارة تبقى للنقر فقط — لا ستارة عند التمرير أبدًا (مزعجة).
    - لا GSAP ولا Three.js ولا أي مكتبة — فانيليا فقط.
+
+   ما تغيّر في تأثيرات v8 (التنقيح بعد ملاحظة سالم: «الموقع رائع، يحتاج
+   فقط تعديلات في التأثيرات والانتقالات»):
+   - لغة حركة واحدة: 4 منحنيات موحّدة (--ease-out/soft/spring/wipe) بدل
+     5 منحنيات متناثرة؛ الظهور .6s/22px بدل .7s/28px؛ فجوة التدرج .07s.
+   - بطاقات المتجر تميل ±4° مع المؤشر (§15 الجديد — الميل كان مهيّأً في
+     CSS دون أي JS)؛ وترتفع -5px عند التحويم بخاصية translate المستقلة.
+   - الطيران إلى السلة 850ms بدل 1150ms على سطح المكتب؛ العدّادات
+     1100ms/240ms بدل 1500ms/480ms؛ الستارة .26s/.32s بدل .3s/.38s.
+   - توهج الجوهرة «يتنفس» ببطء (transform فقط)؛ بطاقة الخدمة تتحرك
+     بـ transform بدل padding؛ ولا will-change على كل زر.
    ========================================================================== */
 (function () {
   'use strict';
@@ -40,7 +51,8 @@
 
   /* ---------- 1) عدّادات الأرقام — عند الدخول إلى العرض (لا عند التحميل) ----------
      MotionSites type §13: easeOutCubic، IO threshold .25، مرة واحدة،
-     المدة 1500ms + 80ms لكل رقم تالٍ، والتأخير 480ms + 90ms. */
+     المدة 1100ms + 60ms لكل رقم تالٍ، والتأخير 240ms + 60ms. (تأثيرات v8:
+     كان 1500ms/80ms و480ms/90ms — العدّ كان متثاقلًا) */
   function initCounters() {
     try {
       var els = document.querySelectorAll('[data-count]');
@@ -59,7 +71,7 @@
       function runGroup(idxList) {
         idxList.forEach(function (i, j) {
           var el = els[i], target = targets[i];
-          var dur = 1500 + j * 80, delay = 480 + j * 90;
+          var dur = 1100 + j * 60, delay = 240 + j * 60;
           el.textContent = '0';
           setTimeout(function () {
             var t0 = null;
@@ -340,8 +352,8 @@
       setTimeout(function () {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         wipe.className = 'page-wipe wipe-out-' + dir;
-        setTimeout(function () { wipe.className = 'page-wipe'; wiping = false; }, 420);
-      }, 300);
+        setTimeout(function () { wipe.className = 'page-wipe'; wiping = false; }, 360);
+      }, 240);
       return true;
     } catch (e) { wiping = false; return false; }
   }
@@ -456,7 +468,7 @@
 
   /* ---------- 10) طيران المنتج إلى السلة (Fly-to-Cart) — v6 TOP 5 ----------
      CartGlide + FLIP (دليل الإبداع §1.4 + §5.1): نسخة من صورة المنتج تطير
-     بقوس (5 نقاط WAAPI، 700ms جوال / 1150ms سطح مكتب) إلى السلة، ثم نبضة
+     بقوس (5 نقاط WAAPI، 700ms جوال / 850ms سطح مكتب) إلى السلة، ثم نبضة
      السلة + قفزة العدّاد + توست بصح مرسومة (انظر initToastCheck).
      لا يمسّ منطق السلة إطلاقًا (app.js يضيف المنتج؛ هنا الإحساس فقط).
      حدّ أقصى 3 رحلات متزامنة؛ بطاقات العروض (بلا صورة) تنبض فقط. */
@@ -492,7 +504,7 @@
           var dy = (cr.top + cr.height / 2) - (sr.top + sr.height / 2);
           var mobile = window.innerWidth <= 960;
           var lift = mobile ? 90 : 140;
-          var dur = mobile ? 700 : 1150;
+          var dur = mobile ? 700 : 850; // v8: سطح المكتب 850ms بدل 1150ms
           var clone = document.createElement('div');
           clone.className = 'fly-clone';
           clone.setAttribute('aria-hidden', 'true');
@@ -678,6 +690,54 @@
     } catch (e) { /* تجميلي فقط */ }
   }
 
+  /* ---------- 15) ميل بطاقات المتجر مع المؤشر (تأثيرات v8 — اللحظة المميزة) ----------
+     بطاقة المتجر كانت الوحيدة بلا «واو»: CSS كان يهيّئ لها perspective
+     وpreserve-3d وwill-change لكن لم يكن يوجد أي JS يميلها. الآن تميل
+     البطاقة ±4 درجات نحو المؤشر — transform فقط، بانتقال .12s من صنف
+     .tilting في CSS (لا .6s انتقال الدخول، وإلا تأخر الميل عن المؤشر).
+     سطح مكتب فقط (pointer:fine + hover:hover)، وبلا reduced-motion،
+     وفقط للبطاقات الظاهرة (.visible) حتى لا يتعارض مع دخول reveal.
+     لا يلمس النقر أو السلة أو أي منطق — إحساس فقط. */
+  function initCardTilt() {
+    try {
+      if (reduceMotion) return;
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      var grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      var current = null, rafId = 0, lastEvt = null;
+      function applyTilt() {
+        rafId = 0;
+        if (!current || !lastEvt) return;
+        var r = current.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var rx = (lastEvt.clientX - r.left) / r.width - 0.5;
+        var ry = (lastEvt.clientY - r.top) / r.height - 0.5;
+        var rotY = (rx * 8).toFixed(2), rotX = (-ry * 8).toFixed(2);
+        current.classList.add('tilting');
+        current.style.transform = 'perspective(900px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+      }
+      function resetCard(card) {
+        if (!card) return;
+        card.style.transform = '';
+        /* يبقى صنف .tilting 160ms ليعود الميل بانتقال .12s السريع،
+           ثم يُزال فيعود انتقال الدخول .6s العادي */
+        setTimeout(function () { card.classList.remove('tilting'); }, 160);
+      }
+      grid.addEventListener('pointermove', function (e) {
+        try {
+          var card = e.target && e.target.closest ? e.target.closest('.product-card') : null;
+          if (!card || !card.classList.contains('visible')) { if (current && card !== current) { resetCard(current); current = null; } return; }
+          if (card !== current) { if (current) resetCard(current); current = card; }
+          lastEvt = e;
+          if (!rafId) rafId = requestAnimationFrame(applyTilt);
+        } catch (err) { /* تجميلي فقط */ }
+      });
+      grid.addEventListener('pointerleave', function () {
+        if (current) { resetCard(current); current = null; }
+      });
+    } catch (e) { /* تجميلي فقط */ }
+  }
+
   initCounters();
   initManifesto();
   initGridCardReveals();
@@ -693,4 +753,5 @@
   initToastCheck();
   initCopyFlip();
   initTouchable();
+  initCardTilt();
 })();
