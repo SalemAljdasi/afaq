@@ -384,7 +384,10 @@ async function submitContact(e) {
 
 /* ---------- دخول الشركاء ---------- */
 function updateLoginButton() {
+  /* [حصين — إغلاق الإدارة] زر الدخول العام أُزيل من الصفحة؛ تبقى هذه
+     الدالة حارسةً (null-safe) فلا تكسر شيئًا إن لم يوجد الزر. */
   const btn = $('#partnerLoginBtn');
+  if (!btn) return;
   btn.textContent = state.session ? 'لوحة الشركاء' : 'دخول الشركاء';
 }
 function openLogin() {
@@ -493,6 +496,9 @@ function authError(data) {
 
 async function loadAdminProducts() {
   const box = $('#adminProducts');
+  /* [حصين — إغلاق الإدارة] إغلاق فاشل-مغلق: بلا جلسة صالحة لا تُعرض أي
+     بيانات إدارية إطلاقًا، ولا يُرجع إلى قراءة مباشرة من الجدول. */
+  if (!state.session) { box.innerHTML = '<p class="dash-hint">انتهت الجلسة — سجّل دخولك مجددًا.</p>'; return; }
   let list = state.products;
   if (sb && state.session) {
     /* قائمة الإدارة الكاملة (بما فيها المخفية) عبر دالة خادمية */
@@ -504,11 +510,6 @@ async function loadAdminProducts() {
         toast('انتهت الجلسة — سجّل دخولك مجددًا');
         return;
       }
-    } catch (e) { /* يبقى العرض من البيانات المحلية */ }
-  } else if (sb) {
-    try {
-      const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: true });
-      if (!error && Array.isArray(data)) list = data;
     } catch (e) { /* يبقى العرض من البيانات المحلية */ }
   }
   if (!list.length) { box.innerHTML = '<p class="dash-hint">لا توجد منتجات بعد — أضف أول منتج من الزر أعلاه.</p>'; return; }
@@ -810,9 +811,9 @@ function init() {
   /* التواصل */
   $('#contactForm').addEventListener('submit', submitContact);
 
-  /* دخول الشركاء */
-  $('#partnerLoginBtn').addEventListener('click', openLogin);
-  $('#footerPartnerBtn').addEventListener('click', openLogin);
+  /* دخول الشركاء — [حصين — إغلاق الإدارة] لا يوجد أي زر/رابط عام يفتح
+     الدخول: الطريق الوحيد هو التنقّل المباشر إلى ‎#admin ثم الرمز السري
+     (انظر أسفل init). لذلك لا تُربط هنا أي مستمعات لأزرار دخول. */
   $('#loginClose').addEventListener('click', closeLogin);
   $('#loginOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeLogin(); });
   $('#loginForm').addEventListener('submit', doLogin);
@@ -860,7 +861,8 @@ function init() {
   initReveal();
   loadPublicData();
 
-  /* رابط الشركاء المباشر: ‎#admin يفتح نافذة الدخول (أو اللوحة إن كان مسجّلًا) */
+  /* رابط الشركاء المباشر: ‎#admin يفتح نافذة الدخول (أو اللوحة إن كان مسجّلًا)
+     [حصين — إغلاق الإدارة] هذا هو الآن طريق الدخول الوحيد — لا زر عام. */
   if (window.location.hash === '#admin') {
     if (state.session) openDashboard();
     else openLogin();
