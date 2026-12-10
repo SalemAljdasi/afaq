@@ -29,11 +29,15 @@
   --radius-sm:12px;
   --shadow:0 24px 60px rgba(0,0,0,.55);
   /* لغة حركة واحدة (تأثيرات v8): منحنى واحد لكل نوع حركة حتى لا يبدو
-     الموقع «مجمّعًا» من أزمنة مختلفة — نفس القيم السابقة، موحّدة فقط */
-  --ease-out:var(--ease-out);
-  --ease-soft:var(--ease-soft);
-  --ease-spring:var(--ease-spring);
-  --ease-wipe:var(--ease-wipe);
+     الموقع «مجمّعًا» من أزمنة مختلفة — نفس القيم السابقة، موحّدة فقط
+     [v9 — إصلاح حرج: كانت هذه القيم في v8 مراجع ذاتية
+     (--ease-out:var(--ease-out)) وهي غير صالحة per CSS، فانهارت كل
+     الانتقالات إلى مدة 0s (مُتحقق حيًا في التدقيق). القيم أدناه منحنيات
+     قياسية مُعادة البناء وموثقة هنا لأن قيم v8 الأصلية ضاعت من الملف.] */
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.33,1,.68,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-wipe:cubic-bezier(.65,0,.35,1);
   --shadow-sm:0 10px 28px rgba(0,0,0,.4);
   --glass:rgba(255,255,255,.04);
   /* v5: زوج خطوط جديد من جولة القدرات 2 — El Messiri للعناوين، Tajawal
@@ -385,7 +389,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 10px}
 .pin-form{max-width:460px;background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px}
 
 /* ---------- تنبيه ---------- */
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#141736;border:1px solid var(--violet);color:var(--text);border-radius:999px;padding:12px 24px;font-weight:700;z-index:120;opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#141736;border:1px solid var(--violet);color:var(--text);border-radius:999px;padding:12px 24px;font-weight:700;z-index:120;opacity:0;transition:transform .3s var(--ease-out),opacity .3s var(--ease-out);pointer-events:none;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
 /* ---------- تنقّل سلس فاخر ---------- */
@@ -404,13 +408,25 @@ html{scroll-behavior:smooth;scroll-padding-top:104px}
 /* ---------- ظهور تدريجي عند التمرير — v4: أكثر حضورًا، لا يتأخر ---------- */
 /* MotionSites scroll §1: y 30px, 0.7s, cubic-bezier(.25,.1,.25,1) — مع تصغير
    خفيف 0.98 حتى يكون الدخول مرئيًا فعلًا لا همسة خافتة. */
-.reveal{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s var(--ease-soft),transform .6s var(--ease-soft)}
+.reveal{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s var(--ease-soft) var(--d,0s),transform .6s var(--ease-soft) var(--d,0s)}
+/* v10 F3: تدرّج الظهور عبر nth-child في ورقة الأنماط — لا خاصية style مضمّنة،
+   فـ CSP بلا 'unsafe-inline' يحجبها (وتظهر أخطاء في وحدة التحكم). يُصفَّر --d
+   بعد اكتمال الظهور (مستمع transitionend في app.js) حتى لا يتأخر التحويم. */
+.reveal:nth-child(2){--d:.06s}
+.reveal:nth-child(3){--d:.12s}
+.reveal:nth-child(4){--d:.18s}
+.reveal:nth-child(5){--d:.24s}
+.reveal:nth-child(6){--d:.30s}
+.reveal:nth-child(7){--d:.36s}
+.reveal:nth-child(8){--d:.36s}
+.reveal:nth-child(9){--d:.36s}
+.reveal:nth-child(10){--d:.36s}
 .reveal.visible{opacity:1;transform:none}
 /* v6 — الزجاج السائل: التشبّع 120% ← 180% عند دخول البطاقة (الزجاج «يستيقظ»).
    القاعدة مركّبة هنا لأن transition الخاص بـ .reveal كان سيُلغي انتقال
    backdrop-filter لو وُضعت في .product-card وحدها. */
 .product-card.visible,.offer-card.visible{backdrop-filter:blur(8px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.1)}
-.product-card.reveal,.offer-card.reveal{transition:opacity .6s var(--ease-soft),transform .6s var(--ease-soft),translate .3s var(--ease-out),backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,border-color .3s,box-shadow .3s}
+.product-card.reveal,.offer-card.reveal{transition:opacity .6s var(--ease-soft) var(--d,0s),transform .6s var(--ease-soft) var(--d,0s),translate .3s var(--ease-out),backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,border-color .3s,box-shadow .3s}
 /* رؤوس الأقسام: ستارة تُرفع من الأسفل عند الدخول (mask/clip reveal) — يرتفع
    الغطاء من الأسفل إلى الأعلى فيكشف العنوان كاملًا مع حركته. */
 .section-head.reveal{transition:opacity .6s var(--ease-soft),transform .6s var(--ease-soft),clip-path .6s var(--ease-soft)}
@@ -420,7 +436,7 @@ html{scroll-behavior:smooth;scroll-padding-top:104px}
 html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
 }
 
 /* ---------- استجابة الجوال ---------- */
@@ -950,6 +966,8 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 .bottomnav-item.active .bnav-ico{transform:scale(1.05)}
 .bottomnav-item.active .bnav-ico::after{content:"";position:absolute;top:-3px;inset-inline-end:-5px;width:6px;height:6px;border-radius:50%;background:var(--peach);box-shadow:0 0 8px var(--peach)}
 .bottomnav-badge{position:absolute;top:5px;left:calc(50% + 3px);min-width:20px;height:20px;border-radius:999px;background:var(--peach);color:#241505;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;pointer-events:none}
+/* v10 F1: الشارتان تُخفيان عند 0 — display:flex كان يلغي خاصية hidden */
+.cart-count[hidden],.bottomnav-badge[hidden]{display:none}
 @keyframes bnavIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
 .bottom-nav.bnav-enter .bottomnav-item{animation:bnavIn .5s var(--ease-out) backwards}
 .bottom-nav.bnav-enter .bottomnav-item:nth-of-type(2){animation-delay:.05s}
@@ -1014,3 +1032,35 @@ a:hover .arr,button:hover .arr{transform:translateX(-4px)}
 .product-wa{margin-top:10px}
 /* زر الحذف الأحمر في إدارة المنتجات (كان color:var(--red)) */
 .text-red{color:var(--red)}
+
+/* ==========================================================================
+   v9 — إضافات (2026-12-09، بعد التدقيق الشامل). هوية وألوان وخطوط كما هي.
+   1) خيط ذهبي يُرسم تحت عنوان كل قسم عند ظهوره (transform فقط، 0.6s).
+   2) تلاشٍ ناعم لصور المنتجات عند تحميلها (0.5s، opacity فقط) — مفعّل فقط
+      عند وجود JS (صنف html.js) حتى لا تبقى أي صورة مخفية إن تعطّل JS.
+   3) حدود تركيز واضحة للوحة المفاتيح (وصولية، بلا حركة).
+   كل الحركات تحترم prefers-reduced-motion (انظر أسفل الكتلة).
+   ========================================================================== */
+/* 1) الخيط الذهبي — خط 34px تحت عنوان القسم، يُرسم من المنتصف */
+.section-eyebrow{position:relative;display:inline-block;padding-bottom:12px}
+.section-eyebrow::after{content:"";position:absolute;bottom:0;left:50%;width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--peach));transform:translateX(-50%) scaleX(0);transform-origin:center;transition:transform .6s var(--ease-soft)}
+.section-head.visible .section-eyebrow::after{transform:translateX(-50%) scaleX(1)}
+/* 2) تلاشي صور المنتجات — تُضاف .img-in من safety-net.js عند تحميل الصورة */
+html.js .product-img img{opacity:0;transition:opacity .5s ease,transform .5s var(--ease-out)}
+html.js .product-img img.img-in{opacity:1}
+html.js .fly-clone img{opacity:1}
+/* 3) تركيز لوحة المفاتيح */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+/* 4) لوحة الخروج من الإطار (حماية Clickjacking — safety-net.js) */
+html.framed body{visibility:hidden}
+html.framed #frameBreakout{visibility:visible}
+#frameBreakout{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);color:var(--text);text-align:center;padding:24px}
+#frameBreakout .fb-title{font-size:22px;font-weight:700}
+#frameBreakout .fb-text{color:var(--muted);max-width:420px;line-height:1.8}
+#frameBreakout .fb-btn{display:inline-block;padding:13px 28px;border-radius:999px;background:linear-gradient(135deg,#fcd9a8,#fb923c);color:#241505;font-weight:700;text-decoration:none}
+/* احترام تقليل الحركة: تظهر العناصر فورًا دون انتقال */
+@media (prefers-reduced-motion: reduce){
+  .section-eyebrow::after{transition:none}
+  .section-head.visible .section-eyebrow::after{transform:translateX(-50%) scaleX(1)}
+  html.js .product-img img{transition:none}
+}
