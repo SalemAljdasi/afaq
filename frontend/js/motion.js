@@ -291,14 +291,37 @@
   /* ---------- 4ب) كنس التمرير المُصلحة ----------
      v3 كانت تُظهر أي عنصر اقترب 500px قبل دخوله العرض — فتنتهي الحركة
      قبل أن يراها المستخدم. الآن: تُظهر فقط ما تم تجاوزه فوق العرض
-     (r.bottom < 0) — أي ما قفز المستخدم فوقه دون أن يراه يدخل. */
+     (r.bottom < 0) — أي ما قفز المستخدم فوقه دون أن يراه يدخل.
+     v10 F6: القائمة تُخزَّن بدل الاستعلام الحي في كل إطار تمرير؛
+     تُحدَّث عند تغيّر DOM (إعادة عرض البطاقات) وتُصفَّى ممن ظهر. */
+  var pendingReveals = null;
+  var pendingRefreshTimer = null;
+  function refreshPendingReveals() {
+    try { pendingReveals = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.visible)')); }
+    catch (e) { pendingReveals = []; }
+  }
   function sweepPassed() {
     try {
-      var hidden = document.querySelectorAll('.reveal:not(.visible)');
-      for (var i = 0; i < hidden.length; i++) {
-        var r = hidden[i].getBoundingClientRect();
-        if (r.bottom < 0) hidden[i].classList.add('visible');
+      if (!pendingReveals) refreshPendingReveals();
+      if (!pendingReveals.length) return;
+      var rest = [];
+      for (var i = 0; i < pendingReveals.length; i++) {
+        var el = pendingReveals[i];
+        if (!el.isConnected || el.classList.contains('visible')) continue;
+        var r = el.getBoundingClientRect();
+        if (r.bottom < 0) el.classList.add('visible');
+        else rest.push(el);
       }
+      pendingReveals = rest;
+    } catch (e) { /* تجميلي فقط */ }
+  }
+  function watchRevealDom() {
+    try {
+      if (!('MutationObserver' in window)) return;
+      new MutationObserver(function () {
+        clearTimeout(pendingRefreshTimer);
+        pendingRefreshTimer = setTimeout(refreshPendingReveals, 120);
+      }).observe(document.body, { childList: true, subtree: true });
     } catch (e) { /* تجميلي فقط */ }
   }
 
@@ -319,6 +342,7 @@
       window.addEventListener('load', function () { setTimeout(requestFrame, 300); });
       requestFrame();
       setTimeout(requestFrame, 600);
+      watchRevealDom(); /* v10 F6: تحديث قائمة الكنس عند إعادة العرض */
     } catch (e) { /* تجميلي فقط */ }
   }
 
@@ -340,6 +364,13 @@
      تبقى للنقر على القائمة فقط — لا ستارة عند التمرير أبدًا. */
   var WIPE_DIRS = { idea: 'lr', brands: 'rl', services: 'tb', packages: 'bt', store: 'diag-dr', offers: 'diag-dl', contact: 'iris' };
   var wiping = false;
+  /* [v9] تحديث هاش الرابط دون قفزة أو إدخال في السجل — حتى تعمل الروابط
+     العميقة (#store…) والمشاركة، دون إطلاق معالج hashchange الخاص بـ #admin. */
+  function setSectionHash(id) {
+    try {
+      if (window.history && history.replaceState && id) history.replaceState(null, '', '#' + id);
+    } catch (e) { /* تجميلي فقط */ }
+  }
   function navWipeTo(targetId) {
     try {
       var dir = WIPE_DIRS[targetId] || 'lr';
@@ -348,6 +379,7 @@
       if (!wipe || !target) return false;
       if (reduceMotion || wiping) return false;
       wiping = true;
+      setSectionHash(targetId); /* [v9] */
       wipe.className = 'page-wipe wipe-in-' + dir;
       setTimeout(function () {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -368,7 +400,7 @@
           setActiveNavLink(a);
           if (!navWipeTo(id)) {
             var t = document.getElementById(id);
-            if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            if (t) { setSectionHash(id); /* [v9] */ t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
           }
         });
       });
@@ -581,7 +613,7 @@
           setActiveBottomNav(id);
           if (!navWipeTo(id)) {
             var t = document.getElementById(id);
-            if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            if (t) { setSectionHash(id); /* [v9] */ t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
           }
         });
       });

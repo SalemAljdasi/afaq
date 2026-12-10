@@ -109,11 +109,17 @@ function waAppLink(msg, app) {
 }
 function openWaChooser(msg) {
   pendingWaMsg = msg || '';
+  rememberFocus();
   const el = $('#waChooserNumber');
   if (el) el.textContent = 'رقمنا: +' + waDigits();
   $('#waChooserOverlay').classList.add('show');
+  setTimeout(() => { try { $('#waChooseNormal').focus(); } catch (e) {} }, 60);
 }
-function closeWaChooser() { $('#waChooserOverlay').classList.remove('show'); }
+function closeWaChooser() {
+  const wasOpen = $('#waChooserOverlay').classList.contains('show');
+  $('#waChooserOverlay').classList.remove('show');
+  if (wasOpen) restoreFocus();
+}
 function openWaApp(app) {
   const url = waAppLink(pendingWaMsg, app);
   closeWaChooser();
@@ -185,7 +191,7 @@ function renderPackages() {
   grid.innerHTML = list.map(p => {
     const feats = Array.isArray(p.features) ? p.features : [];
     const msg = 'مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد طلب ' + p.name + ' (' + (PKG_CAT_LABELS[p.category] || p.category) + ') بسعر ' + fmt(p.price_yer) + ' ' + (p.period || '') + '.';
-    return '<article class="package-card' + (p.featured ? ' featured' : '') + ' reveal visible">' +
+    return '<article class="package-card' + (p.featured ? ' featured' : '') + ' reveal">' +
       (p.featured ? '<span class="package-badge">الأكثر طلبًا</span>' : '') +
       '<span class="package-cat">' + esc(PKG_CAT_LABELS[p.category] || p.category) + '</span>' +
       '<h3>' + esc(p.name) + '</h3>' +
@@ -210,9 +216,9 @@ function visibleProducts() {
 function productCard(p) {
   const pct = discountPct(p);
   const msg = 'مرحبًا ' + CONFIG.COMPANY_NAME + '، أريد طلب منتج: ' + p.name + ' بسعر ' + fmt(p.price_yer) + '.';
-  return '<article class="product-card reveal visible">' +
+  return '<article class="product-card reveal">' +
     '<div class="product-img">' +
-      '<img src="' + esc(p.image_url || '') + '" alt="' + esc(p.name) + '" loading="lazy" data-img-fallback="unsplash">' +
+      '<img src="' + esc(p.image_url || '') + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" data-img-fallback="unsplash">' +
       (pct > 0 ? '<span class="product-badge">خصم ' + pct + '%</span>' : '') +
       (p.is_featured ? '<span class="product-badge featured' + (pct > 0 ? ' shifted' : '') + '">مميز</span>' : '') +
     '</div>' +
@@ -240,7 +246,7 @@ function renderOffers() {
   const list = state.products.filter(p => !p.is_hidden && discountPct(p) > 0);
   grid.innerHTML = list.length ? list.map(p => {
     const pct = discountPct(p);
-    return '<article class="offer-card reveal visible">' +
+    return '<article class="offer-card reveal">' +
       '<div class="offer-discount">خصم ' + pct + '%</div>' +
       '<h3>' + esc(p.name) + '</h3>' +
       '<p>' + esc(p.description || '') + ' — الآن ' + fmt(p.price_yer) + ' بدلًا من ' + fmt(p.old_price_yer) + '.</p>' +
@@ -253,6 +259,7 @@ function renderAll() {
   renderPackages();
   renderProducts();
   renderOffers();
+  observeReveals(); /* v10 F3: مراقبة البطاقات المولّدة حديثًا */
 }
 
 /* ---------- السلة ---------- */
@@ -275,7 +282,9 @@ function setQty(id, qty) {
   saveCart(); renderCart();
 }
 function renderCart() {
-  $('#cartCount').textContent = cartQty();
+  const cc = $('#cartCount');
+  cc.textContent = cartQty();
+  cc.hidden = cartQty() === 0; /* v10 F1: الشارة تُخفى عند 0 (مع قاعدة CSS [hidden]) */
   const box = $('#cartItems');
   if (!state.cart.length) {
     box.innerHTML = '<p class="cart-empty">سلتك فارغة — تصفّح المتجر وأضف ما يعجبك.</p>';
@@ -290,8 +299,46 @@ function renderCart() {
   }
   $('#cartTotal').textContent = fmt(cartSum());
 }
-function openCart() { $('#cartDrawer').classList.add('open'); $('#drawerOverlay').classList.add('show'); }
-function closeCart() { $('#cartDrawer').classList.remove('open'); $('#drawerOverlay').classList.remove('show'); }
+/* ---------- v10 F2: إدارة التركيز للدرج والنوافذ ---------- */
+/* مكدّس: كل فتح يدفع الفاتح، وكل إغلاق يعيد التركيز لآخر فاتح ظاهر —
+   فيعمل تسلسل «سلة ← تأكيد الطلب ← واتساب» دون أن يضيع التركيز. */
+const focusStack = [];
+function focusIfVisible(el) {
+  try {
+    if (!el || !el.focus) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return false;
+    if (r.right < 0 || r.left > window.innerWidth || r.bottom < 0 || r.top > window.innerHeight) return false;
+    el.focus();
+    return true;
+  } catch (e) { return false; }
+}
+function rememberFocus() { try { if (document.activeElement) focusStack.push(document.activeElement); } catch (e) {} }
+function restoreFocus() {
+  while (focusStack.length) {
+    const el = focusStack.pop();
+    if (focusIfVisible(el)) return;
+  }
+}
+function trapTab(container, e) {
+  if (e.key !== 'Tab' || !container) return;
+  const list = Array.from(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!list.length) return;
+  const first = list[0], last = list[list.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+function openCart() {
+  rememberFocus();
+  $('#cartDrawer').classList.add('open'); $('#drawerOverlay').classList.add('show');
+  setTimeout(() => { try { $('#cartClose').focus(); } catch (e) {} }, 60);
+}
+function closeCart() {
+  const wasOpen = $('#cartDrawer').classList.contains('open');
+  $('#cartDrawer').classList.remove('open'); $('#drawerOverlay').classList.remove('show');
+  if (wasOpen) restoreFocus();
+}
 
 async function checkout() {
   if (!state.cart.length) { toast('السلة فارغة'); return; }
@@ -342,6 +389,7 @@ function updateLoginButton() {
 }
 function openLogin() {
   if (state.session) { openDashboard(); return; }
+  rememberFocus();
   const sel = $('#loginPartner');
   if (!sel.options.length) {
     sel.innerHTML = PARTNER_NAMES.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
@@ -351,19 +399,27 @@ function openLogin() {
   $('#loginOverlay').classList.add('show');
   setTimeout(() => $('#loginPin').focus(), 150);
 }
-function closeLogin() { $('#loginOverlay').classList.remove('show'); }
+function closeLogin() {
+  const wasOpen = $('#loginOverlay').classList.contains('show');
+  $('#loginOverlay').classList.remove('show');
+  if (wasOpen) restoreFocus();
+}
 
 /* نافذة تأكيد مخصصة (بدل confirm() الأصلية التي قد تُحجب صامتًا في بعض المتصفحات) */
 let confirmResolve = null;
 function askConfirm(text) {
   return new Promise(resolve => {
     confirmResolve = resolve;
+    rememberFocus();
     $('#confirmText').textContent = text;
     $('#confirmOverlay').classList.add('show');
+    setTimeout(() => { try { $('#confirmCancel').focus(); } catch (e) {} }, 60);
   });
 }
 function closeConfirm(result) {
+  const wasOpen = $('#confirmOverlay').classList.contains('show');
   $('#confirmOverlay').classList.remove('show');
+  if (wasOpen) restoreFocus();
   if (confirmResolve) { confirmResolve(result); confirmResolve = null; }
 }
 
@@ -666,11 +722,25 @@ async function changePin(e) {
 }
 
 /* ---------- التهيئة والأحداث ---------- */
+/* v10 F3: مراقب الظهور يُعرَض ليعيد مراقبة البطاقات بعد كل إعادة عرض
+   (البطاقات المولّدة من Supabase كانت تُولد ظاهرة فلا تدخل أبدًا). */
+let revealIO = null;
+function observeReveals() {
+  if (!revealIO) return;
+  $$('.reveal:not(.visible)').forEach(el => revealIO.observe(el));
+}
 function initReveal() {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  revealIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); revealIO.unobserve(en.target); } });
   }, { threshold: 0.12 });
-  $$('.reveal').forEach(el => io.observe(el));
+  observeReveals();
+  /* v10 F3: بعد اكتمال الظهور يُصفَّر تأخير التدرّج (--d) حتى لا يتأخر
+     التحويم/الميل على البطاقة بعد دخولها. */
+  document.addEventListener('transitionend', e => {
+    if (e.propertyName === 'opacity' && e.target.classList && e.target.classList.contains('reveal')) {
+      e.target.style.setProperty('--d', '0s');
+    }
+  });
 }
 
 function init() {
@@ -773,9 +843,15 @@ function init() {
   $('#offersForm').addEventListener('submit', saveOffersBar);
   $('#pinForm').addEventListener('submit', changePin);
 
-  /* مفتاح Escape يغلق النوافذ */
+  /* مفتاح Escape يغلق النوافذ + حصر Tab داخل الدرج/النافذة المفتوحة (v10 F2) */
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeCart(); closeLogin(); closeConfirm(false); closeWaChooser(); }
+    if (e.key === 'Tab') {
+      if ($('#cartDrawer').classList.contains('open')) trapTab($('#cartDrawer'), e);
+      else if ($('#loginOverlay').classList.contains('show')) trapTab($('#loginOverlay'), e);
+      else if ($('#confirmOverlay').classList.contains('show')) trapTab($('#confirmOverlay'), e);
+      else if ($('#waChooserOverlay').classList.contains('show')) trapTab($('#waChooserOverlay'), e);
+    }
   });
 
   updateLoginButton();

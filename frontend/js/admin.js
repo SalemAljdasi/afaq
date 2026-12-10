@@ -334,8 +334,12 @@
       var p = card.querySelector('p');
       var meta = card.querySelector('.order-meta');
       var metaText = meta ? meta.textContent : '';
-      var mTotal = metaText.match(/الإجمالي:\s*([\d,]+)/);
-      var mDate = metaText.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      /* v10 F5: التاريخ يُعرض بـ toLocaleString('ar') — أرقام عربية مشرقية
+         وعلامات اتجاه — تُطبَّع إلى ASCII قبل المطابقة. */
+      var metaNorm = metaText.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+        .replace(/[\u200E\u200F\u061C]/g, '');
+      var mTotal = metaNorm.match(/الإجمالي:\s*([\d,]+)/);
+      var mDate = metaNorm.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       var date = mDate ? new Date(+mDate[3], +mDate[2] - 1, +mDate[1]) : new Date();
       if (kind.indexOf('استفسار') !== -1) {
         inquiriesCache.push({ id: 'dom-q-' + idx, name: name, message: p ? p.textContent.trim() : '', created_at: date.toISOString() });
@@ -370,7 +374,8 @@
   /* ---------- كانبان ---------- */
   function kanbanCardHtml(o, col) {
     var items = orderItemsTextLocal(o.items);
-    return '<article class="kanban-card" data-order-id="' + esc(String(o.id)) + '" data-status="' + esc(col) + '" tabindex="0">' +
+    var kbLabel = 'طلب ' + (o.customer_name || '') + ' — استخدم السهمين الأيمن والأيسر لنقله بين الأعمدة';
+    return '<article class="kanban-card" data-order-id="' + esc(String(o.id)) + '" data-status="' + esc(col) + '" tabindex="0" aria-label="' + esc(kbLabel) + '">' +
       '<span class="kanban-card-grip" aria-hidden="true">⋮⋮</span>' +
       '<div class="kanban-card-main">' +
       '<strong>' + esc(o.customer_name || '') + '</strong>' +
@@ -520,6 +525,27 @@
   function initKanbanDrag() {
     var board = $('#kanbanBoard');
     if (!board) return;
+    /* v10 F7: لوحة المفاتيح — الأسهم تنقل البطاقة المُركَّز عليها بين الأعمدة
+       (في RTL: الأيسر = العمود التالي، الأيمن = السابق)، عبر moveOrder نفسها
+       (مع تنبيه التراجع). بعد إعادة العرض يعود التركيز للبطاقة المنقولة. */
+    board.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var card = e.target.closest ? e.target.closest('.kanban-card') : null;
+      if (!card) return;
+      var fromCol = card.getAttribute('data-status');
+      var idx = -1;
+      COLS.forEach(function (c, i) { if (c.key === fromCol) idx = i; });
+      if (idx < 0) return;
+      var to = e.key === 'ArrowLeft' ? idx + 1 : idx - 1;
+      if (to < 0 || to >= COLS.length) return;
+      e.preventDefault();
+      var oid = card.getAttribute('data-order-id');
+      moveOrder(oid, COLS[to].key, fromCol);
+      setTimeout(function () {
+        var next = document.querySelector('.kanban-card[data-order-id="' + String(oid).replace(/"/g, '') + '"]');
+        if (next) next.focus();
+      }, 60);
+    });
     board.addEventListener('pointerdown', function (e) {
       var card = e.target.closest ? e.target.closest('.kanban-card') : null;
       if (!card) return;
