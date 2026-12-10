@@ -371,6 +371,51 @@
     return parseBoardFromDom();
   }
 
+  // سجل محاولات الدخول — يُحمَّل عند فتح تبويب الأمان فقط.
+  async function loadLoginAttempts() {
+    var tbody = document.querySelector('#dashPane-security .sec-table tbody');
+    if (!tbody) return;
+    var chip = document.querySelector('#dashPane-security .sec-log-card .sec-pending');
+    try {
+      var s = session();
+      if (typeof sb === 'undefined' || !sb || !s || !s.token) return;
+      var res = await sb.rpc('get_login_attempts', { p_session_token: s.token, p_limit: 50 });
+      if (res.error) throw res.error;
+      var rows = Array.isArray(res.data) ? res.data : [];
+      // RPC حيّ ويعمل: اقلب الشارة إلى «✓ مفعّل» حتى لو كان السجل فارغًا.
+      if (chip) { chip.textContent = '✓ مفعّل'; chip.classList.remove('sec-pending'); chip.classList.add('sec-on'); }
+      if (!rows.length) return; // يبقى سطر «لا محاولات مسجلة بعد».
+      // المحاولات المتتالية الفاشلة لكل شريك (من الأحدث للأقدم،
+      // وتنقطع عند أول محاولة ناجحة).
+      var streak = {};
+      rows.forEach(function (r) {
+        var n = r.partner_name;
+        if (!(n in streak)) streak[n] = 0;
+        if (streak[n] !== null) {
+          if (r.success) streak[n] = null;
+          else streak[n] += 1;
+        }
+      });
+      tbody.innerHTML = rows.map(function (r) {
+        var fails = streak[r.partner_name];
+        return '<tr><td dir="ltr">' + esc(new Date(r.attempted_at).toLocaleString('ar')) + '</td>' +
+          '<td>' + esc(r.partner_name) + '</td>' +
+          '<td>' + (r.success ? '<span class="sec-ok">ناجحة ✓</span>' : '<span class="sec-bad">فاشلة ✕</span>') + '</td>' +
+          '<td>' + (fails === null ? '0' : String(fails)) + '</td></tr>';
+      }).join('');
+    } catch (e) {
+      console.warn('get_login_attempts failed', e);
+      // يبقى سطر «لا محاولات مسجلة بعد» والشارة «يحتاج تفعيل…» —
+      // الفشل الصامت هنا مقصود: لا نكسر التبويب إن تعذّر التحميل.
+    }
+  }
+
+  // ربط التحميل بفتح تبويب الأمان (النقر هو الطريقة الوحيدة لفتحه).
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.dash-tabs .tab[data-dash-tab="security"]') : null;
+    if (b) loadLoginAttempts();
+  });
+
   /* ---------- كانبان ---------- */
   function kanbanCardHtml(o, col) {
     var items = orderItemsTextLocal(o.items);

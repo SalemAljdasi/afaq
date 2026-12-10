@@ -670,6 +670,8 @@ html.reveal-fallback .reveal{opacity:1!important;transform:none!important}
 .sec-on{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);border-radius:999px;padding:4px 12px}
 .sec-log-card,.sec-alerts-card{margin-top:16px}
 .sec-pending{font-size:12.5px;font-weight:700;color:var(--peach);background:var(--peach-soft);border:1px solid rgba(253,186,116,.35);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.sec-ok{color:#1e7d4f;font-weight:700}
+.sec-bad{color:#b3261e;font-weight:700}
 .sec-table-wrap{overflow-x:auto}
 .sec-table{width:100%;border-collapse:collapse;min-width:520px}
 .sec-table th{text-align:start;font-size:13px;color:var(--muted-2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
