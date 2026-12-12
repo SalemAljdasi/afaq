@@ -15,7 +15,7 @@ const CONFIG = {
   SUPABASE_URL: 'https://ovixmqwkxrknjkpmcity.supabase.co',
 
   /* المفتاح العام (anon public key) من لوحة Supabase — مثال: eyJhbGciOi... */
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92aXhtcXdreHJrbmprcG1jaXR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NDQ1NDAsImV4cCI6MjExMjAyMDU0MH0.rgGPWVU9OHJmz3D1m22VOjktUOGuymIHFCG4tztniqc',
+  SUPABASE_ANON_KEY: 'sb_publishable_dQcpRuh8IzzyV91IxhgjTw_SNETp2_k',
 
   /* رقم واتساب العمل للطلبات والتواصل.
      اكتبه بصيغة دولية بدون علامة + وافصل المجموعات بمسافات
