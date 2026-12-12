@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05060f">
+<meta name="description" content="مجموعة آفاق الرقمية — شركة يمنية تجمع ثلاث علامات متخصصة: التسويق الرقمي وإدارة المنصات، الأمن الرقمي والحماية التقنية، والتجارة الإلكترونية والمتجر متعدد المنتجات.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://ovixmqwkxrknjkpmcity.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مجموعة آفاق الرقمية">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:url" content="https://salemaljdasi.github.io/afaq/">
+<meta property="og:title" content="مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP">
+<meta property="og:description" content="شركة يمنية تجمع ثلاث علامات متخصصة: التسويق الرقمي، الأمن الرقمي، والتجارة الإلكترونية — نبني حضورك الرقمي… ونحميه، ونبيعه لك.">
+<meta property="og:image" content="https://salemaljdasi.github.io/afaq/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP">
+<meta name="twitter:description" content="شركة يمنية تجمع ثلاث علامات متخصصة: التسويق الرقمي، الأمن الرقمي، والتجارة الإلكترونية — نبني حضورك الرقمي… ونحميه، ونبيعه لك.">
+<meta name="twitter:image" content="https://salemaljdasi.github.io/afaq/og-image.png">
+<title>مجموعة آفاق الرقمية | AFAQ DIGITAL GROUP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%238b5cf6'/%3E%3Cpath d='M24 8 L40 38 H32 L24 20 L16 38 H8 Z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v14.css">
+<script src="js/safety-net.js"></script>
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+</head>
+<body>
+<!-- ستارة انتقال سينمائية بين الأقسام (يتحكم بها motion.js) -->
+<div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+
+<!-- شريط تقدّم التمرير (يتحكم به motion.js) -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ======= الترويسة — كبسولة زجاجية عائمة ======= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="مجموعة آفاق الرقمية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 4 L44 40 H34 L24 17 L14 40 H4 Z" fill="currentColor"/><circle cx="24" cy="40" r="3.2" fill="#0B1F1A"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>مجموعة آفاق الرقمية</strong>
+        <small>AFAQ DIGITAL GROUP</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="30" height="30"><path d="M24 4 L44 40 H34 L24 17 L14 40 H4 Z" fill="currentColor"/><circle cx="24" cy="40" r="3.2" fill="#0B1F1A"/></svg></span>مجموعة آفاق الرقمية</span>
+        <button class="icon-btn nav-close-btn" id="navCloseBtn" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <a href="#idea">فكرتنا</a>
+      <a href="#brands">علاماتنا</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#packages">الباقات</a>
+      <a href="#store">المتجر</a>
+      <a href="#offers">العروض</a>
+      <a href="#contact">تواصل معنا</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="سلة التسوق">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <!-- [حصين — إغلاق الإدارة] أُزيل زر «دخول الشركاء» العام من الترويسة؛ الدخول فقط عبر ‎#admin + الرمز السري. -->
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- خلفية قائمة الجوال (يتحكم بها motion.js) -->
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- ======= الواجهة الرئيسية — منشور زجاجي حي ======= -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="eyebrow-dot"></span>شركة يمنية &bull; ثلاث علامات متخصصة &bull; رؤية واحدة</p>
+        <h1>نبني حضورك الرقمي&hellip;<br><span class="grad">ونحميه، ونبيعه لك.</span></h1>
+        <p class="hero-lead">مجموعة آفاق الرقمية تجمع ثلاث علامات متخصصة: التسويق الرقمي وإدارة المنصات، والأمن الرقمي والحماية التقنية، والتجارة الإلكترونية — منظومة واحدة متكاملة تنمّي أعمالك من أول إعلان حتى إتمام البيع.</p>
+        <div class="hero-cta">
+          <a href="#store" class="btn btn-gold magnetic">تسوّق الآن</a>
+          <a href="#packages" class="btn btn-outline magnetic">استكشف الباقات</a>
+          <a href="#idea" class="btn btn-text">تعرّف على فكرتنا</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong data-count="3">3</strong><span>علامات متخصصة</span></div>
+          <div class="stat"><strong data-count="5">5</strong><span>شركاء مؤسسون</span></div>
+          <div class="stat"><strong data-count="9">9</strong><span>باقات خدمات</span></div>
+          <div class="stat"><strong data-count="6">6</strong><span>خدمات رئيسية</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hero-gem">
+          <div class="gem-glow"></div>
+          <div class="gem-ring"></div>
+          <div class="gem-orbit" aria-hidden="true"><i></i></div>
+          <div class="gem-core"><i class="gem-facet f1"></i><i class="gem-facet f2"></i><i class="gem-facet f3"></i><i class="gem-shine"></i></div>
+          <div class="gem-shard s1"></div>
+          <div class="gem-shard s2"></div>
+        </div>
+        <div class="hero-visual-chip chip-1">آفاق ميديا</div>
+        <div class="hero-visual-chip chip-2">آفاق شيلد</div>
+        <div class="hero-visual-chip chip-3">آفاق ستور</div>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#idea" aria-label="مرّر للأسفل"><span></span></a>
+  </section>
+
+  <!-- ======= شريط العروض ======= -->
+  <div class="offers-bar" id="offersBar" role="status">
+    <div class="container offers-bar-inner">
+      <span class="offers-bar-label">عرض اليوم</span>
+      <span class="offers-bar-text" id="offersBarText">خصومات إطلاق تصل إلى 25% على منتجات مختارة — والطلب عبر واتساب.</span>
+    </div>
+  </div>
+
+  <!-- ======= فكرتنا — بيان يمتلئ مع التمرير ======= -->
+  <section class="section" id="idea">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">فكرتنا</p>
+        <h2 class="manifesto" id="manifestoTitle">شركة أمّ بثلاثة أذرع، ورؤية واحدة</h2>
+        <p class="section-sub">نبني مشروعًا تجاريًا مستدامًا وقابلًا للتوسع، نقدّم خدمات احترافية للسوق المحلي، وننوّع مصادر الإيراد، ونبني قاعدة عملاء وشراكات تجارية — بعوائد عادلة وفق مساهمة كل شريك ودوره.</p>
+      </div>
+      <div class="idea-grid">
+        <article class="idea-card reveal">
+          <span class="idea-num">٠١</span>
+          <h3>لماذا ثلاث علامات؟</h3>
+          <p>لأن العميل يحتاج التسويق والحماية والبيع معًا. بدل أن يتعامل مع ثلاث جهات، يجد عندنا منظومة واحدة: نُسوّق له، ونحمي حساباته وأنظمته، ونبيع منتجاته — بتنسيق كامل بين الفرق الثلاثة.</p>
+        </article>
+        <article class="idea-card reveal">
+          <span class="idea-num">٠٢</span>
+          <h3>لمن نعمل؟</h3>
+          <p>للأفراد والمتاجر والشركات والمؤسسات الإعلامية في السوق المحلي: من يريد صفحة قوية، أو حملة إعلانية ناجحة، أو حسابات مؤمّنة، أو متجرًا إلكترونيًا يبيع على مدار الساعة.</p>
+        </article>
+        <article class="idea-card reveal">
+          <span class="idea-num">٠٣</span>
+          <h3>كيف نعمل؟</h3>
+          <p>فريق متخصص لكل علامة، وإدارة موحّدة للشركة الأم تتولى التخطيط والمالية والتنسيق. شفافية كاملة: تقارير شهرية، وعقود موثّقة، وحسابات مالية مستقلة.</p>
+        </article>
+      </div>
+      <p class="idea-note reveal">التفاصيل الداخلية للشراكة والاتفاقية محفوظة للشركاء المؤسسين فقط، ولا تُعرض هنا.</p>
+    </div>
+  </section>
+
+  <!-- ======= علاماتنا ======= -->
+  <section class="section section-alt" id="brands">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">علاماتنا</p>
+        <h2>ثلاث علامات، تخصّص واحد لكل منها</h2>
+      </div>
+      <div class="brands-grid">
+        <article class="brand-card brand-media reveal">
+          <span class="brand-num" aria-hidden="true">٠١</span>
+          <div class="brand-icon" aria-hidden="true">◈</div>
+          <h3>آفاق ميديا</h3>
+          <p class="brand-tag">التسويق الرقمي وإدارة المنصات</p>
+          <p>إدارة صفحات التواصل الاجتماعي، صناعة المحتوى، والحملات الإعلانية التي تصل إلى جمهورك وتحوّله إلى عملاء.</p>
+          <a href="#packages" class="brand-link" data-package-filter="ads">باقات الإعلان <span class="arr">←</span></a>
+        </article>
+        <article class="brand-card brand-shield reveal">
+          <span class="brand-num" aria-hidden="true">٠٢</span>
+          <div class="brand-icon" aria-hidden="true">⬢</div>
+          <h3>آفاق شيلد</h3>
+          <p class="brand-tag">الأمن الرقمي والحماية التقنية</p>
+          <p>فحص وتأمين الحسابات والأنظمة، تفعيل التحقق بخطوتين، تدريب الفرق، واستجابة طوارئ عند أي اختراق أو تهديد رقمي.</p>
+          <a href="#packages" class="brand-link" data-package-filter="security">باقات الحماية <span class="arr">←</span></a>
+        </article>
+        <article class="brand-card brand-store reveal">
+          <span class="brand-num" aria-hidden="true">٠٣</span>
+          <div class="brand-icon" aria-hidden="true">▣</div>
+          <h3>آفاق ستور</h3>
+          <p class="brand-tag">التجارة الإلكترونية والمتجر</p>
+          <p>متجر إلكتروني متعدد المنتجات: عطور، ملابس وأزياء، إلكترونيات وإكسسوارات — مع طلب سهل عبر واتساب وتوصيل سريع.</p>
+          <a href="#store" class="brand-link">تسوّق الآن <span class="arr">←</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= رحلة العميل — قسم العرض الجديد v5 ======= -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">رحلة العميل</p>
+        <h2>من أول رسالة… حتى أول مبيعاتك</h2>
+        <p class="section-sub">ثلاث خطوات واضحة — تعرف فيها أين أنت في كل لحظة، ومتى تصل نتيجتك.</p>
+      </div>
+      <div class="journey-grid">
+        <span class="journey-line" aria-hidden="true"></span>
+        <article class="journey-step reveal">
+          <span class="journey-num">٠١</span>
+          <span class="journey-latin">DISCOVER</span>
+          <h3>تواصل معنا</h3>
+          <p>أرسل فكرتك أو طلبك عبر واتساب أو النموذج، ونرد عليك بخطة واضحة وسعر واضح — بلا مفاجآت.</p>
+        </article>
+        <article class="journey-step reveal">
+          <span class="journey-num">٠٢</span>
+          <span class="journey-latin">BUILD</span>
+          <h3>ننفذ ونحمي</h3>
+          <p>فريق كل علامة ينفذ عمله: تسويق يصل، وحماية تؤمّن، ومتجر يبيع — بتنسيق واحد وإشراف موحد.</p>
+        </article>
+        <article class="journey-step reveal">
+          <span class="journey-num">٠٣</span>
+          <span class="journey-latin">GROW</span>
+          <h3>تستلم وتنمو</h3>
+          <p>تستلم نتائجك بتقارير شهرية شفافة، ونواصل معك النمو: حملات أقوى، ومنتجات أكثر، ومبيعات أكبر.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= خدماتنا — قائمة تحريرية مرقّمة ======= -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">خدماتنا</p>
+        <h2>ست خدمات تغطي حضورك الرقمي كاملًا</h2>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal"><span class="service-num">01</span><h3>إدارة صفحات التواصل</h3><p>إدارة احترافية لصفحاتك: نشر منتظم، محتوى جذاب، ردّ على التعليقات والرسائل، وتقارير أداء شهرية.</p></article>
+        <article class="service-card reveal"><span class="service-num">02</span><h3>الدعاية والإعلان الرقمي</h3><p>حملات إعلانية ممولة مستهدفة على فيسبوك وإنستغرام وغيرهما، مع تحسين مستمر لخفض التكلفة ورفع المبيعات.</p></article>
+        <article class="service-card reveal"><span class="service-num">03</span><h3>التأمين الرقمي والحماية</h3><p>فحص أمني شامل لحساباتك وأنظمتك، تأمين ضد الاختراق، واسترجاع الحسابات المخترقة.</p></article>
+        <article class="service-card reveal"><span class="service-num">04</span><h3>تصميم الهوية والمحتوى</h3><p>شعارات وهويات بصرية، تصاميم منشورات، وفيديوهات قصيرة تعكس علامتك التجارية بأسلوب احترافي.</p></article>
+        <article class="service-card reveal"><span class="service-num">05</span><h3>إطلاق المتاجر الإلكترونية</h3><p>نبني لك متجرك الإلكتروني ونجهّز منتجاتك وطرق الطلب والدفع، ونديره معك حتى يبيع باستمرار.</p></article>
+        <article class="service-card reveal"><span class="service-num">06</span><h3>التدريب والاستشارات</h3><p>دورات عملية في التسويق الرقمي والسلامة الرقمية لفريقك، واستشارات لتطوير حضورك الرقمي.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= الباقات ======= -->
+  <section class="section section-alt" id="packages">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">الباقات</p>
+        <h2>باقات إطلاق بأسعار واضحة</h2>
+        <p class="section-sub">اختر الباقة المناسبة لك، واطلبها مباشرة عبر واتساب — الأسعار بالريال اليمني، وهي أسعار إطلاق قابلة للتعديل لاحقًا.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="تصنيفات الباقات">
+        <button class="tab active" data-package-filter="all" role="tab">الكل</button>
+        <button class="tab" data-package-filter="pages" role="tab">إدارة الصفحات</button>
+        <button class="tab" data-package-filter="ads" role="tab">الإعلان والنمو</button>
+        <button class="tab" data-package-filter="security" role="tab">الأمن الرقمي</button>
+      </div>
+      <div class="packages-grid" id="packagesGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ======= المتجر — تصفّح مكاني: بطاقات تميل مع المؤشر ======= -->
+  <section class="section" id="store">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">المتجر</p>
+        <h2>آفاق ستور — منتجات مختارة بعناية</h2>
+        <p class="section-sub">عطور وملابس وإلكترونيات وإكسسوارات — أضف ما يعجبك إلى السلة وأكّد طلبك عبر واتساب.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="تصنيفات المتجر">
+        <button class="tab active" data-store-filter="all" role="tab">الكل</button>
+        <button class="tab" data-store-filter="perfumes" role="tab">عطور</button>
+        <button class="tab" data-store-filter="clothes" role="tab">ملابس وأزياء</button>
+        <button class="tab" data-store-filter="electronics" role="tab">إلكترونيات</button>
+        <button class="tab" data-store-filter="accessories" role="tab">إكسسوارات</button>
+        <button class="tab" data-store-filter="offers" role="tab">العروض والعرطات</button>
+      </div>
+      <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+      <p class="store-note reveal" id="storeNote">المنتجات المعروضة عيّنات إطلاق — تُضاف منتجات جديدة باستمرار من إدارة المتجر.</p>
+    </div>
+  </section>
+
+  <!-- ======= العروض ======= -->
+  <section class="section section-alt" id="offers">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">العروض</p>
+        <h2>عروض الإطلاق</h2>
+        <p class="section-sub">خصومات على منتجات مختارة لفترة محدودة — الكمية محدودة والطلب عبر واتساب.</p>
+      </div>
+      <div class="offers-grid" id="offersGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ======= تواصل معنا ======= -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <p class="section-eyebrow">تواصل معنا</p>
+        <h2>لنبدأ العمل معًا</h2>
+        <p>راسلنا بفكرتك أو طلبك، وسنرد عليك في أقرب وقت. أو تواصل معنا مباشرة عبر واتساب.</p>
+        <ul class="contact-list">
+          <li><strong>واتساب:</strong> <a href="#" id="waLink" class="wa-number">—</a></li>
+          <li><strong>الموقع:</strong> مأرب، اليمن</li>
+          <li><strong>أوقات العمل:</strong> السبت – الخميس، 9 صباحًا – 9 مساءً</li>
+        </ul>
+        <a class="btn btn-whatsapp magnetic" id="waDirectBtn" href="#" target="_blank" rel="noopener">مراسلة واتساب مباشرة</a>
+      </div>
+      <form class="contact-form reveal" id="contactForm">
+        <h3>أرسل طلبك أو استفسارك</h3>
+        <label>الاسم<input type="text" id="cfName" required placeholder="اسمك الكامل"></label>
+        <label>رقم الهاتف<input type="tel" id="cfPhone" required placeholder="مثال: 77XXXXXXX" dir="ltr" class="input-ltr"></label>
+        <label>نوع الطلب
+          <select id="cfType">
+            <option value="استفسار عام">استفسار عام</option>
+            <option value="طلب باقة خدمات">طلب باقة خدمات</option>
+            <option value="طلب منتج من المتجر">طلب منتج من المتجر</option>
+            <option value="طلب تأمين رقمي">طلب تأمين رقمي</option>
+          </select>
+        </label>
+        <label>رسالتك<textarea id="cfMessage" rows="4" required placeholder="اكتب تفاصيل طلبك هنا..."></textarea></label>
+        <button type="submit" class="btn btn-gold btn-block">إرسال عبر واتساب</button>
+        <p class="form-hint">سيُجهَّز طلبك كرسالة واتساب ويُحفظ أيضًا لدى إدارة الشركة لمتابعته.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ======= التذييل ======= -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong class="footer-brand">مجموعة آفاق الرقمية</strong>
+      <p>شركة يمنية تجمع التسويق الرقمي والأمن الرقمي والتجارة الإلكترونية في منظومة واحدة.</p>
+    </div>
+    <div>
+      <h4>أقسام الموقع</h4>
+      <ul>
+        <li><a href="#idea">فكرتنا</a></li>
+        <li><a href="#brands">علاماتنا</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#packages">الباقات</a></li>
+        <li><a href="#store">المتجر</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تواصل</h4>
+      <ul>
+        <li><a href="#" class="footer-wa">واتساب</a></li>
+        <li><a href="#contact">أرسل طلبك</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© 2026 مجموعة آفاق الرقمية — جميع الحقوق محفوظة.</span>
+      <!-- [حصين — إغلاق الإدارة] أُزيل زر «دخول الشركاء» العام من التذييل؛ الدخول فقط عبر ‎#admin + الرمز السري. -->
+    </div>
+  </div>
+</footer>
+
+<!-- ======= درج السلة ======= -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="سلة التسوق">
+  <div class="drawer-head">
+    <h3>سلة التسوق</h3>
+    <button class="icon-btn" id="cartClose" aria-label="إغلاق السلة">✕</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ر.ي</strong></div>
+    <label class="cart-name">اسمك <input type="text" id="cartCustomerName" placeholder="اسمك الكامل"></label>
+    <label class="cart-name">هاتفك <input type="tel" id="cartCustomerPhone" placeholder="77XXXXXXX" dir="ltr" class="input-ltr"></label>
+    <button class="btn btn-gold btn-block" id="checkoutBtn">تأكيد الطلب عبر واتساب</button>
+    <p class="form-hint">يُرسل طلبك كرسالة واتساب ويُسجَّل لدى الإدارة.</p>
+  </div>
+</aside>
+
+<!-- ======= نافذة دخول الشركاء ======= -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button class="icon-btn modal-close" id="loginClose" aria-label="إغلاق">✕</button>
+    <h3 id="loginTitle">دخول الشركاء</h3>
+    <p class="modal-sub">هذه المنطقة خاصة بالشركاء المؤسسين فقط. اختر اسمك وأدخل رمزك السري.</p>
+    <form id="loginForm">
+      <label>الشريك
+        <select id="loginPartner" required></select>
+      </label>
+      <label>الرمز السري
+        <input type="password" id="loginPin" required autocomplete="off" placeholder="أدخل رمزك" dir="ltr" class="input-pin">
+      </label>
+      <p class="form-error" id="loginError" hidden></p>
+      <button type="submit" class="btn btn-gold btn-block" id="loginSubmit">دخول</button>
+      <p class="form-hint">يُتحقق من الرمز في الخادم. بعد عدة محاولات خاطئة يُقفل الحساب مؤقتًا.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ======= نافذة تأكيد الحذف ======= -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">تأكيد الحذف</h3>
+    <p class="modal-sub" id="confirmText">هل أنت متأكد من حذف هذا المنتج؟</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancel">إلغاء</button>
+      <button class="btn btn-danger" id="confirmOk">حذف نهائي</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= نافذة اختيار تطبيق واتساب ======= -->
+<div class="modal-overlay" id="waChooserOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="waChooserTitle">
+    <button class="icon-btn modal-close" id="waChooserClose" aria-label="إغلاق">✕</button>
+    <h3 id="waChooserTitle">اختر تطبيق واتساب</h3>
+    <p class="modal-sub">اختر التطبيق الذي تريد مراسلتنا منه، وستُفتح المحادثة ورسالتك جاهزة.</p>
+    <div class="wa-chooser">
+      <button class="btn btn-whatsapp btn-block" id="waChooseNormal">واتساب</button>
+      <button class="btn btn-whatsapp-biz btn-block" id="waChooseBusiness">واتساب أعمال</button>
+      <button class="btn btn-ghost btn-block" id="waCopyNumber">نسخ رقم الواتساب</button>
+    </div>
+    <p class="form-hint" id="waChooserNumber"></p>
+  </div>
+</div>
+
+<!-- ======= لوحة الشركاء — v3: شريط جانبي + نظرة عامة + كانبان ======= -->
+<div class="dashboard" id="dashboard" hidden>
+  <div class="dash-orbs" aria-hidden="true"><i class="orb orb-1"></i><i class="orb orb-2"></i><i class="orb orb-3"></i></div>
+  <div class="dash-shell">
+    <div class="dash-sidebar-overlay" id="dashSidebarOverlay"></div>
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="قائمة لوحة الشركاء">
+      <div class="dash-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34"><path d="M24 4 L44 40 H34 L24 17 L14 40 H4 Z" fill="currentColor"/><circle cx="24" cy="40" r="3.2" fill="#05060f"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>مجموعة آفاق الرقمية</strong>
+          <small>لوحة الشركاء</small>
+        </span>
+      </div>
+      <nav class="dash-tabs dash-nav" role="tablist" aria-label="أقسام لوحة الشركاء">
+        <p class="dash-nav-group">المتجر</p>
+        <button class="tab dash-nav-item" data-dash-tab="overview" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>لوحة التحكم</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="orders" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>الطلبات</span><span class="dash-badge hot" id="navOrdersBadge" hidden>0</span>
+        </button>
+        <button class="tab dash-nav-item active" data-dash-tab="products" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>المنتجات</span><span class="dash-badge" id="navProductsBadge" hidden>0</span>
+        </button>
+        <p class="dash-nav-group">الإدارة</p>
+        <button class="tab dash-nav-item" data-dash-tab="agreement" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>اتفاقية التأسيس</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="offers" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>شريط العروض</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="account" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>حسابي</span>
+        </button>
+        <button class="tab dash-nav-item" data-dash-tab="security" role="tab">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>الأمان</span>
+        </button>
+        <span class="dash-nav-indicator" id="dashNavIndicator" aria-hidden="true"></span>
+      </nav>
+      <div class="dash-partner-card">
+        <span class="dash-avatar" id="dashAvatar">؟</span>
+        <span class="dash-partner-info">
+          <strong id="dashPartnerNameSide">—</strong>
+          <small id="dashPartnerRoleSide">شريك</small>
+        </span>
+        <button class="icon-btn dash-logout-btn" id="dashLogoutSide" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-head">
+        <div class="dash-head-inner">
+          <button class="icon-btn dash-menu-btn" id="dashMenuBtn" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <strong id="dashWelcome">لوحة الشركاء</strong>
+            <span id="dashPartnerName"></span>
+          </div>
+          <div class="dash-head-actions">
+            <button class="btn btn-ghost" id="dashLogout">تسجيل الخروج</button>
+            <button class="btn btn-outline" id="dashClose">إغلاق اللوحة</button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-body">
+        <!-- ======= نظرة عامة ======= -->
+        <section class="dash-pane" id="dashPane-overview" hidden>
+          <div class="ov-head">
+            <div>
+              <h2 class="ov-greeting" id="ovGreeting">أهلًا بك في لوحة الشركاء</h2>
+              <p class="ov-date" id="ovDate"></p>
+            </div>
+            <button class="btn btn-gold" id="ovGoStore" type="button">عرض المتجر العام <span class="arr">←</span></button>
+          </div>
+          <div class="ov-stats">
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">▣</span>
+              <span class="ov-stat-label">المنتجات</span>
+              <strong class="ov-stat-num" id="ovStatProducts">—</strong>
+              <span class="ov-stat-sub" id="ovStatProductsSub">في المتجر</span>
+            </article>
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">◈</span>
+              <span class="ov-stat-label">الطلبات</span>
+              <strong class="ov-stat-num" id="ovStatOrders">—</strong>
+              <span class="ov-stat-sub" id="ovStatOrdersSub">واردة عبر المتجر</span>
+            </article>
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">⬢</span>
+              <span class="ov-stat-label">الباقات</span>
+              <strong class="ov-stat-num" id="ovStatPackages">—</strong>
+              <span class="ov-stat-sub">باقات نشطة</span>
+            </article>
+            <article class="ov-stat">
+              <span class="ov-stat-ico" aria-hidden="true">⬡</span>
+              <span class="ov-stat-label">الشركاء</span>
+              <strong class="ov-stat-num" id="ovStatPartners">—</strong>
+              <span class="ov-stat-sub">شركاء مؤسسون</span>
+            </article>
+          </div>
+          <div class="ov-grid">
+            <article class="ov-card ov-chart-card">
+              <div class="ov-card-head">
+                <h3>الطلبات الواردة — آخر 7 أيام</h3>
+                <span class="ov-card-sub" id="ovChartTotal"></span>
+              </div>
+              <div class="ov-chart" id="ovChart"></div>
+              <p class="ov-empty" id="ovChartEmpty" hidden>لا توجد طلبات واردة في الأيام السبعة الماضية.</p>
+            </article>
+            <article class="ov-card ov-goal-card">
+              <div class="ov-card-head"><h3>هدف الشهر</h3></div>
+              <div class="ov-goal">
+                <svg class="ov-goal-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><linearGradient id="ovGoalGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7dd3fc"/>
+                  </linearGradient></defs>
+                  <circle class="ov-goal-track" cx="60" cy="60" r="52"/>
+                  <circle class="ov-goal-prog" id="ovGoalProg" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="ov-goal-text">
+                  <strong id="ovGoalPct">0%</strong>
+                  <span id="ovGoalLabel">0 من 10 طلبات</span>
+                </div>
+              </div>
+              <p class="ov-goal-hint">هدف الشهر الافتراضي: 10 طلبات واردة.</p>
+            </article>
+            <article class="ov-card ov-best-card">
+              <div class="ov-card-head">
+                <h3>أفضل المنتجات</h3>
+                <button class="btn btn-text ov-link" id="ovBestGoProducts" type="button">إدارة المنتجات <span class="arr">←</span></button>
+              </div>
+              <div class="ov-best" id="ovBestProducts"></div>
+            </article>
+            <article class="ov-card ov-latest-card">
+              <div class="ov-card-head">
+                <h3>أحدث الطلبات</h3>
+                <button class="btn btn-text ov-link" id="ovLatestGoOrders" type="button">عرض الكل <span class="arr">←</span></button>
+              </div>
+              <div class="ov-latest" id="ovLatestOrders"></div>
+            </article>
+          </div>
+        </section>
+
+    <section class="dash-pane" id="dashPane-products">
+      <div class="dash-pane-head">
+        <h3>إدارة المنتجات</h3>
+        <button class="btn btn-gold" id="addProductBtn">+ إضافة منتج</button>
+      </div>
+      <form class="product-form" id="productForm" hidden>
+        <input type="hidden" id="pfId">
+        <label>اسم المنتج<input type="text" id="pfName" required></label>
+        <label>الفئة
+          <select id="pfCategory">
+            <option value="perfumes">عطور</option>
+            <option value="clothes">ملابس وأزياء</option>
+            <option value="electronics">إلكترونيات</option>
+            <option value="accessories">إكسسوارات</option>
+          </select>
+        </label>
+        <label>السعر (ر.ي)<input type="number" id="pfPrice" required min="0"></label>
+        <label>السعر قبل الخصم (ر.ي) — اختياري<input type="number" id="pfOldPrice" min="0" placeholder="اتركه فارغًا إن لم يكن هناك خصم"></label>
+        <label>رابط الصورة<input type="url" id="pfImage" placeholder="https://..."></label>
+        <label class="wide">الوصف<textarea id="pfDesc" rows="2"></textarea></label>
+        <label class="check"><input type="checkbox" id="pfFeatured"> منتج مميز</label>
+        <label class="check"><input type="checkbox" id="pfHidden"> إخفاء من المتجر</label>
+        <div class="form-actions wide">
+          <button type="submit" class="btn btn-gold">حفظ المنتج</button>
+          <button type="button" class="btn btn-ghost" id="pfCancel">إلغاء</button>
+        </div>
+      </form>
+      <div class="admin-products" id="adminProducts"></div>
+    </section>
+
+    <section class="dash-pane" id="dashPane-orders" hidden>
+      <div class="dash-pane-head">
+        <h3>الطلبات والاستفسارات</h3>
+        <button class="btn btn-ghost btn-sm" id="ordersViewToggle" type="button">عرض اللوحة</button>
+      </div>
+      <p class="dash-hint">اسحب بطاقة الطلب بين الأعمدة لتغيير مرحلتها — والاستفسارات تظهر في عرض القائمة. مراحل السحب تُحفظ محليًا على هذا الجهاز.</p>
+      <div class="kanban" id="kanbanBoard" hidden>
+        <div class="kanban-col" data-col="new">
+          <div class="kanban-col-head"><span class="kanban-dot dot-new"></span>جديد<span class="kanban-count" id="kanbanCount-new">0</span></div>
+          <div class="kanban-list" data-col="new"></div>
+        </div>
+        <div class="kanban-col" data-col="preparing">
+          <div class="kanban-col-head"><span class="kanban-dot dot-preparing"></span>قيد التجهيز<span class="kanban-count" id="kanbanCount-preparing">0</span></div>
+          <div class="kanban-list" data-col="preparing"></div>
+        </div>
+        <div class="kanban-col" data-col="shipped">
+          <div class="kanban-col-head"><span class="kanban-dot dot-shipped"></span>تم الشحن<span class="kanban-count" id="kanbanCount-shipped">0</span></div>
+          <div class="kanban-list" data-col="shipped"></div>
+        </div>
+        <div class="kanban-col" data-col="delivered">
+          <div class="kanban-col-head"><span class="kanban-dot dot-delivered"></span>تم التسليم<span class="kanban-count" id="kanbanCount-delivered">0</span></div>
+          <div class="kanban-list" data-col="delivered"></div>
+        </div>
+        <div class="kanban-col kanban-col-cancelled" data-col="cancelled">
+          <div class="kanban-col-head"><span class="kanban-dot dot-cancelled"></span>ملغي<span class="kanban-count" id="kanbanCount-cancelled">0</span></div>
+          <div class="kanban-list" data-col="cancelled"></div>
+        </div>
+      </div>
+      <p class="dash-hint kanban-empty" id="kanbanEmpty" hidden>لا توجد طلبات واردة بعد — ستظهر هنا فور وصول أول طلب عبر المتجر.</p>
+      <div class="admin-orders" id="adminOrders"></div>
+    </section>
+
+    <section class="dash-pane" id="dashPane-offers" hidden>
+      <h3>شريط العروض</h3>
+      <p class="dash-hint">النص الذي يظهر في الشريط الذهبي أعلى الصفحة لجميع الزوار.</p>
+      <form class="offers-form" id="offersForm">
+        <label>نص الشريط<input type="text" id="offersTextInput" maxlength="200"></label>
+        <button type="submit" class="btn btn-gold">حفظ الشريط</button>
+      </form>
+    </section>
+
+    <section class="dash-pane" id="dashPane-agreement" hidden>
+      <h3>اتفاقية الشراكة والتأسيس</h3>
+      <p class="dash-hint">هذه الاتفاقية خاصة بالشركاء المؤسسين فقط ولا تظهر في الموقع العام.</p>
+      <div class="agreement-body" id="agreementBody">جارٍ تحميل الاتفاقية…</div>
+    </section>
+
+    <section class="dash-pane" id="dashPane-account" hidden>
+      <h3>حسابي — تغيير الرمز السري</h3>
+      <form class="pin-form" id="pinForm">
+        <label>الرمز الحالي<input type="password" id="pinOld" required autocomplete="off" dir="ltr" class="input-pin"></label>
+        <label>الرمز الجديد<input type="password" id="pinNew" required autocomplete="off" dir="ltr" class="input-pin" placeholder="رمز جديد لا يقل عن 6 أحرف"></label>
+        <label>تأكيد الرمز الجديد<input type="password" id="pinNew2" required autocomplete="off" dir="ltr" class="input-pin"></label>
+        <p class="form-error" id="pinError" hidden></p>
+        <button type="submit" class="btn btn-gold">تغيير الرمز</button>
+      </form>
+    </section>
+
+    <!-- ======= الأمان والحماية ======= -->
+    <section class="dash-pane" id="dashPane-security" hidden>
+      <div class="dash-pane-head">
+        <h3>الأمان والحماية</h3>
+        <span class="ov-card-sub">حماية الموقع مفعّلة — وهذه طبقاتها</span>
+      </div>
+      <div class="sec-grid">
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <h4>اتصال مشفّر HTTPS</h4>
+          <p>كل الاتصالات مع الموقع وقاعدة البيانات مشفّرة بالكامل.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">#</span>
+          <h4>رموز مشفّرة SHA-256</h4>
+          <p>رموز الشركاء محفوظة بصيغة تجزئة أحادية الاتجاه — لا تظهر أبدًا كنص واضح.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">⬢</span>
+          <h4>تحقق في الخادم فقط</h4>
+          <p>الدخول يُتحقق منه عبر دالة خادمية آمنة — لا توجد رموز في كود المتصفح إطلاقًا.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">⊘</span>
+          <h4>قفل بعد المحاولات الخاطئة</h4>
+          <p>يُقفل الحساب 15 دقيقة بعد 8 محاولات دخول خاطئة متتالية.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">▣</span>
+          <h4>حماية قاعدة البيانات</h4>
+          <p>الزوار يرون المنتجات والباقات فقط — الشركاء والاتفاقية والطلبات خاصة بالشركاء.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ico" aria-hidden="true">◈</span>
+          <h4>الأسعار والطلبات في الخادم</h4>
+          <p>الأسعار والطلبات تُحفظ وتُحسب في الخادم — لا يمكن تعديلها من المتصفح.</p>
+          <span class="sec-on">✓ مفعّل</span>
+        </article>
+      </div>
+      <p class="dash-hint">ملاحظة: لا يوجد وضع تصحيح (Debug) مفعّل، ولا تظهر أي بيانات حساسة في كود الواجهة.</p>
+
+      <article class="ov-card sec-log-card">
+        <div class="ov-card-head">
+          <h3>سجل محاولات الدخول</h3>
+          <span class="sec-pending">يحتاج تفعيل التسجيل في الخادم</span>
+        </div>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr><th>الوقت</th><th>الشريك</th><th>النتيجة</th><th>المحاولات</th></tr>
+            </thead>
+            <tbody>
+              <tr class="sec-empty-row">
+                <td colspan="4">
+                  <span class="sec-empty-ico" aria-hidden="true">◷</span>
+                  <strong>لا محاولات مسجلة بعد</strong>
+                  <span>سيظهر هنا سجل محاولات الدخول فور تفعيل التسجيل في الخادم (جدول تسجيل جديد في Supabase).</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ov-card sec-alerts-card">
+        <div class="ov-card-head">
+          <h3>تنبيهات البريد الإلكتروني</h3>
+          <span class="sec-pending">قريبًا — يحتاج مهمة فحص مجدولة</span>
+        </div>
+        <p class="dash-hint">اختر الأحداث التي يُرسَل عنها تنبيه إلى بريد سالم <strong dir="ltr">salm0000salm0000@gmail.com</strong>.</p>
+        <div class="sec-alerts">
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" checked disabled>
+            <span><strong>محاولات دخول فاشلة (3 أو أكثر)</strong><small>تنبيه فوري عند تكرار الفشل</small></span>
+          </label>
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" checked disabled>
+            <span><strong>قفل حساب شريك</strong><small>عند قفل حساب بعد 8 محاولات خاطئة</small></span>
+          </label>
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" checked disabled>
+            <span><strong>طلب جديد في المتجر</strong><small>ملخص يومي بالطلبات الواردة</small></span>
+          </label>
+          <label class="sec-alert-row" title="لم تُبنَ مهمة التنبيهات بعد">
+            <input type="checkbox" disabled>
+            <span><strong>استفسار جديد</strong><small>ملخص يومي بالاستفسارات الواردة</small></span>
+          </label>
+        </div>
+        <p class="sec-note">التنبيهات تُرسَل من مهمة فحص مجدولة في الخادم — لم تُبنَ بعد، وهذه الإعدادات تصميم جاهز لها.</p>
+      </article>
+    </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="kanban-toast" id="kanbanToast" role="status" aria-live="polite">
+  <span id="kanbanToastText"></span>
+  <button type="button" id="kanbanToastUndo">تراجع</button>
+</div>
+
+<!-- زر العودة إلى الأعلى (يظهر بعد التمرير — يتحكم به motion.js) -->
+<button class="to-top" id="toTopBtn" type="button" aria-label="العودة إلى الأعلى">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- ======= الشريط السفلي الزجاجي للجوال — v6 (TOP 5: NovaNav + MagnetNav + زجاج سائل) =======
+     جوال فقط (≤960px)؛ 4 عناصر؛ مؤشر منزلق واحد + نقطة خوخية متوهجة +
+     شارة عدّاد السلة + بقعة ضوء تتبع الإصبع. يتحكم به motion.js. -->
+<nav class="bottom-nav" id="bottomNav" aria-label="التنقل السريع">
+  <span class="bottomnav-spot" id="bottomNavSpot" aria-hidden="true"></span>
+  <span class="bottomnav-indicator" id="bottomNavIndicator" aria-hidden="true"></span>
+  <a href="#top" class="bottomnav-item active" data-bnav="home" aria-label="الرئيسية">
+    <span class="bnav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span>
+    <span class="bnav-label">الرئيسية</span>
+  </a>
+  <a href="#store" class="bottomnav-item" data-bnav="store" aria-label="المتجر">
+    <span class="bnav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.2 12.5H6.7L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+    <span class="bnav-label">المتجر</span>
+    <span class="bottomnav-badge" id="bottomNavCartCount" hidden>0</span>
+  </a>
+  <a href="#offers" class="bottomnav-item" data-bnav="offers" aria-label="العروض">
+    <span class="bnav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h6.8l10.2 10.2a1.5 1.5 0 0 1 0 2.1l-4.7 4.7a1.5 1.5 0 0 1-2.1 0L3.5 10.3V3.5Z"/><circle cx="8" cy="8" r="1.5"/></svg></span>
+    <span class="bnav-label">العروض</span>
+  </a>
+  <a href="#contact" class="bottomnav-item" data-bnav="contact" aria-label="تواصل معنا">
+    <span class="bnav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 19.5v-15Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+    <span class="bnav-label">تواصل</span>
+  </a>
+</nav>
+
+<script src="js/app.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/v14.js" defer></script>
+</body>
+</html>
