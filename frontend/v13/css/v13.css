@@ -1,0 +1,41 @@
+/* Afaq v13 — 3D stage + chapter navigation, inside v10 identity */
+:root{--v13-accent:#a78bfa}
+body[data-chapter="brands"]{--v13-accent:#7dd3fc}
+body[data-chapter="services"]{--v13-accent:#8b5cf6}
+body[data-chapter="packages"]{--v13-accent:#fdba74}
+body[data-chapter="store"]{--v13-accent:#fb923c}
+body[data-chapter="contact"]{--v13-accent:#7dd3fc}
+.hero{position:relative;overflow:hidden}
+#v13Stage{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+ background:radial-gradient(700px 460px at 22% 42%,rgba(139,92,246,.28),transparent 62%),radial-gradient(520px 380px at 82% 18%,rgba(125,211,252,.14),transparent 60%),radial-gradient(460px 340px at 65% 88%,rgba(251,146,60,.12),transparent 60%)}
+.hero-inner{position:relative;z-index:2}
+.v13-ghost{position:absolute;z-index:1;inset-inline-start:-1%;bottom:2%;font-family:var(--font-latin);font-weight:700;
+ font-size:clamp(120px,22vw,320px);letter-spacing:.08em;line-height:1;color:transparent;
+ -webkit-text-stroke:1px rgba(167,139,250,.16);pointer-events:none;user-select:none}
+.hero-gem{display:none}
+.hero-visual{min-height:420px}
+.hero-visual-chip{backdrop-filter:blur(14px);background:rgba(13,16,38,.55);border:1px solid rgba(255,255,255,.14);
+ box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.site-header{backdrop-filter:blur(18px) saturate(1.4)}
+.scroll-progress{background:linear-gradient(90deg,#8b5cf6,#7dd3fc,#fb923c)}
+.section-head h2{position:relative}
+.section-head h2::after{content:"";display:block;width:64px;height:3px;margin-top:14px;border-radius:99px;
+ background:linear-gradient(90deg,var(--v13-accent),transparent);transition:background .6s}
+.v13-rail{position:fixed;z-index:60;top:50%;inset-inline-end:18px;transform:translateY(-50%);
+ display:flex;flex-direction:column;gap:14px;padding:16px 10px;border-radius:99px;
+ background:rgba(10,13,31,.5);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px)}
+.v13-rail a{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.v13-rail i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .45s var(--ease-out)}
+.v13-rail span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:all .45s var(--ease-out)}
+.v13-rail a:hover span,.v13-rail a.active span{max-width:90px;opacity:1}
+.v13-rail a.active{color:var(--text)}
+.v13-rail a.active i{background:var(--v13-accent);box-shadow:0 0 0 5px rgba(167,139,250,.18),0 0 18px var(--v13-accent);transform:scale(1.25)}
+.brand-card,.idea-card,.service-card,.package-card,.product-card{transition:box-shadow .5s,border-color .5s}
+.brand-card:hover,.idea-card:hover,.service-card:hover,.package-card:hover,.product-card:hover{
+ border-color:rgba(167,139,250,.45);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(167,139,250,.12),0 18px 50px -18px var(--v13-accent)}
+@media(max-width:900px){.v13-rail{display:none}.hero-visual{min-height:300px}.v13-ghost{font-size:34vw}}
+@media(prefers-reduced-motion:reduce){.v13-rail i,.v13-rail span{transition:none}}
+
+.hero-visual{background:transparent!important;border:none!important;box-shadow:none!important}
+.hero-lead{color:#cfcbe8}
+.hero h1{text-shadow:0 6px 40px rgba(0,0,0,.55)}
